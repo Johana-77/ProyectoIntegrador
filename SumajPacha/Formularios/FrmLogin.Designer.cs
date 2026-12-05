@@ -58,25 +58,27 @@
             // 
             // lblTitulo
             // 
-            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
-            this.lblTitulo.Location = new System.Drawing.Point(0, 70);
+            this.lblTitulo.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(94)))), ((int)(((byte)(42)))));
+            this.lblTitulo.Location = new System.Drawing.Point(32, 28);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(350, 36);
-            this.lblTitulo.TabIndex = 1;
+            this.lblTitulo.Size = new System.Drawing.Size(420, 44);
+            this.lblTitulo.TabIndex = 13;
             this.lblTitulo.Text = "Huertos Sumaj Pacha";
-            this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblOng
             // 
-            this.lblOng.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOng.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblOng.Location = new System.Drawing.Point(0, 106);
+            this.lblOng.BackColor = System.Drawing.Color.Transparent;
+            this.lblOng.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOng.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(63)))), ((int)(((byte)(90)))), ((int)(((byte)(58)))));
+            this.lblOng.Location = new System.Drawing.Point(36, 72);
             this.lblOng.Name = "lblOng";
-            this.lblOng.Size = new System.Drawing.Size(350, 22);
-            this.lblOng.TabIndex = 2;
-            this.lblOng.Text = "ONG Yachay Chhalaku - Sacaba, Cochabamba";
-            this.lblOng.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblOng.Size = new System.Drawing.Size(420, 24);
+            this.lblOng.TabIndex = 14;
+            this.lblOng.Text = "ONG Yachay Chhalaku · Sacaba, Cochabamba";
+            this.lblOng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnlFormulario
             // 
@@ -90,8 +92,6 @@
             this.pnlFormulario.Controls.Add(this.lblContrasena);
             this.pnlFormulario.Controls.Add(this.txtUsuario);
             this.pnlFormulario.Controls.Add(this.lblUsuario);
-            this.pnlFormulario.Controls.Add(this.lblOng);
-            this.pnlFormulario.Controls.Add(this.lblTitulo);
             this.pnlFormulario.Controls.Add(this.lblLogo);
             this.pnlFormulario.Controls.Add(this.pnlFranja);
             this.pnlFormulario.Location = new System.Drawing.Point(476, 40);
@@ -220,7 +220,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
             this.ClientSize = new System.Drawing.Size(860, 520);
+            this.Controls.Add(this.lblOng);
+            this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.pnlFormulario);
+            this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
