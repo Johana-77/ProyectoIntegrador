@@ -149,6 +149,7 @@
             this.txtUsuario.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUsuario.Location = new System.Drawing.Point(32, 172);
             this.txtUsuario.Name = "txtUsuario";
+            this.txtUsuario.PlaceholderText = "Escribe tu usuario";
             this.txtUsuario.Size = new System.Drawing.Size(286, 27);
             this.txtUsuario.TabIndex = 4;
             // 
@@ -168,6 +169,7 @@
             this.txtContrasena.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtContrasena.Location = new System.Drawing.Point(32, 234);
             this.txtContrasena.Name = "txtContrasena";
+            this.txtContrasena.PlaceholderText = "Escribe tu contraseña";
             this.txtContrasena.Size = new System.Drawing.Size(286, 27);
             this.txtContrasena.TabIndex = 6;
             this.txtContrasena.UseSystemPasswordChar = true;
