@@ -31,6 +31,7 @@ namespace SumajPacha.Presentacion
         public FrmReportes()
         {
             InitializeComponent();
+            this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
         }
 
         private void FrmReportes_Load(object sender, EventArgs e)

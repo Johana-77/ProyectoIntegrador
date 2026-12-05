@@ -17,6 +17,7 @@ namespace SumajPacha.Presentacion
         public FrmVisitas()
         {
             InitializeComponent();
+            this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
         }
 
         // se usa cuando se abre desde el panel principal con una parcela elegida

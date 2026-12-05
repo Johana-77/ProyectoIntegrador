@@ -11,6 +11,7 @@ namespace SumajPacha.Presentacion
         public FrmUsuario(Usuario usuarioAEditar)
         {
             InitializeComponent();
+            this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
             usuario = usuarioAEditar;
         }
 
