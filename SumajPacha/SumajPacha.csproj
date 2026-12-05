@@ -19,6 +19,11 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
   </ItemGroup>
 
+  <!-- imagenes e iconos del programa: van dentro del .exe con el nombre "Recursos.archivo" -->
+  <ItemGroup>
+    <EmbeddedResource Include="Recursos\*.png;Recursos\*.ico" LogicalName="Recursos.%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Update="Formularios\FrmLogin.cs">
       <SubType>Form</SubType>
