@@ -28,7 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.lblLogo = new System.Windows.Forms.Label();
+            this.picLogo = new System.Windows.Forms.PictureBox();
+            this.lblBienvenida = new System.Windows.Forms.Label();
+            this.lblIndicacion = new System.Windows.Forms.Label();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.lblOng = new System.Windows.Forms.Label();
             this.pnlFormulario = new System.Windows.Forms.Panel();
@@ -42,19 +44,40 @@
             this.btnIngresar = new System.Windows.Forms.Button();
             this.lnkOlvido = new System.Windows.Forms.LinkLabel();
             this.lblPie = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlFormulario.SuspendLayout();
             this.SuspendLayout();
             // 
-            // lblLogo
+            // picLogo
             // 
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI Emoji", 26F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
-            this.lblLogo.Location = new System.Drawing.Point(125, 14);
-            this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(100, 56);
-            this.lblLogo.TabIndex = 0;
-            this.lblLogo.Text = "🌿";
-            this.lblLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.picLogo.Location = new System.Drawing.Point(151, 24);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(48, 48);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 0;
+            this.picLogo.TabStop = false;
+            // 
+            // lblBienvenida
+            // 
+            this.lblBienvenida.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBienvenida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(58)))), ((int)(((byte)(42)))));
+            this.lblBienvenida.Location = new System.Drawing.Point(0, 80);
+            this.lblBienvenida.Name = "lblBienvenida";
+            this.lblBienvenida.Size = new System.Drawing.Size(350, 34);
+            this.lblBienvenida.TabIndex = 1;
+            this.lblBienvenida.Text = "¡Te damos la bienvenida!";
+            this.lblBienvenida.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIndicacion
+            // 
+            this.lblIndicacion.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIndicacion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(117)))), ((int)(((byte)(101)))));
+            this.lblIndicacion.Location = new System.Drawing.Point(0, 114);
+            this.lblIndicacion.Name = "lblIndicacion";
+            this.lblIndicacion.Size = new System.Drawing.Size(350, 22);
+            this.lblIndicacion.TabIndex = 2;
+            this.lblIndicacion.Text = "Ingresa para registrar el avance de los huertos";
+            this.lblIndicacion.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblTitulo
             // 
@@ -92,7 +115,9 @@
             this.pnlFormulario.Controls.Add(this.lblContrasena);
             this.pnlFormulario.Controls.Add(this.txtUsuario);
             this.pnlFormulario.Controls.Add(this.lblUsuario);
-            this.pnlFormulario.Controls.Add(this.lblLogo);
+            this.pnlFormulario.Controls.Add(this.lblIndicacion);
+            this.pnlFormulario.Controls.Add(this.lblBienvenida);
+            this.pnlFormulario.Controls.Add(this.picLogo);
             this.pnlFormulario.Controls.Add(this.pnlFranja);
             this.pnlFormulario.Location = new System.Drawing.Point(476, 40);
             this.pnlFormulario.Name = "pnlFormulario";
@@ -230,6 +255,7 @@
             this.Name = "FrmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Huertos Sumaj Pacha - Iniciar sesión";
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlFormulario.ResumeLayout(false);
             this.pnlFormulario.PerformLayout();
             this.ResumeLayout(false);
@@ -239,7 +265,9 @@
 
         #endregion
 
-        private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.PictureBox picLogo;
+        private System.Windows.Forms.Label lblBienvenida;
+        private System.Windows.Forms.Label lblIndicacion;
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.Label lblOng;
         private System.Windows.Forms.Panel pnlFormulario;
