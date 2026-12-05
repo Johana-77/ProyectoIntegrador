@@ -12,6 +12,10 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+
+            // paisaje del huerto como fondo de la ventana
+            this.BackgroundImage = Imagenes.Cargar("fondo_login.png");
+            this.BackgroundImageLayout = ImageLayout.Stretch;
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)
