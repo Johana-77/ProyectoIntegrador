@@ -31,6 +31,8 @@
             this.lblLogo = new System.Windows.Forms.Label();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.lblOng = new System.Windows.Forms.Label();
+            this.pnlFormulario = new System.Windows.Forms.Panel();
+            this.pnlFranja = new System.Windows.Forms.Panel();
             this.lblUsuario = new System.Windows.Forms.Label();
             this.txtUsuario = new System.Windows.Forms.TextBox();
             this.lblContrasena = new System.Windows.Forms.Label();
@@ -40,47 +42,78 @@
             this.btnIngresar = new System.Windows.Forms.Button();
             this.lnkOlvido = new System.Windows.Forms.LinkLabel();
             this.lblPie = new System.Windows.Forms.Label();
+            this.pnlFormulario.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblLogo
             // 
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI Emoji", 30F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogo.Font = new System.Drawing.Font("Segoe UI Emoji", 26F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
-            this.lblLogo.Location = new System.Drawing.Point(170, 18);
+            this.lblLogo.Location = new System.Drawing.Point(125, 14);
             this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(100, 60);
+            this.lblLogo.Size = new System.Drawing.Size(100, 56);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "🌿";
             this.lblLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblTitulo
             // 
-            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
-            this.lblTitulo.Location = new System.Drawing.Point(20, 82);
+            this.lblTitulo.Location = new System.Drawing.Point(0, 70);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(400, 40);
+            this.lblTitulo.Size = new System.Drawing.Size(350, 36);
             this.lblTitulo.TabIndex = 1;
             this.lblTitulo.Text = "Huertos Sumaj Pacha";
             this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblOng
             // 
-            this.lblOng.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOng.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOng.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblOng.Location = new System.Drawing.Point(20, 122);
+            this.lblOng.Location = new System.Drawing.Point(0, 106);
             this.lblOng.Name = "lblOng";
-            this.lblOng.Size = new System.Drawing.Size(400, 24);
+            this.lblOng.Size = new System.Drawing.Size(350, 22);
             this.lblOng.TabIndex = 2;
             this.lblOng.Text = "ONG Yachay Chhalaku - Sacaba, Cochabamba";
             this.lblOng.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnlFormulario
+            // 
+            this.pnlFormulario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.pnlFormulario.Controls.Add(this.lblPie);
+            this.pnlFormulario.Controls.Add(this.lnkOlvido);
+            this.pnlFormulario.Controls.Add(this.btnIngresar);
+            this.pnlFormulario.Controls.Add(this.cboRol);
+            this.pnlFormulario.Controls.Add(this.lblRol);
+            this.pnlFormulario.Controls.Add(this.txtContrasena);
+            this.pnlFormulario.Controls.Add(this.lblContrasena);
+            this.pnlFormulario.Controls.Add(this.txtUsuario);
+            this.pnlFormulario.Controls.Add(this.lblUsuario);
+            this.pnlFormulario.Controls.Add(this.lblOng);
+            this.pnlFormulario.Controls.Add(this.lblTitulo);
+            this.pnlFormulario.Controls.Add(this.lblLogo);
+            this.pnlFormulario.Controls.Add(this.pnlFranja);
+            this.pnlFormulario.Location = new System.Drawing.Point(476, 40);
+            this.pnlFormulario.Name = "pnlFormulario";
+            this.pnlFormulario.Size = new System.Drawing.Size(350, 440);
+            this.pnlFormulario.TabIndex = 0;
+            // 
+            // pnlFranja
+            // 
+            this.pnlFranja.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(140)))), ((int)(((byte)(58)))));
+            this.pnlFranja.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlFranja.Location = new System.Drawing.Point(0, 0);
+            this.pnlFranja.Name = "pnlFranja";
+            this.pnlFranja.Size = new System.Drawing.Size(350, 6);
+            this.pnlFranja.TabIndex = 12;
             // 
             // lblUsuario
             // 
             this.lblUsuario.AutoSize = true;
             this.lblUsuario.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblUsuario.Location = new System.Drawing.Point(50, 180);
+            this.lblUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(58)))), ((int)(((byte)(42)))));
+            this.lblUsuario.Location = new System.Drawing.Point(32, 150);
             this.lblUsuario.Name = "lblUsuario";
             this.lblUsuario.Size = new System.Drawing.Size(54, 18);
             this.lblUsuario.TabIndex = 3;
@@ -89,17 +122,17 @@
             // txtUsuario
             // 
             this.txtUsuario.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUsuario.Location = new System.Drawing.Point(150, 176);
+            this.txtUsuario.Location = new System.Drawing.Point(32, 172);
             this.txtUsuario.Name = "txtUsuario";
-            this.txtUsuario.Size = new System.Drawing.Size(240, 27);
+            this.txtUsuario.Size = new System.Drawing.Size(286, 27);
             this.txtUsuario.TabIndex = 4;
             // 
             // lblContrasena
             // 
             this.lblContrasena.AutoSize = true;
             this.lblContrasena.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblContrasena.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblContrasena.Location = new System.Drawing.Point(50, 224);
+            this.lblContrasena.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(58)))), ((int)(((byte)(42)))));
+            this.lblContrasena.Location = new System.Drawing.Point(32, 212);
             this.lblContrasena.Name = "lblContrasena";
             this.lblContrasena.Size = new System.Drawing.Size(78, 18);
             this.lblContrasena.TabIndex = 5;
@@ -108,9 +141,9 @@
             // txtContrasena
             // 
             this.txtContrasena.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtContrasena.Location = new System.Drawing.Point(150, 220);
+            this.txtContrasena.Location = new System.Drawing.Point(32, 234);
             this.txtContrasena.Name = "txtContrasena";
-            this.txtContrasena.Size = new System.Drawing.Size(240, 27);
+            this.txtContrasena.Size = new System.Drawing.Size(286, 27);
             this.txtContrasena.TabIndex = 6;
             this.txtContrasena.UseSystemPasswordChar = true;
             // 
@@ -118,8 +151,8 @@
             // 
             this.lblRol.AutoSize = true;
             this.lblRol.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblRol.Location = new System.Drawing.Point(50, 268);
+            this.lblRol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(58)))), ((int)(((byte)(42)))));
+            this.lblRol.Location = new System.Drawing.Point(32, 274);
             this.lblRol.Name = "lblRol";
             this.lblRol.Size = new System.Drawing.Size(28, 18);
             this.lblRol.TabIndex = 7;
@@ -134,23 +167,23 @@
             "Administrador",
             "Técnico",
             "Consulta"});
-            this.cboRol.Location = new System.Drawing.Point(150, 264);
+            this.cboRol.Location = new System.Drawing.Point(32, 296);
             this.cboRol.Name = "cboRol";
-            this.cboRol.Size = new System.Drawing.Size(240, 25);
+            this.cboRol.Size = new System.Drawing.Size(286, 25);
             this.cboRol.TabIndex = 8;
             // 
             // btnIngresar
             // 
-            this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(140)))), ((int)(((byte)(58)))));
             this.btnIngresar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnIngresar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIngresar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(140)))), ((int)(((byte)(58)))));
             this.btnIngresar.FlatAppearance.BorderSize = 0;
             this.btnIngresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIngresar.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIngresar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnIngresar.Location = new System.Drawing.Point(150, 316);
+            this.btnIngresar.Location = new System.Drawing.Point(32, 344);
             this.btnIngresar.Name = "btnIngresar";
-            this.btnIngresar.Size = new System.Drawing.Size(240, 42);
+            this.btnIngresar.Size = new System.Drawing.Size(286, 42);
             this.btnIngresar.TabIndex = 9;
             this.btnIngresar.Text = "Ingresar";
             this.btnIngresar.UseVisualStyleBackColor = false;
@@ -158,23 +191,24 @@
             // 
             // lnkOlvido
             // 
-            this.lnkOlvido.AutoSize = true;
             this.lnkOlvido.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lnkOlvido.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(144)))), ((int)(((byte)(80)))));
-            this.lnkOlvido.Location = new System.Drawing.Point(186, 374);
+            this.lnkOlvido.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(140)))), ((int)(((byte)(58)))));
+            this.lnkOlvido.Location = new System.Drawing.Point(0, 392);
             this.lnkOlvido.Name = "lnkOlvido";
-            this.lnkOlvido.Size = new System.Drawing.Size(166, 18);
+            this.lnkOlvido.Size = new System.Drawing.Size(350, 22);
             this.lnkOlvido.TabIndex = 10;
+            this.lnkOlvido.TabStop = true;
             this.lnkOlvido.Text = "¿Olvidaste tu contraseña?";
+            this.lnkOlvido.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lnkOlvido.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkOlvido_LinkClicked);
             // 
             // lblPie
             // 
             this.lblPie.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblPie.Location = new System.Drawing.Point(0, 449);
+            this.lblPie.Location = new System.Drawing.Point(0, 414);
             this.lblPie.Name = "lblPie";
-            this.lblPie.Size = new System.Drawing.Size(440, 22);
+            this.lblPie.Size = new System.Drawing.Size(350, 20);
             this.lblPie.TabIndex = 11;
             this.lblPie.Text = "Proyecto Integrador I · Grupo SolAndino";
             this.lblPie.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -185,25 +219,16 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
-            this.ClientSize = new System.Drawing.Size(440, 484);
-            this.Controls.Add(this.lblPie);
-            this.Controls.Add(this.lnkOlvido);
-            this.Controls.Add(this.btnIngresar);
-            this.Controls.Add(this.cboRol);
-            this.Controls.Add(this.lblRol);
-            this.Controls.Add(this.txtContrasena);
-            this.Controls.Add(this.lblContrasena);
-            this.Controls.Add(this.txtUsuario);
-            this.Controls.Add(this.lblUsuario);
-            this.Controls.Add(this.lblOng);
-            this.Controls.Add(this.lblTitulo);
-            this.Controls.Add(this.lblLogo);
+            this.ClientSize = new System.Drawing.Size(860, 520);
+            this.Controls.Add(this.pnlFormulario);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.Name = "FrmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Huertos Sumaj Pacha - Iniciar sesión";
+            this.pnlFormulario.ResumeLayout(false);
+            this.pnlFormulario.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -214,6 +239,8 @@
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.Label lblOng;
+        private System.Windows.Forms.Panel pnlFormulario;
+        private System.Windows.Forms.Panel pnlFranja;
         private System.Windows.Forms.Label lblUsuario;
         private System.Windows.Forms.TextBox txtUsuario;
         private System.Windows.Forms.Label lblContrasena;
