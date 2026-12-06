@@ -115,7 +115,8 @@ namespace SumajPacha.Presentacion
                 rendimiento = kgCosechados / superficie;
             lblValorInd3.Text = rendimiento.ToString("0.000");
 
-            double co2 = (double)kgCosechados * Calculos.FACTOR_CO2;
+            // CO2 evitado con el modelo de la sección 4.1: urea que reemplaza el abono orgánico (H-14)
+            double co2 = Calculos.Co2Evitado(Datos.SuperficieConAbonoOrganico());
             lblValorInd4.Text = co2.ToString("0.0");
         }
 

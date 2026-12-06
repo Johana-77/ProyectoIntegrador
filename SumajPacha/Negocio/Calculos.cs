@@ -8,9 +8,6 @@
         public const double UMBRAL_ALTO = 72; // menos de 72% es alerta alta
         public const int DIAS_ENTRE_VISITAS = 15; // cada cuantos dias se visita una parcela
 
-        // kg de CO2 que se evitan por cada kg cosechado en el huerto (valor de referencia)
-        public const double FACTOR_CO2 = 0.5;
-
         // CO2 evitado al usar abono organico en lugar de urea (H-14), igual que la consulta 7 de 03_consultas.sql:
         // CO2 = superficie con abono (m2) * 0,030 kg de urea por m2 * 0,20 kg de carbono por kg de urea * 44/12
         public const double UREA_POR_M2 = 0.030; // dosis de referencia de urea (kg/m2)
