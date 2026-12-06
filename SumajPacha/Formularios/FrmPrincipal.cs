@@ -19,6 +19,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            CargarIconosMenu();
         }
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
@@ -169,6 +170,29 @@ namespace SumajPacha.Presentacion
         }
 
         // --- menú ---
+
+        // logo de la hoja arriba del menu y un icono blanco en cada boton
+        private void CargarIconosMenu()
+        {
+            picLogoMenu.Image = Imagenes.Cargar("logo_36.png");
+
+            PonerIcono(btnInicio, "icono_inicio.png");
+            PonerIcono(btnAdministracion, "icono_administracion.png");
+            PonerIcono(btnFamilias, "icono_familias.png");
+            PonerIcono(btnEntregas, "icono_entregas.png");
+            PonerIcono(btnVisitas, "icono_visitas.png");
+            PonerIcono(btnReportes, "icono_reportes.png");
+            PonerIcono(btnCerrarSesion, "icono_cerrar.png");
+        }
+
+        // pone el icono a la izquierda y el texto justo despues
+        private void PonerIcono(Button boton, string archivo)
+        {
+            boton.Image = Imagenes.Cargar(archivo);
+            boton.ImageAlign = ContentAlignment.MiddleLeft;
+            boton.TextImageRelation = TextImageRelation.ImageBeforeText;
+            boton.Padding = new Padding(10, 0, 0, 0);
+        }
 
         private void MarcarBoton(Button boton)
         {
