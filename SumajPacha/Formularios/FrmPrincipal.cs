@@ -97,6 +97,7 @@ namespace SumajPacha.Presentacion
             }
             double supervivencia = Calculos.Supervivencia(vivas, entregados);
             lblValorInd2.Text = supervivencia.ToString("0") + " %";
+            MostrarBarraSupervivencia(supervivencia, entregados > 0);
 
             // todo lo cosechado en la campaña
             decimal kgCosechados = 0;
@@ -110,6 +111,37 @@ namespace SumajPacha.Presentacion
 
             double co2 = (double)kgCosechados * Calculos.FACTOR_CO2;
             lblValorInd4.Text = co2.ToString("0.0");
+        }
+
+        // la barra se llena segun el porcentaje y toma el color de la alerta
+        private void MostrarBarraSupervivencia(double supervivencia, bool hayDatos)
+        {
+            // la rayita oscura marca el umbral (81 %): desde ahi ya no hay alerta
+            pnlMarca81.Left = (int)(pnlBarraFondo.Width * Calculos.UMBRAL_MEDIO / 100);
+
+            // sin visitas no se puede calcular: barra vacia y numero en gris
+            if (!hayDatos)
+            {
+                pnlBarraRelleno.Width = 0;
+                lblValorInd2.ForeColor = Color.Gray;
+                return;
+            }
+
+            double porcentaje = Math.Min(supervivencia, 100);   // por si un dato pasa de 100
+            pnlBarraRelleno.Width = (int)(pnlBarraFondo.Width * porcentaje / 100);
+
+            // mismos niveles del modelo: menos de 72 alta, menos de 81 media, 81 o mas sin alerta
+            Color color;
+            string nivel = Calculos.NivelAlerta(supervivencia);
+            if (nivel == "ALTO")
+                color = Color.FromArgb(198, 40, 40);     // rojo
+            else if (nivel == "MEDIO")
+                color = Color.FromArgb(230, 145, 30);    // naranja
+            else
+                color = Color.FromArgb(76, 140, 58);     // verde
+
+            pnlBarraRelleno.BackColor = color;
+            lblValorInd2.ForeColor = color;
         }
 
         private void CargarAlerta()
