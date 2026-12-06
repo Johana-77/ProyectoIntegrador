@@ -142,9 +142,15 @@ namespace SumajPacha.Presentacion
                 return;
             }
 
+            // el mensaje dice "10 plantines de lechuga" y no "10 plantines de plantines de lechuga" (H-13)
+            string detalle;
+            if (sonPlantines)
+                detalle = entrega.Cantidad.ToString("0.##") + " plantines de " + entrega.Cultivo.ToLower();
+            else
+                detalle = entrega.Cantidad.ToString("0.##") + " " + entrega.Unidad + " de " + insumo.ToLower();
+
             MostrarEntregas();
-            MessageBox.Show("Entrega registrada: " + entrega.Cantidad.ToString("0.##") + " " + entrega.Unidad
-                + " de " + insumo.ToLower() + " para la parcela " + parcela.Codigo + ".",
+            MessageBox.Show("Entrega registrada: " + detalle + " para la parcela " + parcela.Codigo + ".",
                 "Entregas", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             LimpiarFormulario();
