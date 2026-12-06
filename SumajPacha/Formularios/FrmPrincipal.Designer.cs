@@ -47,6 +47,10 @@
             this.btnVisitas = new System.Windows.Forms.Button();
             this.btnReportes = new System.Windows.Forms.Button();
             this.btnCerrarSesion = new System.Windows.Forms.Button();
+            this.pnlUsuario = new System.Windows.Forms.Panel();
+            this.lblIniciales = new System.Windows.Forms.Label();
+            this.lblNombreUsuario = new System.Windows.Forms.Label();
+            this.lblRolUsuario = new System.Windows.Forms.Label();
             this.lblSaludo = new System.Windows.Forms.Label();
             this.pnlInd1 = new System.Windows.Forms.Panel();
             this.lblTituloInd1 = new System.Windows.Forms.Label();
@@ -71,6 +75,7 @@
             this.colProximasVisitasFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ssEstado.SuspendLayout();
             this.pnlMenu.SuspendLayout();
+            this.pnlUsuario.SuspendLayout();
             this.pnlInd1.SuspendLayout();
             this.pnlInd2.SuspendLayout();
             this.pnlInd3.SuspendLayout();
@@ -129,6 +134,7 @@
             // pnlMenu
             // 
             this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.pnlMenu.Controls.Add(this.pnlUsuario);
             this.pnlMenu.Controls.Add(this.btnCerrarSesion);
             this.pnlMenu.Controls.Add(this.btnReportes);
             this.pnlMenu.Controls.Add(this.btnVisitas);
@@ -313,6 +319,52 @@
             this.btnCerrarSesion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCerrarSesion.UseVisualStyleBackColor = false;
             this.btnCerrarSesion.Click += new System.EventHandler(this.btnCerrarSesion_Click);
+            // 
+            // pnlUsuario
+            // 
+            this.pnlUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(94)))), ((int)(((byte)(37)))));
+            this.pnlUsuario.Controls.Add(this.lblRolUsuario);
+            this.pnlUsuario.Controls.Add(this.lblNombreUsuario);
+            this.pnlUsuario.Controls.Add(this.lblIniciales);
+            this.pnlUsuario.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlUsuario.Location = new System.Drawing.Point(0, 506);
+            this.pnlUsuario.Name = "pnlUsuario";
+            this.pnlUsuario.Size = new System.Drawing.Size(200, 70);
+            this.pnlUsuario.TabIndex = 11;
+            // 
+            // lblIniciales
+            // 
+            this.lblIniciales.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(169)))), ((int)(((byte)(40)))));
+            this.lblIniciales.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIniciales.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.lblIniciales.Location = new System.Drawing.Point(16, 17);
+            this.lblIniciales.Name = "lblIniciales";
+            this.lblIniciales.Size = new System.Drawing.Size(36, 36);
+            this.lblIniciales.TabIndex = 0;
+            this.lblIniciales.Text = "U";
+            this.lblIniciales.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblNombreUsuario
+            // 
+            this.lblNombreUsuario.AutoSize = true;
+            this.lblNombreUsuario.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNombreUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.lblNombreUsuario.Location = new System.Drawing.Point(60, 16);
+            this.lblNombreUsuario.Name = "lblNombreUsuario";
+            this.lblNombreUsuario.Size = new System.Drawing.Size(55, 17);
+            this.lblNombreUsuario.TabIndex = 1;
+            this.lblNombreUsuario.Text = "Usuario";
+            // 
+            // lblRolUsuario
+            // 
+            this.lblRolUsuario.AutoSize = true;
+            this.lblRolUsuario.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRolUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(224)))), ((int)(((byte)(180)))));
+            this.lblRolUsuario.Location = new System.Drawing.Point(61, 36);
+            this.lblRolUsuario.Name = "lblRolUsuario";
+            this.lblRolUsuario.Size = new System.Drawing.Size(24, 13);
+            this.lblRolUsuario.TabIndex = 2;
+            this.lblRolUsuario.Text = "Rol";
             // 
             // lblSaludo
             // 
@@ -593,6 +645,8 @@
             this.ssEstado.PerformLayout();
             this.pnlMenu.ResumeLayout(false);
             this.pnlMenu.PerformLayout();
+            this.pnlUsuario.ResumeLayout(false);
+            this.pnlUsuario.PerformLayout();
             this.pnlInd1.ResumeLayout(false);
             this.pnlInd1.PerformLayout();
             this.pnlInd2.ResumeLayout(false);
@@ -626,6 +680,10 @@
         private System.Windows.Forms.Button btnVisitas;
         private System.Windows.Forms.Button btnReportes;
         private System.Windows.Forms.Button btnCerrarSesion;
+        private System.Windows.Forms.Panel pnlUsuario;
+        private System.Windows.Forms.Label lblIniciales;
+        private System.Windows.Forms.Label lblNombreUsuario;
+        private System.Windows.Forms.Label lblRolUsuario;
         private System.Windows.Forms.Label lblSaludo;
         private System.Windows.Forms.Panel pnlInd1;
         private System.Windows.Forms.Label lblTituloInd1;
