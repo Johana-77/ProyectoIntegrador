@@ -117,7 +117,8 @@ namespace SumajPacha.Presentacion
                 }
             }
 
-            string sqlInsumos = "SELECT I.id_insumo, I.nombre, I.tipo, I.unidad_medida, C.nombre AS cultivo "
+            // es_organico se usa para calcular el CO2 evitado (H-14)
+            string sqlInsumos = "SELECT I.id_insumo, I.nombre, I.tipo, I.unidad_medida, I.es_organico, C.nombre AS cultivo "
                 + "FROM INSUMO I LEFT JOIN CULTIVO C ON C.id_cultivo = I.id_cultivo "
                 + "ORDER BY I.id_insumo";
             using (SqlCommand cmd = new SqlCommand(sqlInsumos, cn))
@@ -130,6 +131,7 @@ namespace SumajPacha.Presentacion
                     i.Nombre = dr["nombre"].ToString();
                     i.Tipo = dr["tipo"].ToString();
                     i.Unidad = dr["unidad_medida"].ToString();
+                    i.EsOrganico = Convert.ToBoolean(dr["es_organico"]);
                     if (dr["cultivo"] == DBNull.Value)
                         i.Cultivo = null;
                     else
@@ -454,6 +456,29 @@ namespace SumajPacha.Presentacion
             return lista;
         }
 
+        // superficie (m2) de las parcelas que recibieron abono o bioinsumo orgánico, sin contar las entregas anuladas;
+        // es la base del CO2 evitado, igual que la consulta 7 de 03_consultas.sql (H-14)
+        public static decimal SuperficieConAbonoOrganico()
+        {
+            decimal total = 0;
+            foreach (Parcela p in Parcelas)
+            {
+                foreach (Entrega e in Entregas)
+                {
+                    if (e.Parcela != p || e.Anulada || e.Cultivo != null)
+                        continue; // otra parcela, entrega anulada o plantines
+
+                    Insumo insumo = BuscarInsumo(e.Insumo);
+                    if (insumo != null && insumo.EsOrganico && (insumo.Tipo == "ABONO" || insumo.Tipo == "BIOINSUMO"))
+                    {
+                        total += p.Superficie;
+                        break; // cada parcela se cuenta una sola vez
+                    }
+                }
+            }
+            return total;
+        }
+
         // --- guardar en la base ---
         // si algo falla se lanza el error y la pantalla lo muestra con un try/catch
 
@@ -555,6 +580,7 @@ namespace SumajPacha.Presentacion
             plantin.Tipo = "PLANTIN";
             plantin.Cultivo = cultivo.Nombre;
             plantin.Unidad = "unidad";
+            plantin.EsOrganico = true; // se guarda con es_organico = 1
 
             string sql = "INSERT INTO INSUMO (id_cultivo, nombre, tipo, unidad_medida, costo_unitario, es_organico) "
                 + "VALUES (@cultivo, @nombre, 'PLANTIN', 'unidad', 0, 1); "
