@@ -14,5 +14,18 @@
         {
             return Nombre.Split(' ')[0];
         }
+
+        // primera letra de las dos primeras palabras del nombre, ej: "Usuario Administrador" -> "UA"
+        public string Iniciales()
+        {
+            if (string.IsNullOrWhiteSpace(Nombre))
+                return "?";
+
+            string[] partes = Nombre.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (partes.Length == 1)
+                return partes[0].Substring(0, 1).ToUpper();
+
+            return (partes[0].Substring(0, 1) + partes[1].Substring(0, 1)).ToUpper();
+        }
     }
 }
