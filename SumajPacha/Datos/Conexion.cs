@@ -29,11 +29,11 @@ namespace SumajPacha.Presentacion
         }
 
         // mensaje de error cuando no se puede guardar
+        // ErroresBD traduce el numero de error de SQL Server a un mensaje claro (E-07)
         public static void MostrarError(string accion, Exception ex)
         {
-            MessageBox.Show("No se pudo " + accion + " en la base de datos.\n"
-                + "Revise que SQL Server esté encendido.\n\nDetalle: " + ex.Message,
-                "Base de datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("No se pudo " + accion + ".\n\n" + ErroresBD.MensajeAmigable(ex),
+                "Base de datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

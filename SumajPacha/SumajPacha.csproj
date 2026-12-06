@@ -8,6 +8,7 @@
     <Nullable>disable</Nullable>
     <RootNamespace>SumajPacha.Presentacion</RootNamespace>
     <AssemblyName>SumajPacha</AssemblyName>
+    <ApplicationIcon>Recursos\sumajpacha.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,6 +18,11 @@
   <!-- para conectarse a SQL Server -->
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+  </ItemGroup>
+
+  <!-- imagenes e iconos del programa: van dentro del .exe con el nombre "Recursos.archivo" -->
+  <ItemGroup>
+    <EmbeddedResource Include="Recursos\*.png;Recursos\*.ico" LogicalName="Recursos.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

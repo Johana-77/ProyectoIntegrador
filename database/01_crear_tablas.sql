@@ -9,6 +9,7 @@
 --   01_crear_tablas.sql  ->  02_insertar_datos.sql
 -- El 03_consultas.sql es solo para los reportes.
 -- OJO: si la base ya existe se borra y se vuelve a crear.
+-- Sprint S18: VISITA guarda quien la anulo y cuando (H-05) y se agregan indices por parcela (H-06).
 
 USE master;
 GO
@@ -130,6 +131,7 @@ CREATE TABLE ENTREGA (
 );
 
 -- visitas tecnicas a las parcelas
+-- una visita tampoco se borra: se anula y queda quien la anulo y cuando, igual que en ENTREGA (H-05)
 CREATE TABLE VISITA (
     id_visita INT IDENTITY(1,1) PRIMARY KEY,
     id_parcela INT NOT NULL,
@@ -138,8 +140,11 @@ CREATE TABLE VISITA (
     estado_parcela VARCHAR(20) NOT NULL CHECK (estado_parcela IN ('BUENO', 'REGULAR', 'MALO')),
     observacion VARCHAR(255) NULL,
     anulado BIT NOT NULL DEFAULT 0,
+    id_usuario_anula INT NULL,  -- quien la anulo
+    fecha_anulacion DATETIME NULL,  -- cuando se anulo
     CONSTRAINT FK_visita_parcela FOREIGN KEY (id_parcela) REFERENCES PARCELA(id_parcela),
-    CONSTRAINT FK_visita_usuario FOREIGN KEY (id_usuario) REFERENCES USUARIO(id_usuario)
+    CONSTRAINT FK_visita_usuario FOREIGN KEY (id_usuario) REFERENCES USUARIO(id_usuario),
+    CONSTRAINT FK_visita_usuario_anula FOREIGN KEY (id_usuario_anula) REFERENCES USUARIO(id_usuario)
 );
 
 -- en cada visita se cuentan las plantas vivas y los kg cosechados de cada cultivo
@@ -166,6 +171,12 @@ CREATE TABLE ALERTA (
     revisada BIT NOT NULL DEFAULT 0,
     CONSTRAINT FK_alerta_visita FOREIGN KEY (id_visita) REFERENCES VISITA(id_visita)
 );
+
+-- ---------- INDICES ----------
+-- aceleran las consultas por parcela y fecha: plantines entregados a una parcela
+-- y supervivencia de su ultima visita (consultas 2 y 6 de 03_consultas.sql) (H-06)
+CREATE INDEX IX_ENTREGA_parcela ON ENTREGA (id_parcela, fecha);
+CREATE INDEX IX_VISITA_parcela ON VISITA (id_parcela, fecha);
 GO
 
 

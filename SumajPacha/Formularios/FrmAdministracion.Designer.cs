@@ -204,28 +204,28 @@
             // 
             // colUsuariosNombre
             // 
-            this.colUsuariosNombre.FillWeight = 170F;
+            this.colUsuariosNombre.FillWeight = 150F;
             this.colUsuariosNombre.HeaderText = "Nombre";
             this.colUsuariosNombre.MinimumWidth = 6;
             this.colUsuariosNombre.Name = "colUsuariosNombre";
             // 
             // colUsuariosRol
             // 
-            this.colUsuariosRol.FillWeight = 110F;
+            this.colUsuariosRol.FillWeight = 95F;
             this.colUsuariosRol.HeaderText = "Rol";
             this.colUsuariosRol.MinimumWidth = 6;
             this.colUsuariosRol.Name = "colUsuariosRol";
             // 
             // colUsuariosPerfil
             // 
-            this.colUsuariosPerfil.FillWeight = 120F;
+            this.colUsuariosPerfil.FillWeight = 160F;
             this.colUsuariosPerfil.HeaderText = "Perfil";
             this.colUsuariosPerfil.MinimumWidth = 6;
             this.colUsuariosPerfil.Name = "colUsuariosPerfil";
             // 
             // colUsuariosEstado
             // 
-            this.colUsuariosEstado.FillWeight = 80F;
+            this.colUsuariosEstado.FillWeight = 75F;
             this.colUsuariosEstado.HeaderText = "Estado";
             this.colUsuariosEstado.MinimumWidth = 6;
             this.colUsuariosEstado.Name = "colUsuariosEstado";

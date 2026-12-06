@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
@@ -9,7 +10,10 @@ namespace SumajPacha.Presentacion
     {
         // colores del menú
         private readonly Color colorMenu = Color.FromArgb(70, 112, 45);
-        private readonly Color colorMenuActivo = Color.FromArgb(110, 145, 80);
+        private readonly Color colorMenuActivo = Color.FromArgb(247, 244, 236);   // crema, igual que el fondo
+        private readonly Color colorTextoActivo = Color.FromArgb(62, 123, 49);    // verde de los iconos activos
+
+        private Button botonActivo = null;   // boton del menu que esta seleccionado
 
         private Parcela parcelaEnAlerta = null;
 
@@ -18,16 +22,44 @@ namespace SumajPacha.Presentacion
         public FrmPrincipal()
         {
             InitializeComponent();
+            this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            CargarIconosMenu();
+            MarcarBoton(btnInicio);   // al abrir, Inicio aparece seleccionado
         }
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
             Usuario u = Sesion.UsuarioActual;
-            lblSaludo.Text = "Hola, " + u.PrimerNombre() + " · " + u.Rol;
+            lblSaludo.Text = SaludoSegunHora() + ", " + u.PrimerNombre();
+            lblFecha.Text = FechaDeHoy();
             tslUsuario.Text = "Usuario: " + u.NombreUsuario + " (" + u.Rol + ")";
             tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
 
+            // tarjeta del usuario abajo del menu
+            lblIniciales.Text = u.Iniciales();
+            lblNombreUsuario.Text = u.Nombre;
+            lblRolUsuario.Text = u.Rol;
+
             CargarResumen();
+        }
+
+        // buenos dias hasta las 12, buenas tardes hasta las 19 y despues buenas noches
+        private string SaludoSegunHora()
+        {
+            int hora = DateTime.Now.Hour;
+            if (hora < 12)
+                return "Buenos días";
+            if (hora < 19)
+                return "Buenas tardes";
+            return "Buenas noches";
+        }
+
+        // fecha en español, ej: "Domingo, 6 de diciembre de 2026"
+        private string FechaDeHoy()
+        {
+            CultureInfo espanol = new CultureInfo("es-BO");
+            string texto = DateTime.Today.ToString("dddd, d 'de' MMMM 'de' yyyy", espanol);
+            return texto.Substring(0, 1).ToUpper() + texto.Substring(1);
         }
 
         // --- panel de inicio ---
@@ -64,7 +96,14 @@ namespace SumajPacha.Presentacion
                 }
             }
             double supervivencia = Calculos.Supervivencia(vivas, entregados);
-            lblValorInd2.Text = supervivencia.ToString("0") + " %";
+            bool hayDatos = Calculos.HayDatos(entregados);
+
+            // sin visitas todavía no hay supervivencia que mostrar: se muestra una raya y no 0 % (H-12)
+            if (hayDatos)
+                lblValorInd2.Text = supervivencia.ToString("0") + " %";
+            else
+                lblValorInd2.Text = "—";
+            MostrarBarraSupervivencia(supervivencia, hayDatos);
 
             // todo lo cosechado en la campaña
             decimal kgCosechados = 0;
@@ -76,8 +115,40 @@ namespace SumajPacha.Presentacion
                 rendimiento = kgCosechados / superficie;
             lblValorInd3.Text = rendimiento.ToString("0.000");
 
-            double co2 = (double)kgCosechados * Calculos.FACTOR_CO2;
+            // CO2 evitado con el modelo de la sección 4.1: urea que reemplaza el abono orgánico (H-14)
+            double co2 = Calculos.Co2Evitado(Datos.SuperficieConAbonoOrganico());
             lblValorInd4.Text = co2.ToString("0.0");
+        }
+
+        // la barra se llena segun el porcentaje y toma el color de la alerta
+        private void MostrarBarraSupervivencia(double supervivencia, bool hayDatos)
+        {
+            // la rayita oscura marca el umbral (81 %): desde ahi ya no hay alerta
+            pnlMarca81.Left = (int)(pnlBarraFondo.Width * Calculos.UMBRAL_MEDIO / 100);
+
+            // sin visitas no se puede calcular: barra vacia y numero en gris
+            if (!hayDatos)
+            {
+                pnlBarraRelleno.Width = 0;
+                lblValorInd2.ForeColor = Color.Gray;
+                return;
+            }
+
+            double porcentaje = Math.Min(supervivencia, 100);   // por si un dato pasa de 100
+            pnlBarraRelleno.Width = (int)(pnlBarraFondo.Width * porcentaje / 100);
+
+            // mismos niveles del modelo: menos de 72 alta, menos de 81 media, 81 o mas sin alerta
+            Color color;
+            string nivel = Calculos.NivelAlerta(supervivencia);
+            if (nivel == "ALTO")
+                color = Color.FromArgb(198, 40, 40);     // rojo
+            else if (nivel == "MEDIO")
+                color = Color.FromArgb(230, 145, 30);    // naranja
+            else
+                color = Color.FromArgb(76, 140, 58);     // verde
+
+            pnlBarraRelleno.BackColor = color;
+            lblValorInd2.ForeColor = color;
         }
 
         private void CargarAlerta()
@@ -89,7 +160,8 @@ namespace SumajPacha.Presentacion
             foreach (Parcela p in Datos.Parcelas)
             {
                 Visita ultima = Datos.UltimaVisita(p);
-                if (ultima == null)
+                // sin plantines entregados la supervivencia no está definida y no cuenta como alerta (H-12)
+                if (ultima == null || !Calculos.HayDatos(ultima.TotalEntregados()))
                     continue;
 
                 double s = ultima.Supervivencia();
@@ -125,10 +197,11 @@ namespace SumajPacha.Presentacion
                 lblAlerta.ForeColor = Color.FromArgb(122, 82, 0);
             }
 
+            // el umbral que se muestra es el del nivel: 72 % para ALTO y 81 % para MEDIO (H-11)
             if (parcelasEnAlerta == 1)
             {
                 lblAlerta.Text = "⚠ Alerta " + nivel + ": parcela " + parcelaEnAlerta.Codigo + " con "
-                    + peor.ToString("0.0") + " % de supervivencia (umbral 81 %)";
+                    + peor.ToString("0.0") + " % de supervivencia (umbral " + Calculos.UmbralDe(nivel) + " %)";
             }
             else
             {
@@ -169,18 +242,46 @@ namespace SumajPacha.Presentacion
 
         // --- menú ---
 
+        // logo de la hoja arriba del menu y un icono blanco en cada boton
+        private void CargarIconosMenu()
+        {
+            picLogoMenu.Image = Imagenes.Cargar("logo_36.png");
+
+            PonerIcono(btnInicio, "icono_inicio.png");
+            PonerIcono(btnAdministracion, "icono_administracion.png");
+            PonerIcono(btnFamilias, "icono_familias.png");
+            PonerIcono(btnEntregas, "icono_entregas.png");
+            PonerIcono(btnVisitas, "icono_visitas.png");
+            PonerIcono(btnReportes, "icono_reportes.png");
+            PonerIcono(btnCerrarSesion, "icono_cerrar.png");
+        }
+
+        // pone el icono a la izquierda y el texto justo despues
+        private void PonerIcono(Button boton, string archivo)
+        {
+            boton.Image = Imagenes.Cargar(archivo);
+            boton.Tag = archivo;   // se guarda el nombre del icono para cambiarlo al verde
+            boton.ImageAlign = ContentAlignment.MiddleLeft;
+            boton.TextImageRelation = TextImageRelation.ImageBeforeText;
+            boton.Padding = new Padding(10, 0, 0, 0);
+        }
+
+        // el boton elegido queda crema con letra e icono verde; el anterior vuelve a ser normal
         private void MarcarBoton(Button boton)
         {
-            foreach (Control c in pnlMenu.Controls)
+            if (botonActivo != null)
             {
-                if (c is Button)
-                {
-                    c.BackColor = colorMenu;
-                    ((Button)c).FlatAppearance.BorderColor = colorMenu;
-                }
+                botonActivo.BackColor = colorMenu;
+                botonActivo.FlatAppearance.BorderColor = colorMenu;
+                botonActivo.ForeColor = Color.White;
+                botonActivo.Image = Imagenes.Cargar(botonActivo.Tag.ToString());
             }
+
             boton.BackColor = colorMenuActivo;
             boton.FlatAppearance.BorderColor = colorMenuActivo;
+            boton.ForeColor = colorTextoActivo;
+            boton.Image = Imagenes.Cargar(boton.Tag.ToString().Replace(".png", "_activo.png"));
+            botonActivo = boton;
         }
 
         private void AbrirFormulario(Form formulario, Button boton)

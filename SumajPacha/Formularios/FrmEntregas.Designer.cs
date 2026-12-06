@@ -110,6 +110,7 @@
             // 
             // cboParcela
             // 
+            this.cboParcela.DropDownWidth = 260;
             this.cboParcela.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboParcela.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboParcela.FormattingEnabled = true;
@@ -117,7 +118,7 @@
             });
             this.cboParcela.Location = new System.Drawing.Point(20, 76);
             this.cboParcela.Name = "cboParcela";
-            this.cboParcela.Size = new System.Drawing.Size(215, 25);
+            this.cboParcela.Size = new System.Drawing.Size(185, 25);
             this.cboParcela.TabIndex = 2;
             // 
             // lblInsumo
@@ -125,7 +126,7 @@
             this.lblInsumo.AutoSize = true;
             this.lblInsumo.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInsumo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblInsumo.Location = new System.Drawing.Point(250, 52);
+            this.lblInsumo.Location = new System.Drawing.Point(220, 52);
             this.lblInsumo.Name = "lblInsumo";
             this.lblInsumo.Size = new System.Drawing.Size(51, 18);
             this.lblInsumo.TabIndex = 3;
@@ -133,12 +134,13 @@
             // 
             // cboInsumo
             // 
+            this.cboInsumo.DropDownWidth = 260;
             this.cboInsumo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboInsumo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboInsumo.FormattingEnabled = true;
-            this.cboInsumo.Location = new System.Drawing.Point(250, 76);
+            this.cboInsumo.Location = new System.Drawing.Point(220, 76);
             this.cboInsumo.Name = "cboInsumo";
-            this.cboInsumo.Size = new System.Drawing.Size(215, 25);
+            this.cboInsumo.Size = new System.Drawing.Size(185, 25);
             this.cboInsumo.TabIndex = 4;
             this.cboInsumo.SelectedIndexChanged += new System.EventHandler(this.cboInsumo_SelectedIndexChanged);
             // 
@@ -147,7 +149,7 @@
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblCantidad.Location = new System.Drawing.Point(480, 52);
+            this.lblCantidad.Location = new System.Drawing.Point(420, 52);
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(62, 18);
             this.lblCantidad.TabIndex = 5;
@@ -156,7 +158,7 @@
             // numCantidad
             // 
             this.numCantidad.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numCantidad.Location = new System.Drawing.Point(480, 76);
+            this.numCantidad.Location = new System.Drawing.Point(420, 76);
             this.numCantidad.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -176,7 +178,7 @@
             this.lblUnidad.AutoSize = true;
             this.lblUnidad.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUnidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblUnidad.Location = new System.Drawing.Point(590, 52);
+            this.lblUnidad.Location = new System.Drawing.Point(530, 52);
             this.lblUnidad.Name = "lblUnidad";
             this.lblUnidad.Size = new System.Drawing.Size(50, 18);
             this.lblUnidad.TabIndex = 7;
@@ -190,7 +192,7 @@
             this.cboUnidad.Items.AddRange(new object[] {
             "plantines",
             "kg"});
-            this.cboUnidad.Location = new System.Drawing.Point(590, 76);
+            this.cboUnidad.Location = new System.Drawing.Point(530, 76);
             this.cboUnidad.Name = "cboUnidad";
             this.cboUnidad.Size = new System.Drawing.Size(115, 25);
             this.cboUnidad.TabIndex = 8;
@@ -200,7 +202,7 @@
             this.lblFecha.AutoSize = true;
             this.lblFecha.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFecha.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblFecha.Location = new System.Drawing.Point(720, 52);
+            this.lblFecha.Location = new System.Drawing.Point(660, 52);
             this.lblFecha.Name = "lblFecha";
             this.lblFecha.Size = new System.Drawing.Size(42, 18);
             this.lblFecha.TabIndex = 9;
@@ -210,7 +212,7 @@
             // 
             this.dtpFecha.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpFecha.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFecha.Location = new System.Drawing.Point(720, 76);
+            this.dtpFecha.Location = new System.Drawing.Point(660, 76);
             this.dtpFecha.Name = "dtpFecha";
             this.dtpFecha.Size = new System.Drawing.Size(120, 25);
             this.dtpFecha.TabIndex = 10;
@@ -220,7 +222,7 @@
             this.lblTecnico.AutoSize = true;
             this.lblTecnico.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTecnico.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblTecnico.Location = new System.Drawing.Point(855, 52);
+            this.lblTecnico.Location = new System.Drawing.Point(795, 52);
             this.lblTecnico.Name = "lblTecnico";
             this.lblTecnico.Size = new System.Drawing.Size(54, 18);
             this.lblTecnico.TabIndex = 11;
@@ -231,10 +233,10 @@
             this.txtTecnico.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(235)))));
             this.txtTecnico.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTecnico.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.txtTecnico.Location = new System.Drawing.Point(855, 76);
+            this.txtTecnico.Location = new System.Drawing.Point(795, 76);
             this.txtTecnico.Name = "txtTecnico";
             this.txtTecnico.ReadOnly = true;
-            this.txtTecnico.Size = new System.Drawing.Size(125, 27);
+            this.txtTecnico.Size = new System.Drawing.Size(185, 27);
             this.txtTecnico.TabIndex = 12;
             this.txtTecnico.Text = "Automático";
             // 

@@ -16,8 +16,9 @@ ORDER BY F.id_familia;
 
 -- 2. supervivencia de cada parcela
 -- supervivencia = plantas vivas en la ultima visita / plantines entregados * 100
+-- con 2 decimales, igual que la tabla ALERTA (H-03); NULLIF evita dividir entre 0
 SELECT T.id_parcela, CAST(T.entregados AS INT) AS entregados, T.vivas,
-       CAST(T.vivas * 100.0 / T.entregados AS DECIMAL(5,1)) AS supervivencia
+       CAST(T.vivas * 100.0 / NULLIF(T.entregados, 0) AS DECIMAL(5,2)) AS supervivencia
 FROM (
     SELECT P.id_parcela,
         (SELECT SUM(E.cantidad)
@@ -77,10 +78,11 @@ GROUP BY P.id_parcela, F.apellidos, P.superficie_m2;
 -- 7. CO2 que se evita por usar abono organico en vez de urea
 -- tomamos 0.030 kg de urea por m2
 -- la urea tiene 20% de carbono y 1 kg de carbono son 44/12 kg de CO2
+-- ISNULL devuelve 0 (y no NULL) si ninguna parcela recibio abono organico (H-04)
 DECLARE @urea_por_m2 DECIMAL(6,3) = 0.030;
 
-SELECT CAST(SUM(P.superficie_m2) * @urea_por_m2 AS DECIMAL(10,2)) AS urea_evitada_kg,
-       CAST(SUM(P.superficie_m2) * @urea_por_m2 * 0.20 * 44 / 12 AS DECIMAL(10,2)) AS co2_evitado_kg
+SELECT CAST(ISNULL(SUM(P.superficie_m2), 0) * @urea_por_m2 AS DECIMAL(10,2)) AS urea_evitada_kg,
+       CAST(ISNULL(SUM(P.superficie_m2), 0) * @urea_por_m2 * 0.20 * 44 / 12 AS DECIMAL(10,2)) AS co2_evitado_kg
 FROM PARCELA P
 WHERE P.id_parcela IN (SELECT E.id_parcela
                        FROM ENTREGA E
@@ -90,3 +92,6 @@ WHERE P.id_parcela IN (SELECT E.id_parcela
 -- 8. para anular una entrega (no se borra, solo se marca como anulada)
 -- se deja comentado para no anular nada sin querer
 -- UPDATE ENTREGA SET anulado = 1, id_usuario_anula = 1, fecha_anulacion = GETDATE() WHERE id_entrega = 3;
+
+-- 9. para anular una visita: tambien queda quien la anulo y cuando (H-05)
+-- UPDATE VISITA SET anulado = 1, id_usuario_anula = 1, fecha_anulacion = GETDATE() WHERE id_visita = 3;

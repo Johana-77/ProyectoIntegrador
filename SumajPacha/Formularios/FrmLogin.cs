@@ -11,6 +11,14 @@ namespace SumajPacha.Presentacion
         public FrmLogin()
         {
             InitializeComponent();
+            this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+
+            // paisaje del huerto como fondo de la ventana
+            this.BackgroundImage = Imagenes.Cargar("fondo_login.png");
+            this.BackgroundImageLayout = ImageLayout.Stretch;
+
+            // logo de la hoja en la tarjeta del formulario
+            picLogo.Image = Imagenes.Cargar("logo_48.png");
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)
