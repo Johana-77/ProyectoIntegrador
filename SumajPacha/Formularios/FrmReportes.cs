@@ -249,7 +249,7 @@ namespace SumajPacha.Presentacion
             sb.AppendLine();
 
             sb.AppendLine("Supervivencia por cultivo");
-            sb.AppendLine("Cultivo;Plantines entregados;Plantas vivas;Supervivencia (%)");
+            sb.AppendLine("Cultivo;Plantines entregados;Plantines vivos;Supervivencia (%)"); 
             foreach (ResumenCultivo r in resumen)
             {
                 if (r.Entregados > 0)

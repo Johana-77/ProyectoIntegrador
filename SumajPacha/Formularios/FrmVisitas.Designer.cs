@@ -235,7 +235,7 @@
             // 
             this.colSeguimientoVivas.DefaultCellStyle = dataGridViewCellStyle5;
             this.colSeguimientoVivas.FillWeight = 120F;
-            this.colSeguimientoVivas.HeaderText = "Plantas vivas";
+            this.colSeguimientoVivas.HeaderText = "Plantines vivos"; 
             this.colSeguimientoVivas.MinimumWidth = 6;
             this.colSeguimientoVivas.Name = "colSeguimientoVivas";
             // 
@@ -256,7 +256,7 @@
             this.lblRegla.Name = "lblRegla";
             this.lblRegla.Size = new System.Drawing.Size(401, 18);
             this.lblRegla.TabIndex = 11;
-            this.lblRegla.Text = "Las plantas vivas no pueden superar los plantines entregados";
+            this.lblRegla.Text = "Los plantines vivos no pueden superar los plantines entregados";
             // 
             // lblEstado
             // 

@@ -92,7 +92,7 @@ namespace SumajPacha.Presentacion
             Visita ultima = Datos.UltimaVisita(parcela);
             if (ultima == null)
             {
-                lblEstado.Text = "Primera visita de la parcela " + parcela.Codigo + ". Registre las plantas vivas de cada cultivo.";
+                lblEstado.Text = "Primera visita de la parcela " + parcela.Codigo + ". Registre los plantines vivos de cada cultivo.";
             }
             else
             {
@@ -147,7 +147,7 @@ namespace SumajPacha.Presentacion
             {
                 if (exigirTodo)
                 {
-                    celdaVivas.ErrorText = "Falta registrar las plantas vivas";
+                    celdaVivas.ErrorText = "Falta registrar los plantines vivos"; 
                     correcto = false;
                 }
             }
