@@ -9,7 +9,10 @@ namespace SumajPacha.Presentacion
     {
         // colores del menú
         private readonly Color colorMenu = Color.FromArgb(70, 112, 45);
-        private readonly Color colorMenuActivo = Color.FromArgb(110, 145, 80);
+        private readonly Color colorMenuActivo = Color.FromArgb(247, 244, 236);   // crema, igual que el fondo
+        private readonly Color colorTextoActivo = Color.FromArgb(62, 123, 49);    // verde de los iconos activos
+
+        private Button botonActivo = null;   // boton del menu que esta seleccionado
 
         private Parcela parcelaEnAlerta = null;
 
@@ -20,6 +23,7 @@ namespace SumajPacha.Presentacion
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
             CargarIconosMenu();
+            MarcarBoton(btnInicio);   // al abrir, Inicio aparece seleccionado
         }
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
@@ -189,23 +193,28 @@ namespace SumajPacha.Presentacion
         private void PonerIcono(Button boton, string archivo)
         {
             boton.Image = Imagenes.Cargar(archivo);
+            boton.Tag = archivo;   // se guarda el nombre del icono para cambiarlo al verde
             boton.ImageAlign = ContentAlignment.MiddleLeft;
             boton.TextImageRelation = TextImageRelation.ImageBeforeText;
             boton.Padding = new Padding(10, 0, 0, 0);
         }
 
+        // el boton elegido queda crema con letra e icono verde; el anterior vuelve a ser normal
         private void MarcarBoton(Button boton)
         {
-            foreach (Control c in pnlMenu.Controls)
+            if (botonActivo != null)
             {
-                if (c is Button)
-                {
-                    c.BackColor = colorMenu;
-                    ((Button)c).FlatAppearance.BorderColor = colorMenu;
-                }
+                botonActivo.BackColor = colorMenu;
+                botonActivo.FlatAppearance.BorderColor = colorMenu;
+                botonActivo.ForeColor = Color.White;
+                botonActivo.Image = Imagenes.Cargar(botonActivo.Tag.ToString());
             }
+
             boton.BackColor = colorMenuActivo;
             boton.FlatAppearance.BorderColor = colorMenuActivo;
+            boton.ForeColor = colorTextoActivo;
+            boton.Image = Imagenes.Cargar(boton.Tag.ToString().Replace(".png", "_activo.png"));
+            botonActivo = boton;
         }
 
         private void AbrirFormulario(Form formulario, Button boton)
