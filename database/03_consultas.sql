@@ -48,16 +48,22 @@ FROM FAMILIA F
 INNER JOIN COMUNIDAD C ON F.id_comunidad = C.id_comunidad
 GROUP BY C.nombre, F.sexo;
 
--- 5. familias por rango de edad
+-- 5. familias por rango de edad (mismos rangos que la pantalla Reportes)
 SELECT T.rango_edad, COUNT(*) AS familias
 FROM (
     SELECT CASE
-             WHEN DATEDIFF(YEAR, fecha_nacimiento, GETDATE()) < 30 THEN '18-29'
-             WHEN DATEDIFF(YEAR, fecha_nacimiento, GETDATE()) < 45 THEN '30-44'
-             WHEN DATEDIFF(YEAR, fecha_nacimiento, GETDATE()) < 60 THEN '45-59'
-             ELSE '60 o mas'
+             WHEN E.edad <= 30 THEN '18-30'
+             WHEN E.edad <= 50 THEN '31-50'
+             ELSE '51+'
            END AS rango_edad
-    FROM FAMILIA
+    FROM FAMILIA F
+    CROSS APPLY (
+        -- edad exacta: se resta 1 si este año todavía no cumplió años
+        SELECT DATEDIFF(YEAR, F.fecha_nacimiento, GETDATE())
+             - CASE WHEN DATEADD(YEAR, DATEDIFF(YEAR, F.fecha_nacimiento, GETDATE()), F.fecha_nacimiento)
+                         > CAST(GETDATE() AS DATE)
+                    THEN 1 ELSE 0 END AS edad
+    ) E
 ) T
 GROUP BY T.rango_edad;
 
