@@ -424,7 +424,7 @@
             // 
             // pnlBarra2
             // 
-            this.pnlBarra2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(104)))), ((int)(((byte)(55)))));
+            this.pnlBarra2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(157)))), ((int)(((byte)(143)))));
             this.pnlBarra2.Location = new System.Drawing.Point(215, 98);
             this.pnlBarra2.Name = "pnlBarra2";
             this.pnlBarra2.Size = new System.Drawing.Size(70, 282);
