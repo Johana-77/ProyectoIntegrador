@@ -36,6 +36,9 @@
             this.tslEspacio = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslUsuario = new System.Windows.Forms.ToolStripStatusLabel();
             this.pnlMenu = new System.Windows.Forms.Panel();
+            this.picLogoMenu = new System.Windows.Forms.PictureBox();
+            this.lblSistema = new System.Windows.Forms.Label();
+            this.lblSubtitulo = new System.Windows.Forms.Label();
             this.btnInicio = new System.Windows.Forms.Button();
             this.btnAdministracion = new System.Windows.Forms.Button();
             this.lblSeguimiento = new System.Windows.Forms.Label();
@@ -73,6 +76,7 @@
             this.pnlInd3.SuspendLayout();
             this.pnlInd4.SuspendLayout();
             this.pnlAlerta.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogoMenu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProximasVisitas)).BeginInit();
             this.SuspendLayout();
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(233)))));
@@ -133,11 +137,45 @@
             this.pnlMenu.Controls.Add(this.lblSeguimiento);
             this.pnlMenu.Controls.Add(this.btnAdministracion);
             this.pnlMenu.Controls.Add(this.btnInicio);
+            this.pnlMenu.Controls.Add(this.lblSubtitulo);
+            this.pnlMenu.Controls.Add(this.lblSistema);
+            this.pnlMenu.Controls.Add(this.picLogoMenu);
             this.pnlMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMenu.Location = new System.Drawing.Point(0, 0);
             this.pnlMenu.Name = "pnlMenu";
             this.pnlMenu.Size = new System.Drawing.Size(200, 576);
             this.pnlMenu.TabIndex = 1;
+            // 
+            // picLogoMenu
+            // 
+            this.picLogoMenu.Location = new System.Drawing.Point(16, 18);
+            this.picLogoMenu.Name = "picLogoMenu";
+            this.picLogoMenu.Size = new System.Drawing.Size(36, 36);
+            this.picLogoMenu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogoMenu.TabIndex = 8;
+            this.picLogoMenu.TabStop = false;
+            // 
+            // lblSistema
+            // 
+            this.lblSistema.AutoSize = true;
+            this.lblSistema.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSistema.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.lblSistema.Location = new System.Drawing.Point(58, 16);
+            this.lblSistema.Name = "lblSistema";
+            this.lblSistema.Size = new System.Drawing.Size(101, 20);
+            this.lblSistema.TabIndex = 9;
+            this.lblSistema.Text = "Sumaj Pacha";
+            // 
+            // lblSubtitulo
+            // 
+            this.lblSubtitulo.AutoSize = true;
+            this.lblSubtitulo.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSubtitulo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(224)))), ((int)(((byte)(180)))));
+            this.lblSubtitulo.Location = new System.Drawing.Point(59, 37);
+            this.lblSubtitulo.Name = "lblSubtitulo";
+            this.lblSubtitulo.Size = new System.Drawing.Size(99, 13);
+            this.lblSubtitulo.TabIndex = 10;
+            this.lblSubtitulo.Text = "Huertos familiares";
             // 
             // btnInicio
             // 
@@ -148,7 +186,7 @@
             this.btnInicio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInicio.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInicio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnInicio.Location = new System.Drawing.Point(10, 20);
+            this.btnInicio.Location = new System.Drawing.Point(10, 76);
             this.btnInicio.Name = "btnInicio";
             this.btnInicio.Size = new System.Drawing.Size(180, 38);
             this.btnInicio.TabIndex = 0;
@@ -166,7 +204,7 @@
             this.btnAdministracion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdministracion.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAdministracion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnAdministracion.Location = new System.Drawing.Point(10, 66);
+            this.btnAdministracion.Location = new System.Drawing.Point(10, 122);
             this.btnAdministracion.Name = "btnAdministracion";
             this.btnAdministracion.Size = new System.Drawing.Size(180, 38);
             this.btnAdministracion.TabIndex = 1;
@@ -180,7 +218,7 @@
             this.lblSeguimiento.AutoSize = true;
             this.lblSeguimiento.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSeguimiento.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.lblSeguimiento.Location = new System.Drawing.Point(20, 118);
+            this.lblSeguimiento.Location = new System.Drawing.Point(20, 174);
             this.lblSeguimiento.Name = "lblSeguimiento";
             this.lblSeguimiento.Size = new System.Drawing.Size(84, 18);
             this.lblSeguimiento.TabIndex = 2;
@@ -195,7 +233,7 @@
             this.btnFamilias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFamilias.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFamilias.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnFamilias.Location = new System.Drawing.Point(20, 146);
+            this.btnFamilias.Location = new System.Drawing.Point(20, 202);
             this.btnFamilias.Name = "btnFamilias";
             this.btnFamilias.Size = new System.Drawing.Size(170, 38);
             this.btnFamilias.TabIndex = 3;
@@ -213,7 +251,7 @@
             this.btnEntregas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEntregas.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEntregas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnEntregas.Location = new System.Drawing.Point(20, 186);
+            this.btnEntregas.Location = new System.Drawing.Point(20, 242);
             this.btnEntregas.Name = "btnEntregas";
             this.btnEntregas.Size = new System.Drawing.Size(170, 38);
             this.btnEntregas.TabIndex = 4;
@@ -231,7 +269,7 @@
             this.btnVisitas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnVisitas.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnVisitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnVisitas.Location = new System.Drawing.Point(20, 226);
+            this.btnVisitas.Location = new System.Drawing.Point(20, 282);
             this.btnVisitas.Name = "btnVisitas";
             this.btnVisitas.Size = new System.Drawing.Size(170, 38);
             this.btnVisitas.TabIndex = 5;
@@ -249,7 +287,7 @@
             this.btnReportes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReportes.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReportes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnReportes.Location = new System.Drawing.Point(10, 276);
+            this.btnReportes.Location = new System.Drawing.Point(10, 332);
             this.btnReportes.Name = "btnReportes";
             this.btnReportes.Size = new System.Drawing.Size(180, 38);
             this.btnReportes.TabIndex = 6;
@@ -267,7 +305,7 @@
             this.btnCerrarSesion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCerrarSesion.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCerrarSesion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnCerrarSesion.Location = new System.Drawing.Point(10, 322);
+            this.btnCerrarSesion.Location = new System.Drawing.Point(10, 378);
             this.btnCerrarSesion.Name = "btnCerrarSesion";
             this.btnCerrarSesion.Size = new System.Drawing.Size(180, 38);
             this.btnCerrarSesion.TabIndex = 7;
@@ -549,6 +587,7 @@
             this.Text = "Huertos Sumaj Pacha";
             this.Load += new System.EventHandler(this.FrmPrincipal_Load);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmPrincipal_FormClosing);
+            ((System.ComponentModel.ISupportInitialize)(this.picLogoMenu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProximasVisitas)).EndInit();
             this.ssEstado.ResumeLayout(false);
             this.ssEstado.PerformLayout();
@@ -576,6 +615,9 @@
         private System.Windows.Forms.ToolStripStatusLabel tslEspacio;
         private System.Windows.Forms.ToolStripStatusLabel tslUsuario;
         private System.Windows.Forms.Panel pnlMenu;
+        private System.Windows.Forms.PictureBox picLogoMenu;
+        private System.Windows.Forms.Label lblSistema;
+        private System.Windows.Forms.Label lblSubtitulo;
         private System.Windows.Forms.Button btnInicio;
         private System.Windows.Forms.Button btnAdministracion;
         private System.Windows.Forms.Label lblSeguimiento;
