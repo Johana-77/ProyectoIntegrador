@@ -190,21 +190,21 @@
             // 
             // colFamiliasSexo
             // 
-            this.colFamiliasSexo.FillWeight = 52F;
+            this.colFamiliasSexo.FillWeight = 70F;
             this.colFamiliasSexo.HeaderText = "Sexo";
             this.colFamiliasSexo.MinimumWidth = 6;
             this.colFamiliasSexo.Name = "colFamiliasSexo";
             // 
             // colFamiliasEdad
             // 
-            this.colFamiliasEdad.FillWeight = 52F;
+            this.colFamiliasEdad.FillWeight = 45F;
             this.colFamiliasEdad.HeaderText = "Edad";
             this.colFamiliasEdad.MinimumWidth = 6;
             this.colFamiliasEdad.Name = "colFamiliasEdad";
             // 
             // colFamiliasMiembros
             // 
-            this.colFamiliasMiembros.FillWeight = 84F;
+            this.colFamiliasMiembros.FillWeight = 73F;
             this.colFamiliasMiembros.HeaderText = "Miembros";
             this.colFamiliasMiembros.MinimumWidth = 6;
             this.colFamiliasMiembros.Name = "colFamiliasMiembros";
