@@ -59,6 +59,9 @@
             pnlInd2 = new Panel();
             lblValorInd2 = new Label();
             lblTituloInd2 = new Label();
+            pnlBarraFondo = new Panel();
+            pnlMarca81 = new Panel();
+            pnlBarraRelleno = new Panel();
             pnlInd3 = new Panel();
             lblUnidadInd3 = new Label();
             lblValorInd3 = new Label();
@@ -80,6 +83,7 @@
             ((ISupportInitialize)picLogoMenu).BeginInit();
             pnlInd1.SuspendLayout();
             pnlInd2.SuspendLayout();
+            pnlBarraFondo.SuspendLayout();
             pnlInd3.SuspendLayout();
             pnlInd4.SuspendLayout();
             pnlAlerta.SuspendLayout();
@@ -405,6 +409,7 @@
             // pnlInd2
             // 
             pnlInd2.BackColor = Color.FromArgb(234, 236, 218);
+            pnlInd2.Controls.Add(pnlBarraFondo);
             pnlInd2.Controls.Add(lblValorInd2);
             pnlInd2.Controls.Add(lblTituloInd2);
             pnlInd2.Location = new Point(413, 70);
@@ -433,6 +438,32 @@
             lblTituloInd2.TabIndex = 0;
             lblTituloInd2.Text = "Supervivencia\r\nde plantines";
             lblTituloInd2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlBarraFondo
+            // 
+            pnlBarraFondo.BackColor = Color.FromArgb(214, 219, 200);
+            pnlBarraFondo.Controls.Add(pnlMarca81);
+            pnlBarraFondo.Controls.Add(pnlBarraRelleno);
+            pnlBarraFondo.Location = new Point(20, 116);
+            pnlBarraFondo.Name = "pnlBarraFondo";
+            pnlBarraFondo.Size = new Size(135, 10);
+            pnlBarraFondo.TabIndex = 2;
+            // 
+            // pnlMarca81
+            // 
+            pnlMarca81.BackColor = Color.FromArgb(45, 58, 42);
+            pnlMarca81.Location = new Point(109, 0);
+            pnlMarca81.Name = "pnlMarca81";
+            pnlMarca81.Size = new Size(2, 10);
+            pnlMarca81.TabIndex = 0;
+            // 
+            // pnlBarraRelleno
+            // 
+            pnlBarraRelleno.BackColor = Color.FromArgb(76, 140, 58);
+            pnlBarraRelleno.Location = new Point(0, 0);
+            pnlBarraRelleno.Name = "pnlBarraRelleno";
+            pnlBarraRelleno.Size = new Size(121, 10);
+            pnlBarraRelleno.TabIndex = 1;
             // 
             // pnlInd3
             // 
@@ -657,6 +688,7 @@
             ((ISupportInitialize)picLogoMenu).EndInit();
             pnlInd1.ResumeLayout(false);
             pnlInd2.ResumeLayout(false);
+            pnlBarraFondo.ResumeLayout(false);
             pnlInd3.ResumeLayout(false);
             pnlInd4.ResumeLayout(false);
             pnlAlerta.ResumeLayout(false);
@@ -694,6 +726,9 @@
         private System.Windows.Forms.Label lblTituloInd1;
         private System.Windows.Forms.Label lblValorInd1;
         private System.Windows.Forms.Panel pnlInd2;
+        private System.Windows.Forms.Panel pnlBarraFondo;
+        private System.Windows.Forms.Panel pnlMarca81;
+        private System.Windows.Forms.Panel pnlBarraRelleno;
         private System.Windows.Forms.Label lblTituloInd2;
         private System.Windows.Forms.Label lblValorInd2;
         private System.Windows.Forms.Panel pnlInd3;
