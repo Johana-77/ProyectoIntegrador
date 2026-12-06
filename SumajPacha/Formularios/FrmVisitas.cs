@@ -283,7 +283,8 @@ namespace SumajPacha.Presentacion
             if (nivel == "")
                 resultado += " · sin alerta";
             else
-                resultado += " · Alerta " + nivel + " (umbral " + Calculos.UMBRAL_MEDIO + " %)";
+                // el umbral que se muestra es el del nivel: 72 % para ALTO y 81 % para MEDIO (H-11)
+                resultado += " · Alerta " + nivel + " (umbral " + Calculos.UmbralDe(nivel) + " %)";
 
             MessageBox.Show("Visita guardada.\n\n" + resultado, "Visita técnica", MessageBoxButtons.OK,
                 nivel == "" ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
