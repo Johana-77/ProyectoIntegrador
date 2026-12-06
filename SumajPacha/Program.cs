@@ -27,7 +27,7 @@ namespace SumajPacha.Presentacion
                     + "1. SQL Server Express esté instalado y encendido.\n"
                     + "2. Ejecutó los scripts de la carpeta database (01 y 02).\n"
                     + "3. El nombre del servidor en Datos\\Conexion.cs sea el correcto.\n\n"
-                    + "Detalle: " + ex.Message,
+                    + "Causa probable: " + ErroresBD.MensajeAmigable(ex),   // sin textos técnicos (E-07)
                     "Huertos Sumaj Pacha", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
