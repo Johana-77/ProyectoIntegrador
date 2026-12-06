@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
@@ -29,7 +30,8 @@ namespace SumajPacha.Presentacion
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
             Usuario u = Sesion.UsuarioActual;
-            lblSaludo.Text = "Hola, " + u.PrimerNombre() + " · " + u.Rol;
+            lblSaludo.Text = SaludoSegunHora() + ", " + u.PrimerNombre();
+            lblFecha.Text = FechaDeHoy();
             tslUsuario.Text = "Usuario: " + u.NombreUsuario + " (" + u.Rol + ")";
             tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
 
@@ -39,6 +41,25 @@ namespace SumajPacha.Presentacion
             lblRolUsuario.Text = u.Rol;
 
             CargarResumen();
+        }
+
+        // buenos dias hasta las 12, buenas tardes hasta las 19 y despues buenas noches
+        private string SaludoSegunHora()
+        {
+            int hora = DateTime.Now.Hour;
+            if (hora < 12)
+                return "Buenos días";
+            if (hora < 19)
+                return "Buenas tardes";
+            return "Buenas noches";
+        }
+
+        // fecha en español, ej: "Domingo, 6 de diciembre de 2026"
+        private string FechaDeHoy()
+        {
+            CultureInfo espanol = new CultureInfo("es-BO");
+            string texto = DateTime.Today.ToString("dddd, d 'de' MMMM 'de' yyyy", espanol);
+            return texto.Substring(0, 1).ToUpper() + texto.Substring(1);
         }
 
         // --- panel de inicio ---
