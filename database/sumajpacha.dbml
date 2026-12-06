@@ -1,11 +1,15 @@
-// Diagrama de la base de datos SumajPachaDB - proyecto Sumaj Pacha
+﻿// Diagrama de la base de datos SumajPachaDB - proyecto Sumaj Pacha
 // para verlo hay que pegar todo esto en https://dbdiagram.io
+// Version S18: VISITA guarda quien y cuando la anulo (igual que ENTREGA)
 
 Table COMUNIDAD {
   id_comunidad int [pk, increment]
   nombre varchar(100) [not null]
   distrito varchar(50)
   municipio varchar(50) [not null]
+  indexes {
+    (nombre, municipio) [unique, name: 'UQ_comunidad']
+  }
 }
 
 Table PROYECTO {
@@ -77,6 +81,9 @@ Table ENTREGA {
   anulado bit [not null, default: 0]
   id_usuario_anula int [ref: > USUARIO.id_usuario, note: 'quien la anulo']
   fecha_anulacion datetime [note: 'cuando se anulo']
+  indexes {
+    (id_parcela, fecha) [name: 'IX_ENTREGA_parcela']
+  }
 }
 
 Table VISITA {
@@ -87,6 +94,11 @@ Table VISITA {
   estado_parcela varchar(20) [not null, note: 'BUENO, REGULAR o MALO']
   observacion varchar(255)
   anulado bit [not null, default: 0]
+  id_usuario_anula int [ref: > USUARIO.id_usuario, note: 'quien la anulo (nuevo S18)']
+  fecha_anulacion datetime [note: 'cuando se anulo (nuevo S18)']
+  indexes {
+    (id_parcela, fecha) [name: 'IX_VISITA_parcela']
+  }
 }
 
 Table SEGUIMIENTO_CULTIVO {
@@ -96,7 +108,7 @@ Table SEGUIMIENTO_CULTIVO {
   plantas_vivas int [not null]
   kg_cosechados decimal(10,2) [not null, default: 0]
   indexes {
-    (id_visita, id_cultivo) [unique]
+    (id_visita, id_cultivo) [unique, name: 'UQ_seguimiento']
   }
 }
 
