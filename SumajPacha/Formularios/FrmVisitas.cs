@@ -18,12 +18,22 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            btnGuardarVisita.EnabledChanged += btnGuardarVisita_EnabledChanged;
         }
 
         // se usa cuando se abre desde el panel principal con una parcela elegida
         public FrmVisitas(string codigoParcela) : this()
         {
             parcelaInicial = codigoParcela;
+        }
+
+        // verde cuando ya se puede guardar, gris claro mientras falten datos (antes no se notaba la diferencia)
+        private void btnGuardarVisita_EnabledChanged(object sender, EventArgs e)
+        {
+            if (btnGuardarVisita.Enabled)
+                btnGuardarVisita.BackColor = Color.FromArgb(70, 112, 45);
+            else
+                btnGuardarVisita.BackColor = Color.FromArgb(205, 208, 198);
         }
 
         private void FrmVisitas_Load(object sender, EventArgs e)
