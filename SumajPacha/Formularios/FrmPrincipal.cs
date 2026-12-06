@@ -96,8 +96,14 @@ namespace SumajPacha.Presentacion
                 }
             }
             double supervivencia = Calculos.Supervivencia(vivas, entregados);
-            lblValorInd2.Text = supervivencia.ToString("0") + " %";
-            MostrarBarraSupervivencia(supervivencia, entregados > 0);
+            bool hayDatos = Calculos.HayDatos(entregados);
+
+            // sin visitas todavía no hay supervivencia que mostrar: se muestra una raya y no 0 % (H-12)
+            if (hayDatos)
+                lblValorInd2.Text = supervivencia.ToString("0") + " %";
+            else
+                lblValorInd2.Text = "—";
+            MostrarBarraSupervivencia(supervivencia, hayDatos);
 
             // todo lo cosechado en la campaña
             decimal kgCosechados = 0;
@@ -153,7 +159,8 @@ namespace SumajPacha.Presentacion
             foreach (Parcela p in Datos.Parcelas)
             {
                 Visita ultima = Datos.UltimaVisita(p);
-                if (ultima == null)
+                // sin plantines entregados la supervivencia no está definida y no cuenta como alerta (H-12)
+                if (ultima == null || !Calculos.HayDatos(ultima.TotalEntregados()))
                     continue;
 
                 double s = ultima.Supervivencia();
@@ -189,10 +196,11 @@ namespace SumajPacha.Presentacion
                 lblAlerta.ForeColor = Color.FromArgb(122, 82, 0);
             }
 
+            // el umbral que se muestra es el del nivel: 72 % para ALTO y 81 % para MEDIO (H-11)
             if (parcelasEnAlerta == 1)
             {
                 lblAlerta.Text = "⚠ Alerta " + nivel + ": parcela " + parcelaEnAlerta.Codigo + " con "
-                    + peor.ToString("0.0") + " % de supervivencia (umbral 81 %)";
+                    + peor.ToString("0.0") + " % de supervivencia (umbral " + Calculos.UmbralDe(nivel) + " %)";
             }
             else
             {
