@@ -741,9 +741,10 @@ namespace SumajPacha.Presentacion
                 }
 
                 // alerta MEDIO si es menos de 81%, CRITICO si es menos de 72% (en pantalla sale como ALTO)
+                // sin plantines entregados la supervivencia no está definida y no se genera alerta (H-12)
                 double supervivencia = visita.Supervivencia();
                 string nivel = Calculos.NivelAlerta(supervivencia);
-                if (nivel != "")
+                if (nivel != "" && Calculos.HayDatos(visita.TotalEntregados()))
                 {
                     string sqlAlerta = "INSERT INTO ALERTA (id_visita, supervivencia, umbral_aplicado, nivel_riesgo) "
                         + "VALUES (@visita, @supervivencia, @umbral, @nivel)";
@@ -751,17 +752,10 @@ namespace SumajPacha.Presentacion
                     using (SqlCommand cmd = new SqlCommand(sqlAlerta, cn, tx))
                     {
                         cmd.Parameters.AddWithValue("@visita", idVisita);
-                        cmd.Parameters.AddWithValue("@supervivencia", Math.Round((decimal)supervivencia, 2));
-                        if (nivel == "ALTO")
-                        {
-                            cmd.Parameters.AddWithValue("@umbral", (decimal)Calculos.UMBRAL_ALTO);
-                            cmd.Parameters.AddWithValue("@nivel", "CRITICO");
-                        }
-                        else
-                        {
-                            cmd.Parameters.AddWithValue("@umbral", (decimal)Calculos.UMBRAL_MEDIO);
-                            cmd.Parameters.AddWithValue("@nivel", "MEDIO");
-                        }
+                        // mismo redondeo que SQL Server, para que ALERTA y los reportes coincidan (H-02)
+                        cmd.Parameters.AddWithValue("@supervivencia", Calculos.Redondear(supervivencia));
+                        cmd.Parameters.AddWithValue("@umbral", (decimal)Calculos.UmbralDe(nivel));
+                        cmd.Parameters.AddWithValue("@nivel", nivel == "ALTO" ? "CRITICO" : "MEDIO");
                         cmd.ExecuteNonQuery();
                     }
                 }
