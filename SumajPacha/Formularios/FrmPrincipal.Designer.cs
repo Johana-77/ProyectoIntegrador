@@ -52,6 +52,7 @@
             lblSistema = new Label();
             picLogoMenu = new PictureBox();
             lblSaludo = new Label();
+            lblFecha = new Label();
             pnlInd1 = new Panel();
             lblValorInd1 = new Label();
             lblTituloInd1 = new Label();
@@ -353,11 +354,21 @@
             lblSaludo.AutoSize = true;
             lblSaludo.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSaludo.ForeColor = Color.FromArgb(79, 115, 50);
-            lblSaludo.Location = new Point(224, 20);
+            lblSaludo.Location = new Point(224, 12);
             lblSaludo.Name = "lblSaludo";
             lblSaludo.Size = new Size(199, 30);
             lblSaludo.TabIndex = 2;
             lblSaludo.Text = "Hola, usuario · Rol";
+            // 
+            // lblFecha
+            // 
+            lblFecha.AutoSize = true;
+            lblFecha.ForeColor = Color.FromArgb(107, 117, 101);
+            lblFecha.Location = new Point(226, 46);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(97, 17);
+            lblFecha.TabIndex = 10;
+            lblFecha.Text = "Fecha de hoy";
             // 
             // pnlInd1
             // 
@@ -625,6 +636,7 @@
             Controls.Add(pnlInd3);
             Controls.Add(pnlInd2);
             Controls.Add(pnlInd1);
+            Controls.Add(lblFecha);
             Controls.Add(lblSaludo);
             Controls.Add(pnlMenu);
             Controls.Add(ssEstado);
@@ -677,6 +689,7 @@
         private System.Windows.Forms.Label lblNombreUsuario;
         private System.Windows.Forms.Label lblRolUsuario;
         private System.Windows.Forms.Label lblSaludo;
+        private System.Windows.Forms.Label lblFecha;
         private System.Windows.Forms.Panel pnlInd1;
         private System.Windows.Forms.Label lblTituloInd1;
         private System.Windows.Forms.Label lblValorInd1;
