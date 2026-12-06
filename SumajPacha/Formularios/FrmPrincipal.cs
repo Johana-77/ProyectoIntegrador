@@ -33,6 +33,11 @@ namespace SumajPacha.Presentacion
             tslUsuario.Text = "Usuario: " + u.NombreUsuario + " (" + u.Rol + ")";
             tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
 
+            // tarjeta del usuario abajo del menu
+            lblIniciales.Text = u.Iniciales();
+            lblNombreUsuario.Text = u.Nombre;
+            lblRolUsuario.Text = u.Rol;
+
             CargarResumen();
         }
 
