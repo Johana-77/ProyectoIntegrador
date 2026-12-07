@@ -231,7 +231,10 @@ namespace SumajPacha.Presentacion
         {
             dgvCultivos.Rows.Clear();
             foreach (Cultivo c in Datos.Cultivos)
-                dgvCultivos.Rows.Add(c.Nombre, c.DiasCosecha, c.PrecioReferencia.ToString("0.00"));
+            {
+                int fila = dgvCultivos.Rows.Add(c.Nombre, c.DiasCosecha, c.PrecioReferencia.ToString("0.00"));
+                dgvCultivos.Rows[fila].Tag = c;
+            }
             dgvCultivos.ClearSelection();
 
             lstInsumos.Items.Clear();
@@ -241,6 +244,13 @@ namespace SumajPacha.Presentacion
             lstComunidades.Items.Clear();
             foreach (string c in Datos.Comunidades)
                 lstComunidades.Items.Add(c);
+        }
+
+        // el catálogo es para consultar: las filas no quedan marcadas al hacer clic (R-11)
+        // (los colores de selección son los mismos de la fila y además se quita la selección)
+        private void dgvCultivos_SelectionChanged(object sender, EventArgs e)
+        {
+            dgvCultivos.ClearSelection();
         }
 
         private void btnAgregarCultivo_Click(object sender, EventArgs e)
