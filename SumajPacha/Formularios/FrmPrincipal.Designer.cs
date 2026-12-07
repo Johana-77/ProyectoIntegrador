@@ -282,13 +282,13 @@
             // lblSeguimiento
             // 
             lblSeguimiento.AutoSize = true;
-            lblSeguimiento.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSeguimiento.ForeColor = Color.FromArgb(255, 255, 255);
-            lblSeguimiento.Location = new Point(20, 174);
+            lblSeguimiento.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSeguimiento.ForeColor = Color.FromArgb(200, 224, 180);
+            lblSeguimiento.Location = new Point(22, 174);
             lblSeguimiento.Name = "lblSeguimiento";
-            lblSeguimiento.Size = new Size(88, 19);
+            lblSeguimiento.Size = new Size(84, 13);
             lblSeguimiento.TabIndex = 2;
-            lblSeguimiento.Text = "Seguimiento";
+            lblSeguimiento.Text = "SEGUIMIENTO";
             // 
             // btnAdministracion
             // 
