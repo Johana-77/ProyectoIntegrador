@@ -105,6 +105,7 @@
             this.txtBuscar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBuscar.Location = new System.Drawing.Point(130, 54);
             this.txtBuscar.Name = "txtBuscar";
+            this.txtBuscar.PlaceholderText = "Nombre, apellido, código, sexo, edad o miembros";
             this.txtBuscar.Size = new System.Drawing.Size(330, 27);
             this.txtBuscar.TabIndex = 2;
             this.txtBuscar.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtBuscar_KeyDown);

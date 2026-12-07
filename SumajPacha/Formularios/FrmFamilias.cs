@@ -52,12 +52,17 @@ namespace SumajPacha.Presentacion
             if (texto == "")
             {
                 MostrarFamilias(Datos.Familias);
-                MessageBox.Show("Escriba qué familia quiere buscar (por ejemplo un nombre, un apellido o el código F-03).\n"
+                MessageBox.Show("Escriba qué familia quiere buscar: un nombre, un apellido, el código (F-03),\n"
+                    + "mujer u hombre, una edad o un número de miembros.\n\n"
                     + "Mientras tanto se muestran todas las familias.",
                     "Buscar familia", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtBuscar.Focus();
                 return;
             }
+
+            // si se escribió un número se compara con la edad y con el número de miembros (R-19)
+            int numero;
+            bool esNumero = int.TryParse(texto, out numero);
 
             List<Familia> encontradas = new List<Familia>();
             foreach (Familia f in Datos.Familias)
@@ -65,7 +70,9 @@ namespace SumajPacha.Presentacion
                 if (f.Codigo.ToLower().Contains(texto)
                     || f.Nombres.ToLower().Contains(texto)
                     || f.Apellidos.ToLower().Contains(texto)
-                    || f.Comunidad.ToLower().Contains(texto))
+                    || f.Comunidad.ToLower().Contains(texto)
+                    || CoincideSexo(f, texto)
+                    || (esNumero && (f.Edad == numero || f.Miembros == numero)))
                 {
                     encontradas.Add(f);
                 }
@@ -78,6 +85,13 @@ namespace SumajPacha.Presentacion
                 MessageBox.Show("No se encontró ninguna familia con \"" + txtBuscar.Text.Trim() + "\".",
                     "Buscar familia", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        // sexo de la familia: se acepta "mujer", "mujeres", "hombre" u "hombres" (R-19)
+        private bool CoincideSexo(Familia familia, string texto)
+        {
+            string sexo = familia.Sexo.ToLower();
+            return texto == sexo || texto == sexo + "es";
         }
 
         // buscar también con la tecla Enter
