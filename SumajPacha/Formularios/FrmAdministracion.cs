@@ -241,9 +241,8 @@ namespace SumajPacha.Presentacion
             foreach (Insumo i in Datos.Insumos)
                 lstInsumos.Items.Add(i.Nombre);
 
-            lstComunidades.Items.Clear();
-            foreach (string c in Datos.Comunidades)
-                lstComunidades.Items.Add(c);
+            // la comunidad ya no es una lista para elegir: el proyecto trabaja solo en Melga (R-16)
+            lblComunidad.Text = Reglas.COMUNIDAD + " (Sacaba) · única comunidad del proyecto";
         }
 
         // el catálogo es para consultar: las filas no quedan marcadas al hacer clic (R-11)

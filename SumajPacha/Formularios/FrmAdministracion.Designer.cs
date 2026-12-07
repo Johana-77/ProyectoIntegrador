@@ -76,7 +76,7 @@
             this.lblInsumos = new System.Windows.Forms.Label();
             this.lstInsumos = new System.Windows.Forms.ListBox();
             this.lblComunidades = new System.Windows.Forms.Label();
-            this.lstComunidades = new System.Windows.Forms.ListBox();
+            this.lblComunidad = new System.Windows.Forms.Label();
             this.lblNotaAdmin = new System.Windows.Forms.Label();
             this.tabAdministracion.SuspendLayout();
             this.tabUsuarios.SuspendLayout();
@@ -527,7 +527,7 @@
             this.pnlCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlCatalogos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCatalogos.Controls.Add(this.lblNotaAdmin);
-            this.pnlCatalogos.Controls.Add(this.lstComunidades);
+            this.pnlCatalogos.Controls.Add(this.lblComunidad);
             this.pnlCatalogos.Controls.Add(this.lblComunidades);
             this.pnlCatalogos.Controls.Add(this.lstInsumos);
             this.pnlCatalogos.Controls.Add(this.lblInsumos);
@@ -643,19 +643,20 @@
             this.lblComunidades.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
             this.lblComunidades.Location = new System.Drawing.Point(16, 392);
             this.lblComunidades.Name = "lblComunidades";
-            this.lblComunidades.Size = new System.Drawing.Size(93, 18);
+            this.lblComunidades.Size = new System.Drawing.Size(78, 18);
             this.lblComunidades.TabIndex = 5;
-            this.lblComunidades.Text = "Comunidades";
+            this.lblComunidades.Text = "Comunidad";
             // 
-            // lstComunidades
+            // lblComunidad
             // 
-            this.lstComunidades.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstComunidades.FormattingEnabled = true;
-            this.lstComunidades.ItemHeight = 20;
-            this.lstComunidades.Location = new System.Drawing.Point(14, 416);
-            this.lstComunidades.Name = "lstComunidades";
-            this.lstComunidades.Size = new System.Drawing.Size(446, 24);
-            this.lstComunidades.TabIndex = 6;
+            this.lblComunidad.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblComunidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
+            this.lblComunidad.Location = new System.Drawing.Point(16, 416);
+            this.lblComunidad.Name = "lblComunidad";
+            this.lblComunidad.Size = new System.Drawing.Size(444, 24);
+            this.lblComunidad.TabIndex = 6;
+            this.lblComunidad.Text = "Melga";
+            this.lblComunidad.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblNotaAdmin
             // 
@@ -742,7 +743,7 @@
         private System.Windows.Forms.Label lblInsumos;
         private System.Windows.Forms.ListBox lstInsumos;
         private System.Windows.Forms.Label lblComunidades;
-        private System.Windows.Forms.ListBox lstComunidades;
+        private System.Windows.Forms.Label lblComunidad;
         private System.Windows.Forms.Label lblNotaAdmin;
     }
 }
