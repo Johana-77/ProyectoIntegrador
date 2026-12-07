@@ -602,6 +602,25 @@ namespace SumajPacha.Presentacion
             Insumos.Add(plantin);
         }
 
+        // cambia los días a cosecha y el precio de referencia de un cultivo del catálogo (R-14).
+        // el nombre no se cambia: identifica al cultivo en sus plantines, en las entregas y en el seguimiento de las visitas
+        public static void ActualizarCultivo(Cultivo cultivo, int diasCosecha, decimal precioReferencia)
+        {
+            string sql = "UPDATE CULTIVO SET dias_a_cosecha = @dias, precio_ref_kg = @precio WHERE id_cultivo = @id";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@dias", diasCosecha);
+                cmd.Parameters.AddWithValue("@precio", precioReferencia);
+                cmd.Parameters.AddWithValue("@id", cultivo.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            cultivo.DiasCosecha = diasCosecha;
+            cultivo.PrecioReferencia = precioReferencia;
+        }
+
         private static Insumo CrearInsumoPlantin(SqlConnection cn, SqlTransaction tx, Cultivo cultivo)
         {
             Insumo plantin = new Insumo();
