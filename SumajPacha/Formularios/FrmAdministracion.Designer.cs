@@ -48,6 +48,7 @@
             this.btnNuevoUsuario = new System.Windows.Forms.Button();
             this.btnEditar = new System.Windows.Forms.Button();
             this.btnDesactivar = new System.Windows.Forms.Button();
+            this.btnEliminar = new System.Windows.Forms.Button();
             this.tabCatalogos = new System.Windows.Forms.TabPage();
             this.lblNuevoCultivo = new System.Windows.Forms.Label();
             this.lblNombreCultivo = new System.Windows.Forms.Label();
@@ -147,6 +148,7 @@
             // tabUsuarios
             // 
             this.tabUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabUsuarios.Controls.Add(this.btnEliminar);
             this.tabUsuarios.Controls.Add(this.btnDesactivar);
             this.tabUsuarios.Controls.Add(this.btnEditar);
             this.tabUsuarios.Controls.Add(this.btnNuevoUsuario);
@@ -281,6 +283,23 @@
             this.btnDesactivar.Text = "Desactivar";
             this.btnDesactivar.UseVisualStyleBackColor = false;
             this.btnDesactivar.Click += new System.EventHandler(this.btnDesactivar_Click);
+            // 
+            // btnEliminar
+            // 
+            this.btnEliminar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(42)))), ((int)(((byte)(25)))));
+            this.btnEliminar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEliminar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(42)))), ((int)(((byte)(25)))));
+            this.btnEliminar.FlatAppearance.BorderSize = 0;
+            this.btnEliminar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEliminar.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEliminar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnEliminar.Location = new System.Drawing.Point(590, 420);
+            this.btnEliminar.Name = "btnEliminar";
+            this.btnEliminar.Size = new System.Drawing.Size(176, 40);
+            this.btnEliminar.TabIndex = 5;
+            this.btnEliminar.Text = "Eliminar";
+            this.btnEliminar.UseVisualStyleBackColor = false;
+            this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
             // 
             // tabCatalogos
             // 
@@ -689,6 +708,7 @@
         private System.Windows.Forms.Button btnNuevoUsuario;
         private System.Windows.Forms.Button btnEditar;
         private System.Windows.Forms.Button btnDesactivar;
+        private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.TabPage tabCatalogos;
         private System.Windows.Forms.Label lblNuevoCultivo;
         private System.Windows.Forms.Label lblNombreCultivo;

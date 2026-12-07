@@ -8,6 +8,7 @@ namespace SumajPacha.Presentacion
     {
         private readonly Color colorBoton = Color.FromArgb(70, 112, 45);
         private readonly Color colorBotonInactivo = Color.FromArgb(205, 208, 198);   // igual que en Visitas
+        private readonly Color colorBotonEliminar = Color.FromArgb(176, 42, 25);     // rojo: la acción no se deshace
 
         public FrmAdministracion()
         {
@@ -82,8 +83,9 @@ namespace SumajPacha.Presentacion
             Usuario u = UsuarioSeleccionado();
             bool hayUsuario = u != null && Sesion.EsAdministrador();
 
-            HabilitarBoton(btnEditar, hayUsuario);
-            HabilitarBoton(btnDesactivar, hayUsuario);
+            HabilitarBoton(btnEditar, hayUsuario, colorBoton);
+            HabilitarBoton(btnDesactivar, hayUsuario, colorBoton);
+            HabilitarBoton(btnEliminar, hayUsuario, colorBotonEliminar);
 
             if (u != null && !u.Activo)
                 btnDesactivar.Text = "Activar";
@@ -92,10 +94,10 @@ namespace SumajPacha.Presentacion
         }
 
         // un botón desactivado se ve gris para que se note que todavía no se puede usar
-        private void HabilitarBoton(Button boton, bool habilitado)
+        private void HabilitarBoton(Button boton, bool habilitado, Color colorActivo)
         {
             boton.Enabled = habilitado;
-            boton.BackColor = habilitado ? colorBoton : colorBotonInactivo;
+            boton.BackColor = habilitado ? colorActivo : colorBotonInactivo;
             boton.FlatAppearance.BorderColor = boton.BackColor;
         }
 
@@ -165,6 +167,62 @@ namespace SumajPacha.Presentacion
                 }
                 MostrarUsuarios(u);
             }
+        }
+
+        // borra un usuario creado por error, igual que se puede desactivar (R-10).
+        // si ya registró o anuló entregas o visitas no se borra: el historial tiene que seguir diciendo
+        // quién hizo cada registro; en ese caso se ofrece desactivarlo
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            Usuario u = UsuarioSeleccionado();
+            if (u == null)
+                return; // sin usuario elegido el botón está desactivado
+
+            if (u == Sesion.UsuarioActual)
+            {
+                MessageBox.Show("No puede eliminar su propio usuario.", "Eliminar usuario",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int registros;
+            try
+            {
+                registros = Datos.RegistrosDelUsuario(u);
+            }
+            catch (Exception ex)
+            {
+                Conexion.MostrarError("revisar los registros del usuario", ex);
+                return;
+            }
+
+            if (registros > 0)
+            {
+                MessageBox.Show("No se puede eliminar a " + u.Nombre + " porque tiene " + registros
+                    + " registro(s) de entregas o visitas a su nombre, y el historial debe conservar quién los hizo.\n\n"
+                    + "Si ya no trabaja en el proyecto, use \"Desactivar\": no podrá iniciar sesión y sus registros se conservan.",
+                    "Eliminar usuario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult r = MessageBox.Show("¿Eliminar al usuario " + u.Nombre + " (" + u.NombreUsuario + ")?\n\n"
+                + "Esta acción no se puede deshacer.", "Eliminar usuario",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (r != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Datos.EliminarUsuario(u);
+            }
+            catch (Exception ex)
+            {
+                Conexion.MostrarError("eliminar el usuario", ex);
+                return;
+            }
+
+            MostrarUsuarios();
+            MessageBox.Show("Usuario eliminado.", "Eliminar usuario", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // --- catálogos ---
