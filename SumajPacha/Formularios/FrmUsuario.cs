@@ -46,6 +46,12 @@ namespace SumajPacha.Presentacion
                 Aviso("Escriba el nombre completo.", txtNombre);
                 return;
             }
+            // por si se pegó un texto con números (R-05)
+            if (!Validaciones.EsNombreValido(nombre))
+            {
+                Aviso("El nombre completo solo puede tener letras y espacios, sin números.", txtNombre);
+                return;
+            }
             if (nombreUsuario == "")
             {
                 Aviso("Escriba el nombre de usuario.", txtUsuario);
@@ -113,6 +119,14 @@ namespace SumajPacha.Presentacion
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        // el nombre de la persona no lleva números: esas teclas no se escriben (R-05)
+        private void txtNombre_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // las teclas de control (borrar, Ctrl+C, Ctrl+V...) sí se dejan pasar
+            if (!char.IsControl(e.KeyChar) && !Validaciones.EsCaracterDeNombre(e.KeyChar))
+                e.Handled = true;
         }
 
         private void Aviso(string mensaje, Control control)
