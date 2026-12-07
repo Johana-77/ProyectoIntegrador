@@ -15,6 +15,9 @@ namespace SumajPacha.Presentacion
 
         private Button botonActivo = null;   // boton del menu que esta seleccionado
 
+        // pantalla que se esta mostrando dentro de la ventana (null cuando se ve el inicio) (R-03)
+        private Form pantallaActual = null;
+
         private Parcela parcelaEnAlerta = null;
 
         public bool SesionCerrada { get; private set; }
@@ -284,21 +287,48 @@ namespace SumajPacha.Presentacion
             botonActivo = boton;
         }
 
+        // la pantalla se abre dentro del panel de contenido, en la misma ventana (R-03):
+        // antes cada opcion del menu abria una ventana nueva y en la barra de tareas se juntaban varias
         private void AbrirFormulario(Form formulario, Button boton)
         {
+            CerrarPantallaActual();
             MarcarBoton(boton);
-            formulario.ShowDialog(this);
-            formulario.Dispose();
 
-            // al volver se actualiza el resumen con lo que se registró
+            formulario.TopLevel = false;                        // deja de ser una ventana aparte
+            formulario.FormBorderStyle = FormBorderStyle.None;  // sin barra de titulo propia
+            formulario.Dock = DockStyle.Fill;                   // ocupa todo el panel de contenido
+
+            pnlInicio.Visible = false;
+            pnlContenido.Controls.Add(formulario);
+            pantallaActual = formulario;
+            this.Text = formulario.Text;   // el titulo de la ventana dice en que pantalla se esta
+            formulario.Show();
+        }
+
+        // quita la pantalla abierta y libera su memoria
+        private void CerrarPantallaActual()
+        {
+            if (pantallaActual == null)
+                return;
+
+            pnlContenido.Controls.Remove(pantallaActual);
+            pantallaActual.Dispose();
+            pantallaActual = null;
+        }
+
+        // vuelve al inicio y actualiza el resumen con lo que se registró en las otras pantallas
+        private void MostrarInicio()
+        {
+            CerrarPantallaActual();
             MarcarBoton(btnInicio);
+            this.Text = "Huertos Sumaj Pacha";
+            pnlInicio.Visible = true;
             CargarResumen();
         }
 
         private void btnInicio_Click(object sender, EventArgs e)
         {
-            MarcarBoton(btnInicio);
-            CargarResumen();
+            MostrarInicio();
         }
 
         // el rol Consulta solo ve el inicio y los reportes, no registra nada

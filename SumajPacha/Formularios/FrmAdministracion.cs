@@ -60,7 +60,9 @@ namespace SumajPacha.Presentacion
         private void btnNuevoUsuario_Click(object sender, EventArgs e)
         {
             FrmUsuario frm = new FrmUsuario(null);
-            if (frm.ShowDialog(this) == DialogResult.OK)
+            // esta pantalla ahora va dentro de la ventana principal (R-03): el dueño del cuadro
+            // de diálogo tiene que ser la ventana principal, que es la de nivel superior
+            if (frm.ShowDialog(this.TopLevelControl) == DialogResult.OK)
                 MostrarUsuarios();
             frm.Dispose();
         }
@@ -76,7 +78,7 @@ namespace SumajPacha.Presentacion
             }
 
             FrmUsuario frm = new FrmUsuario(u);
-            if (frm.ShowDialog(this) == DialogResult.OK)
+            if (frm.ShowDialog(this.TopLevelControl) == DialogResult.OK)
                 MostrarUsuarios();
             frm.Dispose();
         }
