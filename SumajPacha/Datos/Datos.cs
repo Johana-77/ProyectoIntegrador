@@ -749,6 +749,26 @@ namespace SumajPacha.Presentacion
             entrega.FechaAnulacion = DateTime.Now;
         }
 
+        // deshace la anulación de una entrega que se anuló por error (R-26): vuelve a estar vigente y a contar
+        // en los plantines entregados y en la supervivencia. Se limpian quién y cuándo la anuló porque
+        // esos datos solo tienen sentido mientras la entrega está anulada
+        public static void RestaurarEntrega(Entrega entrega)
+        {
+            string sql = "UPDATE ENTREGA SET anulado = 0, id_usuario_anula = NULL, fecha_anulacion = NULL "
+                + "WHERE id_entrega = @id";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@id", entrega.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            entrega.Anulada = false;
+            entrega.AnuladaPor = null;
+            entrega.FechaAnulacion = null;
+        }
+
         // --- visitas ---
 
         // guarda la visita, las plantas vivas de cada cultivo y, si hace falta, la alerta
