@@ -1,10 +1,14 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
 {
     public partial class FrmAdministracion : Form
     {
+        private readonly Color colorBoton = Color.FromArgb(70, 112, 45);
+        private readonly Color colorBotonInactivo = Color.FromArgb(205, 208, 198);   // igual que en Visitas
+
         public FrmAdministracion()
         {
             InitializeComponent();
@@ -18,6 +22,9 @@ namespace SumajPacha.Presentacion
             MostrarCatalogos();
             MostrarAnulados();
 
+            // al mostrarse, la tabla elige sola la primera fila; esa selección se quita apenas se ve la pantalla (R-08)
+            BeginInvoke(new Action(() => dgvUsuarios.ClearSelection()));
+
             // solo el administrador puede manejar los usuarios
             if (!Sesion.EsAdministrador())
             {
@@ -29,7 +36,8 @@ namespace SumajPacha.Presentacion
 
         // --- usuarios ---
 
-        private void MostrarUsuarios()
+        // llena la tabla; si se indica un usuario, queda seleccionado (por ejemplo el que se acaba de editar)
+        private void MostrarUsuarios(Usuario seleccionar = null)
         {
             dgvUsuarios.Rows.Clear();
             foreach (Usuario u in Datos.Usuarios)
@@ -38,24 +46,64 @@ namespace SumajPacha.Presentacion
                 int fila = dgvUsuarios.Rows.Add(u.Nombre, u.Rol, u.Descripcion, estado);
                 dgvUsuarios.Rows[fila].Tag = u;
                 if (!u.Activo)
-                    dgvUsuarios.Rows[fila].DefaultCellStyle.ForeColor = System.Drawing.Color.Gray;
+                    dgvUsuarios.Rows[fila].DefaultCellStyle.ForeColor = Color.Gray;
             }
+
+            // antes la primera fila quedaba elegida sola y "Editar" abría ese usuario aunque no se hubiera
+            // elegido ninguno; ahora se empieza sin selección y los botones se activan al elegir uno (R-08)
+            dgvUsuarios.ClearSelection();
+            foreach (DataGridViewRow fila in dgvUsuarios.Rows)
+            {
+                if (seleccionar != null && fila.Tag == seleccionar)
+                {
+                    fila.Selected = true;
+                    dgvUsuarios.CurrentCell = fila.Cells[0];
+                }
+            }
+            ActualizarBotonesUsuario();
         }
 
+        // usuario de la fila elegida; null si no hay ninguna elegida
         private Usuario UsuarioSeleccionado()
         {
-            if (dgvUsuarios.CurrentRow == null)
+            if (dgvUsuarios.SelectedRows.Count == 0)
                 return null;
-            return (Usuario)dgvUsuarios.CurrentRow.Tag;
+            return (Usuario)dgvUsuarios.SelectedRows[0].Tag;
         }
 
         private void dgvUsuarios_SelectionChanged(object sender, EventArgs e)
         {
+            ActualizarBotonesUsuario();
+        }
+
+        // Editar y Desactivar solo se pueden usar con un usuario elegido (R-08)
+        private void ActualizarBotonesUsuario()
+        {
             Usuario u = UsuarioSeleccionado();
+            bool hayUsuario = u != null && Sesion.EsAdministrador();
+
+            HabilitarBoton(btnEditar, hayUsuario);
+            HabilitarBoton(btnDesactivar, hayUsuario);
+
             if (u != null && !u.Activo)
                 btnDesactivar.Text = "Activar";
             else
                 btnDesactivar.Text = "Desactivar";
+        }
+
+        // un botón desactivado se ve gris para que se note que todavía no se puede usar
+        private void HabilitarBoton(Button boton, bool habilitado)
+        {
+            boton.Enabled = habilitado;
+            boton.BackColor = habilitado ? colorBoton : colorBotonInactivo;
+            boton.FlatAppearance.BorderColor = boton.BackColor;
+        }
+
+        // doble clic en un usuario lo abre para editarlo (R-08)
+        private void dgvUsuarios_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && btnEditar.Enabled)
+                btnEditar.PerformClick();
         }
 
         private void btnNuevoUsuario_Click(object sender, EventArgs e)
@@ -64,7 +112,7 @@ namespace SumajPacha.Presentacion
             // esta pantalla ahora va dentro de la ventana principal (R-03): el dueño del cuadro
             // de diálogo tiene que ser la ventana principal, que es la de nivel superior
             if (frm.ShowDialog(this.TopLevelControl) == DialogResult.OK)
-                MostrarUsuarios();
+                MostrarUsuarios(Datos.Usuarios[Datos.Usuarios.Count - 1]);   // queda elegido el usuario nuevo
             frm.Dispose();
         }
 
@@ -80,7 +128,7 @@ namespace SumajPacha.Presentacion
 
             FrmUsuario frm = new FrmUsuario(u);
             if (frm.ShowDialog(this.TopLevelControl) == DialogResult.OK)
-                MostrarUsuarios();
+                MostrarUsuarios(u);   // se ven los cambios y el usuario sigue elegido
             frm.Dispose();
         }
 
@@ -115,7 +163,7 @@ namespace SumajPacha.Presentacion
                     Conexion.MostrarError(accion + " el usuario", ex);
                     return;
                 }
-                MostrarUsuarios();
+                MostrarUsuarios(u);
             }
         }
 

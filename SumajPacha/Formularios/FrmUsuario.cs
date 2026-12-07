@@ -27,7 +27,7 @@ namespace SumajPacha.Presentacion
             else
             {
                 this.Text = "Editar usuario";
-                lblTitulo.Text = "Editar usuario";
+                lblTitulo.Text = "Editar usuario: " + usuario.NombreUsuario;   // se ve a quién se está editando (R-08)
                 txtNombre.Text = usuario.Nombre;
                 txtUsuario.Text = usuario.NombreUsuario;
 
@@ -38,6 +38,11 @@ namespace SumajPacha.Presentacion
                 cboRol.SelectedItem = usuario.Rol;
                 txtDescripcion.Text = usuario.Descripcion;
                 lblNota.Visible = true;
+
+                // quien tiene la sesión iniciada no puede cambiar su propio rol:
+                // si se quitara el de Administrador perdería el acceso en ese momento (R-08)
+                if (usuario == Sesion.UsuarioActual)
+                    cboRol.Enabled = false;
             }
         }
 

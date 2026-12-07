@@ -33,19 +33,26 @@ namespace SumajPacha.Presentacion
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
+            lblFecha.Text = FechaDeHoy();
+            tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
+            MostrarDatosDelUsuario();
+
+            ConfigurarMenuSegunRol();
+            CargarResumen();
+        }
+
+        // saludo, barra de estado y tarjeta del usuario; se vuelve a llamar al navegar
+        // por si el administrador editó su propio nombre en Administración (R-08)
+        private void MostrarDatosDelUsuario()
+        {
             Usuario u = Sesion.UsuarioActual;
             lblSaludo.Text = SaludoSegunHora() + ", " + u.PrimerNombre();
-            lblFecha.Text = FechaDeHoy();
             tslUsuario.Text = "Usuario: " + u.NombreUsuario + " (" + u.Rol + ")";
-            tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
 
             // tarjeta del usuario abajo del menu
             lblIniciales.Text = u.Iniciales();
             lblNombreUsuario.Text = u.Nombre;
             lblRolUsuario.Text = u.Rol;
-
-            ConfigurarMenuSegunRol();
-            CargarResumen();
         }
 
         // buenos dias hasta las 12, buenas tardes hasta las 19 y despues buenas noches
@@ -335,6 +342,7 @@ namespace SumajPacha.Presentacion
         {
             CerrarPantallaActual();
             MarcarBoton(boton);
+            MostrarDatosDelUsuario();
 
             formulario.TopLevel = false;                        // deja de ser una ventana aparte
             formulario.FormBorderStyle = FormBorderStyle.None;  // sin barra de titulo propia
@@ -363,6 +371,7 @@ namespace SumajPacha.Presentacion
         {
             CerrarPantallaActual();
             MarcarBoton(btnInicio);
+            MostrarDatosDelUsuario();
             this.Text = "Huertos Sumaj Pacha";
             pnlInicio.Visible = true;
             CargarResumen();
