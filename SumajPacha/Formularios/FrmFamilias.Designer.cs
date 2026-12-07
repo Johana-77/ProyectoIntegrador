@@ -243,6 +243,7 @@
             // cboFamilia
             // 
             this.cboFamilia.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboFamilia.DropDownWidth = 240;
             this.cboFamilia.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboFamilia.FormattingEnabled = true;
             this.cboFamilia.Items.AddRange(new object[] {

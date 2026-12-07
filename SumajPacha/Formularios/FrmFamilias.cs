@@ -17,11 +17,17 @@ namespace SumajPacha.Presentacion
         {
             MostrarFamilias(Datos.Familias);
 
+            // ordenadas por apellido: al presionar una tecla la lista salta a la primera familia
+            // cuyo apellido empieza con esa letra (y escribiendo rápido "Qu..." busca más preciso) (R-20)
+            List<Familia> activas = new List<Familia>();
             foreach (Familia f in Datos.Familias)
             {
                 if (f.Activa)
-                    cboFamilia.Items.Add(f);
+                    activas.Add(f);
             }
+            activas.Sort((a, b) => string.Compare(a.Apellidos, b.Apellidos, StringComparison.CurrentCulture));
+            foreach (Familia f in activas)
+                cboFamilia.Items.Add(f);
 
             // los proyectos salen de la tabla PROYECTO
             cboProyecto.Items.Clear();
