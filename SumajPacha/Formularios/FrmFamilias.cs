@@ -29,10 +29,8 @@ namespace SumajPacha.Presentacion
             foreach (Familia f in activas)
                 cboFamilia.Items.Add(f);
 
-            // los proyectos salen de la tabla PROYECTO
-            cboProyecto.Items.Clear();
-            foreach (string proyecto in Datos.Proyectos)
-                cboProyecto.Items.Add(proyecto);
+            // el proyecto es siempre Sumaj Pacha: se muestra fijo y no se elige (R-21)
+            txtProyecto.Text = Reglas.PROYECTO;
 
             // no se puede registrar una instalación en el futuro
             dtpInstalacion.Value = DateTime.Today;
@@ -142,11 +140,6 @@ namespace SumajPacha.Presentacion
                 Aviso("Seleccione la familia.", cboFamilia);
                 return;
             }
-            if (cboProyecto.SelectedIndex == -1)
-            {
-                Aviso("Seleccione el proyecto.", cboProyecto);
-                return;
-            }
             if (cboTipo.SelectedIndex == -1)
             {
                 Aviso("Seleccione el tipo de parcela.", cboTipo);
@@ -165,7 +158,7 @@ namespace SumajPacha.Presentacion
 
             Parcela p = new Parcela();
             p.Familia = (Familia)cboFamilia.SelectedItem;
-            p.Proyecto = cboProyecto.Text;
+            p.Proyecto = Reglas.PROYECTO;
             p.Tipo = cboTipo.Text;
             p.Superficie = numSuperficie.Value;
             p.TieneRiego = cboRiego.Text == "Sí";
@@ -198,8 +191,6 @@ namespace SumajPacha.Presentacion
         private void LimpiarFormulario()
         {
             cboFamilia.SelectedIndex = -1;
-            if (cboProyecto.Items.Count > 0)
-                cboProyecto.SelectedIndex = 0;
             cboTipo.SelectedIndex = -1;
             numSuperficie.Value = 150;
             cboRiego.SelectedIndex = -1;

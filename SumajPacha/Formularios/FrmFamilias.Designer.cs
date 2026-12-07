@@ -48,7 +48,7 @@
             this.lblFamilia = new System.Windows.Forms.Label();
             this.cboFamilia = new System.Windows.Forms.ComboBox();
             this.lblProyecto = new System.Windows.Forms.Label();
-            this.cboProyecto = new System.Windows.Forms.ComboBox();
+            this.txtProyecto = new System.Windows.Forms.TextBox();
             this.lblTipo = new System.Windows.Forms.Label();
             this.cboTipo = new System.Windows.Forms.ComboBox();
             this.lblSuperficie = new System.Windows.Forms.Label();
@@ -264,17 +264,17 @@
             this.lblProyecto.TabIndex = 9;
             this.lblProyecto.Text = "Proyecto";
             // 
-            // cboProyecto
+            // txtProyecto
             // 
-            this.cboProyecto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboProyecto.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboProyecto.FormattingEnabled = true;
-            this.cboProyecto.Items.AddRange(new object[] {
-            "Sumaj Pacha"});
-            this.cboProyecto.Location = new System.Drawing.Point(790, 104);
-            this.cboProyecto.Name = "cboProyecto";
-            this.cboProyecto.Size = new System.Drawing.Size(190, 25);
-            this.cboProyecto.TabIndex = 10;
+            this.txtProyecto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(235)))));
+            this.txtProyecto.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProyecto.Location = new System.Drawing.Point(790, 104);
+            this.txtProyecto.Name = "txtProyecto";
+            this.txtProyecto.ReadOnly = true;
+            this.txtProyecto.Size = new System.Drawing.Size(190, 25);
+            this.txtProyecto.TabIndex = 10;
+            this.txtProyecto.TabStop = false;
+            this.txtProyecto.Text = "Sumaj Pacha";
             // 
             // lblTipo
             // 
@@ -423,7 +423,7 @@
             this.Controls.Add(this.lblSuperficie);
             this.Controls.Add(this.cboTipo);
             this.Controls.Add(this.lblTipo);
-            this.Controls.Add(this.cboProyecto);
+            this.Controls.Add(this.txtProyecto);
             this.Controls.Add(this.lblProyecto);
             this.Controls.Add(this.cboFamilia);
             this.Controls.Add(this.lblFamilia);
@@ -469,7 +469,7 @@
         private System.Windows.Forms.Label lblFamilia;
         private System.Windows.Forms.ComboBox cboFamilia;
         private System.Windows.Forms.Label lblProyecto;
-        private System.Windows.Forms.ComboBox cboProyecto;
+        private System.Windows.Forms.TextBox txtProyecto;
         private System.Windows.Forms.Label lblTipo;
         private System.Windows.Forms.ComboBox cboTipo;
         private System.Windows.Forms.Label lblSuperficie;
