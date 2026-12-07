@@ -287,8 +287,13 @@ namespace SumajPacha.Presentacion
                 // el umbral que se muestra es el del nivel: 72 % para ALTO y 81 % para MEDIO (H-11)
                 resultado += " · Alerta " + nivel + " (umbral " + Calculos.UmbralDe(nivel) + " %)";
 
-            MessageBox.Show("Visita guardada.\n\n" + resultado, "Visita técnica", MessageBoxButtons.OK,
-                nivel == "" ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            // la visita se guardó bien, así que el mensaje es de confirmación y lleva el ícono de información (R-02).
+            // antes, si había alerta salía el ícono de advertencia y parecía que la visita no se había guardado;
+            // la alerta se explica en el texto y queda en color en la pantalla y en el inicio
+            string mensaje = "La visita se guardó correctamente.\n\n" + resultado;
+            if (nivel != "")
+                mensaje += "\n\nSe registró una alerta " + nivel + " para esta parcela; aparecerá en el inicio.";
+            MessageBox.Show(mensaje, "Visita guardada", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             LimpiarFormulario();
             lblEstado.Text = resultado;
