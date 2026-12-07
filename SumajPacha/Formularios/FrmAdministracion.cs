@@ -10,6 +10,8 @@ namespace SumajPacha.Presentacion
         private readonly Color colorBotonInactivo = Color.FromArgb(205, 208, 198);   // igual que en Visitas
         private readonly Color colorBotonEliminar = Color.FromArgb(176, 42, 25);     // rojo: la acción no se deshace
 
+        private Cultivo cultivoEnEdicion = null;   // cultivo que se está editando; null cuando se agrega uno nuevo (R-14)
+
         public FrmAdministracion()
         {
             InitializeComponent();
@@ -252,8 +254,62 @@ namespace SumajPacha.Presentacion
             dgvCultivos.ClearSelection();
         }
 
+        // botón Editar de cada cultivo del catálogo (R-14)
+        private void dgvCultivos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colCultivosEditar.Index)
+                return;
+
+            EditarCultivo((Cultivo)dgvCultivos.Rows[e.RowIndex].Tag);
+        }
+
+        // el formulario de la izquierda pasa a modo edición con los datos del cultivo
+        private void EditarCultivo(Cultivo cultivo)
+        {
+            cultivoEnEdicion = cultivo;
+            lblNuevoCultivo.Text = "Editar cultivo";
+            txtNombreCultivo.Text = cultivo.Nombre;
+
+            // el nombre no se edita: identifica al cultivo en sus plantines, las entregas y las visitas
+            txtNombreCultivo.ReadOnly = true;
+            txtNombreCultivo.BackColor = Color.FromArgb(235, 235, 235);
+
+            // Math.Min por si en la base hay un valor más alto que el máximo del control
+            numDiasCosecha.Value = Math.Min(numDiasCosecha.Maximum, cultivo.DiasCosecha);
+            numPrecioRef.Value = Math.Min(numPrecioRef.Maximum, cultivo.PrecioReferencia);
+
+            btnAgregarCultivo.Text = "Guardar";
+            btnCancelarCultivo.Visible = true;
+            numDiasCosecha.Focus();
+        }
+
+        // deja el formulario listo para agregar un cultivo nuevo
+        private void LimpiarFormularioCultivo()
+        {
+            cultivoEnEdicion = null;
+            lblNuevoCultivo.Text = "Agregar cultivo al catálogo";
+            txtNombreCultivo.ReadOnly = false;
+            txtNombreCultivo.BackColor = SystemColors.Window;
+            txtNombreCultivo.Clear();
+            numDiasCosecha.Value = 0;
+            numPrecioRef.Value = 0;
+            btnAgregarCultivo.Text = "Agregar";
+            btnCancelarCultivo.Visible = false;
+        }
+
+        private void btnCancelarCultivo_Click(object sender, EventArgs e)
+        {
+            LimpiarFormularioCultivo();
+        }
+
         private void btnAgregarCultivo_Click(object sender, EventArgs e)
         {
+            if (cultivoEnEdicion != null)
+            {
+                GuardarCambiosCultivo();
+                return;
+            }
+
             string nombre = txtNombreCultivo.Text.Trim().ToLower();
 
             if (nombre == "")
@@ -302,9 +358,38 @@ namespace SumajPacha.Presentacion
             MessageBox.Show("Cultivo agregado. Ya aparece como \"Plantines de " + nombre + "\" en Entregas.",
                 "Catálogos", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            txtNombreCultivo.Clear();
-            numDiasCosecha.Value = 0;
-            numPrecioRef.Value = 0;
+            LimpiarFormularioCultivo();
+        }
+
+        // guarda los días a cosecha y el precio del cultivo que se está editando (R-14)
+        private void GuardarCambiosCultivo()
+        {
+            if (numDiasCosecha.Value <= 0)
+            {
+                Aviso("Indique los días a cosecha.", numDiasCosecha);
+                return;
+            }
+            if (numPrecioRef.Value <= 0)
+            {
+                Aviso("Indique el precio de referencia en Bs/kg.", numPrecioRef);
+                return;
+            }
+
+            try
+            {
+                Datos.ActualizarCultivo(cultivoEnEdicion, (int)numDiasCosecha.Value, numPrecioRef.Value);
+            }
+            catch (Exception ex)
+            {
+                Conexion.MostrarError("guardar los cambios del cultivo", ex);
+                return;
+            }
+
+            string nombre = cultivoEnEdicion.Nombre;
+            MostrarCatalogos();
+            LimpiarFormularioCultivo();
+            MessageBox.Show("Se guardaron los cambios del cultivo \"" + nombre + "\".",
+                "Catálogos", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // --- registros anulados ---

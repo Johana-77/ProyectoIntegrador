@@ -58,6 +58,7 @@
             this.lblPrecioRef = new System.Windows.Forms.Label();
             this.numPrecioRef = new System.Windows.Forms.NumericUpDown();
             this.btnAgregarCultivo = new System.Windows.Forms.Button();
+            this.btnCancelarCultivo = new System.Windows.Forms.Button();
             this.tabAnulados = new System.Windows.Forms.TabPage();
             this.lblAnulados = new System.Windows.Forms.Label();
             this.dgvAnulados = new System.Windows.Forms.DataGridView();
@@ -73,6 +74,7 @@
             this.colCultivosCultivo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCultivosDias = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCultivosPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCultivosEditar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblInsumos = new System.Windows.Forms.Label();
             this.lstInsumos = new System.Windows.Forms.ListBox();
             this.lblComunidades = new System.Windows.Forms.Label();
@@ -307,6 +309,7 @@
             // 
             this.tabCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
             this.tabCatalogos.Controls.Add(this.pnlCatalogos);
+            this.tabCatalogos.Controls.Add(this.btnCancelarCultivo);
             this.tabCatalogos.Controls.Add(this.btnAgregarCultivo);
             this.tabCatalogos.Controls.Add(this.numPrecioRef);
             this.tabCatalogos.Controls.Add(this.lblPrecioRef);
@@ -347,6 +350,7 @@
             // 
             this.txtNombreCultivo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNombreCultivo.Location = new System.Drawing.Point(180, 54);
+            this.txtNombreCultivo.MaxLength = 50;
             this.txtNombreCultivo.Name = "txtNombreCultivo";
             this.txtNombreCultivo.Size = new System.Drawing.Size(220, 27);
             this.txtNombreCultivo.TabIndex = 2;
@@ -430,6 +434,23 @@
             this.btnAgregarCultivo.Text = "Agregar";
             this.btnAgregarCultivo.UseVisualStyleBackColor = false;
             this.btnAgregarCultivo.Click += new System.EventHandler(this.btnAgregarCultivo_Click);
+            // 
+            // btnCancelarCultivo
+            // 
+            this.btnCancelarCultivo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnCancelarCultivo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelarCultivo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(190)))));
+            this.btnCancelarCultivo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelarCultivo.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelarCultivo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
+            this.btnCancelarCultivo.Location = new System.Drawing.Point(310, 184);
+            this.btnCancelarCultivo.Name = "btnCancelarCultivo";
+            this.btnCancelarCultivo.Size = new System.Drawing.Size(110, 36);
+            this.btnCancelarCultivo.TabIndex = 8;
+            this.btnCancelarCultivo.Text = "Cancelar";
+            this.btnCancelarCultivo.UseVisualStyleBackColor = false;
+            this.btnCancelarCultivo.Visible = false;
+            this.btnCancelarCultivo.Click += new System.EventHandler(this.btnCancelarCultivo_Click);
             // 
             // tabAnulados
             // 
@@ -577,7 +598,8 @@
             this.dgvCultivos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCultivosCultivo,
             this.colCultivosDias,
-            this.colCultivosPrecio});
+            this.colCultivosPrecio,
+            this.colCultivosEditar});
             this.dgvCultivos.DefaultCellStyle = dataGridViewCellStyle9;
             this.dgvCultivos.EnableHeadersVisualStyles = false;
             this.dgvCultivos.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(210)))));
@@ -592,6 +614,7 @@
             this.dgvCultivos.TabIndex = 2;
             this.dgvCultivos.TabStop = false;
             this.dgvCultivos.SelectionChanged += new System.EventHandler(this.dgvCultivos_SelectionChanged);
+            this.dgvCultivos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCultivos_CellContentClick);
             // 
             // colCultivosCultivo
             // 
@@ -613,6 +636,15 @@
             this.colCultivosPrecio.HeaderText = "Precio (Bs/kg)";
             this.colCultivosPrecio.MinimumWidth = 6;
             this.colCultivosPrecio.Name = "colCultivosPrecio";
+            // 
+            // colCultivosEditar
+            // 
+            this.colCultivosEditar.FillWeight = 70F;
+            this.colCultivosEditar.HeaderText = "";
+            this.colCultivosEditar.MinimumWidth = 6;
+            this.colCultivosEditar.Name = "colCultivosEditar";
+            this.colCultivosEditar.Text = "Editar";
+            this.colCultivosEditar.UseColumnTextForButtonValue = true;
             // 
             // lblInsumos
             // 
@@ -726,6 +758,7 @@
         private System.Windows.Forms.Label lblPrecioRef;
         private System.Windows.Forms.NumericUpDown numPrecioRef;
         private System.Windows.Forms.Button btnAgregarCultivo;
+        private System.Windows.Forms.Button btnCancelarCultivo;
         private System.Windows.Forms.TabPage tabAnulados;
         private System.Windows.Forms.Label lblAnulados;
         private System.Windows.Forms.DataGridView dgvAnulados;
@@ -741,6 +774,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosCultivo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosDias;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosPrecio;
+        private System.Windows.Forms.DataGridViewButtonColumn colCultivosEditar;
         private System.Windows.Forms.Label lblInsumos;
         private System.Windows.Forms.ListBox lstInsumos;
         private System.Windows.Forms.Label lblComunidades;
