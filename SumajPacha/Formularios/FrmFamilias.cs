@@ -48,9 +48,14 @@ namespace SumajPacha.Presentacion
         {
             string texto = txtBuscar.Text.Trim().ToLower();
 
+            // buscar sin escribir nada: se avisa qué escribir y se vuelve a mostrar la lista completa (R-18)
             if (texto == "")
             {
                 MostrarFamilias(Datos.Familias);
+                MessageBox.Show("Escriba qué familia quiere buscar (por ejemplo un nombre, un apellido o el código F-03).\n"
+                    + "Mientras tanto se muestran todas las familias.",
+                    "Buscar familia", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtBuscar.Focus();
                 return;
             }
 
