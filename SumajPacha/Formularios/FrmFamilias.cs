@@ -38,6 +38,9 @@ namespace SumajPacha.Presentacion
             // no se puede registrar una instalación en el futuro
             dtpInstalacion.Value = DateTime.Today;
             dtpInstalacion.MaxDate = DateTime.Today;
+            // tampoco antes de que empiece el proyecto (2026): el calendario no deja elegir esas fechas (R-24)
+            if (Datos.InicioProyecto <= DateTime.Today)
+                dtpInstalacion.MinDate = Datos.InicioProyecto;
             LimpiarFormulario();
         }
 
@@ -156,6 +159,13 @@ namespace SumajPacha.Presentacion
             if (cboRiego.SelectedIndex == -1)
             {
                 Aviso("Indique si la parcela tiene riego.", cboRiego);
+                return;
+            }
+
+            if (dtpInstalacion.Value.Date < Datos.InicioProyecto)
+            {
+                Aviso("La fecha de instalación no puede ser anterior al inicio del proyecto ("
+                    + Datos.InicioProyecto.ToString("dd/MM/yyyy") + ").", dtpInstalacion);
                 return;
             }
 

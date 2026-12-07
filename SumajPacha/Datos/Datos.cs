@@ -22,6 +22,10 @@ namespace SumajPacha.Presentacion
         // para saber el id de cada proyecto cuando se guarda una parcela
         private static Dictionary<string, int> idProyectos = new Dictionary<string, int>();
 
+        // fecha de inicio del proyecto Sumaj Pacha: ninguna parcela se pudo instalar antes (R-24).
+        // al cargar se toma de PROYECTO.fecha_inicio (01/01/2026); este valor es solo por si no se encuentra
+        public static DateTime InicioProyecto = new DateTime(2026, 1, 1);
+
         // --- cargar los datos de la base ---
 
         public static void Cargar()
@@ -90,7 +94,7 @@ namespace SumajPacha.Presentacion
                     Comunidades.Add(dr["nombre"].ToString());
             }
 
-            using (SqlCommand cmd = new SqlCommand("SELECT id_proyecto, nombre FROM PROYECTO ORDER BY id_proyecto", cn))
+            using (SqlCommand cmd = new SqlCommand("SELECT id_proyecto, nombre, fecha_inicio FROM PROYECTO ORDER BY id_proyecto", cn))
             using (SqlDataReader dr = cmd.ExecuteReader())
             {
                 while (dr.Read())
@@ -98,6 +102,8 @@ namespace SumajPacha.Presentacion
                     string nombre = dr["nombre"].ToString();
                     Proyectos.Add(nombre);
                     idProyectos[nombre] = Convert.ToInt32(dr["id_proyecto"]);
+                    if (nombre == Reglas.PROYECTO)
+                        InicioProyecto = Convert.ToDateTime(dr["fecha_inicio"]);
                 }
             }
 
