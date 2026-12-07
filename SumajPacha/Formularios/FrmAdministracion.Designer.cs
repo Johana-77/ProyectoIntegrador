@@ -79,7 +79,7 @@
             this.lstInsumos = new System.Windows.Forms.ListBox();
             this.lblComunidades = new System.Windows.Forms.Label();
             this.lblComunidad = new System.Windows.Forms.Label();
-            this.lblNotaAdmin = new System.Windows.Forms.Label();
+            this.btnIrEntregas = new System.Windows.Forms.Button();
             this.tabAdministracion.SuspendLayout();
             this.tabUsuarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsuarios)).BeginInit();
@@ -455,6 +455,7 @@
             // tabAnulados
             // 
             this.tabAnulados.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabAnulados.Controls.Add(this.btnIrEntregas);
             this.tabAnulados.Controls.Add(this.lblNotaAnulados);
             this.tabAnulados.Controls.Add(this.dgvAnulados);
             this.tabAnulados.Controls.Add(this.lblAnulados);
@@ -474,7 +475,7 @@
             this.lblAnulados.Location = new System.Drawing.Point(14, 14);
             this.lblAnulados.Name = "lblAnulados";
             this.lblAnulados.TabIndex = 0;
-            this.lblAnulados.Text = "Entregas y visitas anuladas";
+            this.lblAnulados.Text = "Entregas anuladas";
             // 
             // dgvAnulados
             // 
@@ -539,16 +540,32 @@
             this.lblNotaAnulados.AutoSize = true;
             this.lblNotaAnulados.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNotaAnulados.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblNotaAnulados.Location = new System.Drawing.Point(14, 420);
+            this.lblNotaAnulados.Location = new System.Drawing.Point(14, 416);
             this.lblNotaAnulados.Name = "lblNotaAnulados";
             this.lblNotaAnulados.TabIndex = 2;
-            this.lblNotaAnulados.Text = "Los registros anulados no se borran: quedan como respaldo.";
+            this.lblNotaAnulados.Text = "Las entregas anuladas no se borran: quedan como respaldo. Se anulan y se restauran en Entregas, en el Historial de entregas.";
+            // 
+            // btnIrEntregas
+            // 
+            this.btnIrEntregas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIrEntregas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnIrEntregas.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIrEntregas.FlatAppearance.BorderSize = 0;
+            this.btnIrEntregas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnIrEntregas.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnIrEntregas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnIrEntregas.Location = new System.Drawing.Point(14, 444);
+            this.btnIrEntregas.Name = "btnIrEntregas";
+            this.btnIrEntregas.Size = new System.Drawing.Size(176, 40);
+            this.btnIrEntregas.TabIndex = 3;
+            this.btnIrEntregas.Text = "Ir a Entregas";
+            this.btnIrEntregas.UseVisualStyleBackColor = false;
+            this.btnIrEntregas.Click += new System.EventHandler(this.btnIrEntregas_Click);
             // 
             // pnlCatalogos
             // 
             this.pnlCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlCatalogos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCatalogos.Controls.Add(this.lblNotaAdmin);
             this.pnlCatalogos.Controls.Add(this.lblComunidad);
             this.pnlCatalogos.Controls.Add(this.lblComunidades);
             this.pnlCatalogos.Controls.Add(this.lstInsumos);
@@ -691,17 +708,6 @@
             this.lblComunidad.Text = "Melga";
             this.lblComunidad.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblNotaAdmin
-            // 
-            this.lblNotaAdmin.AutoSize = true;
-            this.lblNotaAdmin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNotaAdmin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblNotaAdmin.Location = new System.Drawing.Point(16, 446);
-            this.lblNotaAdmin.Name = "lblNotaAdmin";
-            this.lblNotaAdmin.Size = new System.Drawing.Size(232, 16);
-            this.lblNotaAdmin.TabIndex = 7;
-            this.lblNotaAdmin.Text = "Solo el administrador puede anular registros.";
-            // 
             // FrmAdministracion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -779,6 +785,6 @@
         private System.Windows.Forms.ListBox lstInsumos;
         private System.Windows.Forms.Label lblComunidades;
         private System.Windows.Forms.Label lblComunidad;
-        private System.Windows.Forms.Label lblNotaAdmin;
+        private System.Windows.Forms.Button btnIrEntregas;
     }
 }

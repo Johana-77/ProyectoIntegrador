@@ -404,7 +404,11 @@ namespace SumajPacha.Presentacion
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            AbrirFormulario(new FrmAdministracion(), btnAdministracion);
+            FrmAdministracion administracion = new FrmAdministracion();
+            // desde "Registros anulados" se puede ir directo a Entregas (R-15).
+            // BeginInvoke espera a que termine el clic, porque abrir Entregas cierra la pantalla de Administración
+            administracion.IrAEntregas += (s, ev) => BeginInvoke(new Action(() => AbrirFormulario(new FrmEntregas(), btnEntregas)));
+            AbrirFormulario(administracion, btnAdministracion);
         }
 
         private void btnFamilias_Click(object sender, EventArgs e)

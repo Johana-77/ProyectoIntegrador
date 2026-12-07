@@ -12,6 +12,9 @@ namespace SumajPacha.Presentacion
 
         private Cultivo cultivoEnEdicion = null;   // cultivo que se está editando; null cuando se agrega uno nuevo (R-14)
 
+        // avisa a la ventana principal que se quiere ir a Entregas para anular o restaurar (R-15)
+        public event EventHandler IrAEntregas;
+
         public FrmAdministracion()
         {
             InitializeComponent();
@@ -411,6 +414,13 @@ namespace SumajPacha.Presentacion
                     en.Parcela.Codigo, quien);
             }
             dgvAnulados.ClearSelection();
+        }
+
+        // en Administración no se anula nada: el botón lleva a Entregas, donde está la columna Anular (R-15)
+        private void btnIrEntregas_Click(object sender, EventArgs e)
+        {
+            if (IrAEntregas != null)
+                IrAEntregas(this, EventArgs.Empty);
         }
 
         private void tabAdministracion_SelectedIndexChanged(object sender, EventArgs e)
