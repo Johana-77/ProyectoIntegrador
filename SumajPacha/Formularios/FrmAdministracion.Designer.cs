@@ -140,7 +140,7 @@
             this.tabAdministracion.Location = new System.Drawing.Point(20, 14);
             this.tabAdministracion.Name = "tabAdministracion";
             this.tabAdministracion.SelectedIndex = 0;
-            this.tabAdministracion.Size = new System.Drawing.Size(600, 530);
+            this.tabAdministracion.Size = new System.Drawing.Size(960, 530);
             this.tabAdministracion.TabIndex = 0;
             this.tabAdministracion.SelectedIndexChanged += new System.EventHandler(this.tabAdministracion_SelectedIndexChanged);
             // 
@@ -155,7 +155,7 @@
             this.tabUsuarios.Location = new System.Drawing.Point(4, 26);
             this.tabUsuarios.Name = "tabUsuarios";
             this.tabUsuarios.Padding = new System.Windows.Forms.Padding(3);
-            this.tabUsuarios.Size = new System.Drawing.Size(592, 500);
+            this.tabUsuarios.Size = new System.Drawing.Size(952, 500);
             this.tabUsuarios.TabIndex = 0;
             this.tabUsuarios.Text = "Usuarios";
             this.tabUsuarios.UseVisualStyleBackColor = false;
@@ -198,7 +198,7 @@
             this.dgvUsuarios.RowHeadersVisible = false;
             this.dgvUsuarios.RowTemplate.Height = 30;
             this.dgvUsuarios.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUsuarios.Size = new System.Drawing.Size(560, 360);
+            this.dgvUsuarios.Size = new System.Drawing.Size(920, 360);
             this.dgvUsuarios.TabIndex = 1;
             this.dgvUsuarios.SelectionChanged += new System.EventHandler(this.dgvUsuarios_SelectionChanged);
             // 
@@ -284,6 +284,7 @@
             // tabCatalogos
             // 
             this.tabCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabCatalogos.Controls.Add(this.pnlCatalogos);
             this.tabCatalogos.Controls.Add(this.btnAgregarCultivo);
             this.tabCatalogos.Controls.Add(this.numPrecioRef);
             this.tabCatalogos.Controls.Add(this.lblPrecioRef);
@@ -295,7 +296,7 @@
             this.tabCatalogos.Location = new System.Drawing.Point(4, 26);
             this.tabCatalogos.Name = "tabCatalogos";
             this.tabCatalogos.Padding = new System.Windows.Forms.Padding(3);
-            this.tabCatalogos.Size = new System.Drawing.Size(592, 500);
+            this.tabCatalogos.Size = new System.Drawing.Size(952, 500);
             this.tabCatalogos.TabIndex = 1;
             this.tabCatalogos.Text = "Catálogos";
             this.tabCatalogos.UseVisualStyleBackColor = false;
@@ -416,7 +417,7 @@
             this.tabAnulados.Location = new System.Drawing.Point(4, 26);
             this.tabAnulados.Name = "tabAnulados";
             this.tabAnulados.Padding = new System.Windows.Forms.Padding(3);
-            this.tabAnulados.Size = new System.Drawing.Size(592, 500);
+            this.tabAnulados.Size = new System.Drawing.Size(952, 500);
             this.tabAnulados.TabIndex = 2;
             this.tabAnulados.Text = "Registros anulados";
             this.tabAnulados.UseVisualStyleBackColor = false;
@@ -458,7 +459,7 @@
             this.dgvAnulados.RowHeadersVisible = false;
             this.dgvAnulados.RowTemplate.Height = 30;
             this.dgvAnulados.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAnulados.Size = new System.Drawing.Size(560, 360);
+            this.dgvAnulados.Size = new System.Drawing.Size(920, 360);
             this.dgvAnulados.TabIndex = 1;
             // 
             // colAnuladosTipo
@@ -511,9 +512,9 @@
             this.pnlCatalogos.Controls.Add(this.dgvCultivos);
             this.pnlCatalogos.Controls.Add(this.lblCultivos);
             this.pnlCatalogos.Controls.Add(this.lblCatalogos);
-            this.pnlCatalogos.Location = new System.Drawing.Point(640, 14);
+            this.pnlCatalogos.Location = new System.Drawing.Point(460, 14);
             this.pnlCatalogos.Name = "pnlCatalogos";
-            this.pnlCatalogos.Size = new System.Drawing.Size(340, 530);
+            this.pnlCatalogos.Size = new System.Drawing.Size(476, 470);
             this.pnlCatalogos.TabIndex = 1;
             // 
             // lblCatalogos
@@ -564,7 +565,7 @@
             this.dgvCultivos.RowHeadersVisible = false;
             this.dgvCultivos.RowTemplate.Height = 28;
             this.dgvCultivos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCultivos.Size = new System.Drawing.Size(312, 170);
+            this.dgvCultivos.Size = new System.Drawing.Size(446, 190);
             this.dgvCultivos.TabIndex = 2;
             // 
             // colCultivosCultivo
@@ -593,7 +594,7 @@
             this.lblInsumos.AutoSize = true;
             this.lblInsumos.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInsumos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblInsumos.Location = new System.Drawing.Point(16, 258);
+            this.lblInsumos.Location = new System.Drawing.Point(16, 276);
             this.lblInsumos.Name = "lblInsumos";
             this.lblInsumos.Size = new System.Drawing.Size(58, 18);
             this.lblInsumos.TabIndex = 3;
@@ -604,9 +605,9 @@
             this.lstInsumos.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstInsumos.FormattingEnabled = true;
             this.lstInsumos.ItemHeight = 20;
-            this.lstInsumos.Location = new System.Drawing.Point(14, 282);
+            this.lstInsumos.Location = new System.Drawing.Point(14, 300);
             this.lstInsumos.Name = "lstInsumos";
-            this.lstInsumos.Size = new System.Drawing.Size(312, 80);
+            this.lstInsumos.Size = new System.Drawing.Size(446, 80);
             this.lstInsumos.TabIndex = 4;
             // 
             // lblComunidades
@@ -614,7 +615,7 @@
             this.lblComunidades.AutoSize = true;
             this.lblComunidades.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblComunidades.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblComunidades.Location = new System.Drawing.Point(16, 376);
+            this.lblComunidades.Location = new System.Drawing.Point(16, 392);
             this.lblComunidades.Name = "lblComunidades";
             this.lblComunidades.Size = new System.Drawing.Size(93, 18);
             this.lblComunidades.TabIndex = 5;
@@ -625,9 +626,9 @@
             this.lstComunidades.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstComunidades.FormattingEnabled = true;
             this.lstComunidades.ItemHeight = 20;
-            this.lstComunidades.Location = new System.Drawing.Point(14, 400);
+            this.lstComunidades.Location = new System.Drawing.Point(14, 416);
             this.lstComunidades.Name = "lstComunidades";
-            this.lstComunidades.Size = new System.Drawing.Size(312, 60);
+            this.lstComunidades.Size = new System.Drawing.Size(446, 24);
             this.lstComunidades.TabIndex = 6;
             // 
             // lblNotaAdmin
@@ -635,7 +636,7 @@
             this.lblNotaAdmin.AutoSize = true;
             this.lblNotaAdmin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNotaAdmin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblNotaAdmin.Location = new System.Drawing.Point(16, 480);
+            this.lblNotaAdmin.Location = new System.Drawing.Point(16, 446);
             this.lblNotaAdmin.Name = "lblNotaAdmin";
             this.lblNotaAdmin.Size = new System.Drawing.Size(232, 16);
             this.lblNotaAdmin.TabIndex = 7;
@@ -647,7 +648,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
             this.ClientSize = new System.Drawing.Size(1000, 560);
-            this.Controls.Add(this.pnlCatalogos);
             this.Controls.Add(this.tabAdministracion);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
