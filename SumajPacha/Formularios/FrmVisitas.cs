@@ -18,6 +18,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvSeguimiento);   // flechas de ordenar visibles (R-07)
             btnGuardarVisita.EnabledChanged += btnGuardarVisita_EnabledChanged;
         }
 

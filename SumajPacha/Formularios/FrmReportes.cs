@@ -32,6 +32,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvPorSexo, dgvPorEdad);   // flechas de ordenar visibles (R-07)
         }
 
         private void FrmReportes_Load(object sender, EventArgs e)

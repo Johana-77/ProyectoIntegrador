@@ -10,6 +10,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvFamilias);   // flechas de ordenar visibles (R-07)
         }
 
         private void FrmFamilias_Load(object sender, EventArgs e)
