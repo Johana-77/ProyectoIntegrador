@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
@@ -29,6 +30,11 @@ namespace SumajPacha.Presentacion
                 lblTitulo.Text = "Editar usuario";
                 txtNombre.Text = usuario.Nombre;
                 txtUsuario.Text = usuario.NombreUsuario;
+
+                // el usuario es único y no se edita: queda en gris y solo se puede leer (R-09)
+                txtUsuario.ReadOnly = true;
+                txtUsuario.TabStop = false;
+                txtUsuario.BackColor = Color.FromArgb(235, 235, 235);
                 cboRol.SelectedItem = usuario.Rol;
                 txtDescripcion.Text = usuario.Descripcion;
                 lblNota.Visible = true;
@@ -63,8 +69,9 @@ namespace SumajPacha.Presentacion
                 return;
             }
 
+            // el nombre de usuario no se puede repetir (al editar no cambia, así que solo se revisa al crear) (R-09)
             Usuario existente = Datos.BuscarUsuario(nombreUsuario);
-            if (existente != null && existente != usuario)
+            if (usuario == null && existente != null)
             {
                 Aviso("Ya existe un usuario con el nombre \"" + nombreUsuario + "\".", txtUsuario);
                 return;
@@ -106,7 +113,7 @@ namespace SumajPacha.Presentacion
                     string hash = usuario.Contrasena;
                     if (contrasena != "")
                         hash = Seguridad.ObtenerHash(contrasena);
-                    Datos.ActualizarUsuario(usuario, nombre, nombreUsuario, hash, cboRol.Text, txtDescripcion.Text.Trim());
+                    Datos.ActualizarUsuario(usuario, nombre, hash, cboRol.Text, txtDescripcion.Text.Trim());
                 }
             }
             catch (Exception ex)

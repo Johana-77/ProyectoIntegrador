@@ -505,10 +505,11 @@ namespace SumajPacha.Presentacion
             Usuarios.Add(usuario);
         }
 
-        public static void ActualizarUsuario(Usuario usuario, string nombre, string nombreUsuario,
+        // el nombre de usuario (con el que se inicia sesión) no se cambia: es único y lo identifica (R-09)
+        public static void ActualizarUsuario(Usuario usuario, string nombre,
             string hashContrasena, string rol, string descripcion)
         {
-            string sql = "UPDATE USUARIO SET nombre = @nombre, cargo = @cargo, usuario = @usuario, "
+            string sql = "UPDATE USUARIO SET nombre = @nombre, cargo = @cargo, "
                 + "contrasena_hash = @hash, rol = @rol WHERE id_usuario = @id";
 
             using (SqlConnection cn = Conexion.Abrir())
@@ -516,7 +517,6 @@ namespace SumajPacha.Presentacion
             {
                 cmd.Parameters.AddWithValue("@nombre", nombre);
                 cmd.Parameters.AddWithValue("@cargo", descripcion ?? "");
-                cmd.Parameters.AddWithValue("@usuario", nombreUsuario);
                 cmd.Parameters.AddWithValue("@hash", hashContrasena);
                 cmd.Parameters.AddWithValue("@rol", RolParaBase(rol));
                 cmd.Parameters.AddWithValue("@id", usuario.Id);
@@ -524,7 +524,6 @@ namespace SumajPacha.Presentacion
             }
 
             usuario.Nombre = nombre;
-            usuario.NombreUsuario = nombreUsuario;
             usuario.Contrasena = hashContrasena;
             usuario.Rol = rol;
             usuario.Descripcion = descripcion;
