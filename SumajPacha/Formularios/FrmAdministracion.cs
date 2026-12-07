@@ -35,7 +35,7 @@ namespace SumajPacha.Presentacion
             foreach (Usuario u in Datos.Usuarios)
             {
                 string estado = u.Activo ? "Activo" : "Inactivo";
-                int fila = dgvUsuarios.Rows.Add(u.Nombre, u.Rol, u.Perfil, estado);
+                int fila = dgvUsuarios.Rows.Add(u.Nombre, u.Rol, u.Descripcion, estado);
                 dgvUsuarios.Rows[fila].Tag = u;
                 if (!u.Activo)
                     dgvUsuarios.Rows[fila].DefaultCellStyle.ForeColor = System.Drawing.Color.Gray;

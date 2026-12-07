@@ -43,7 +43,7 @@
             this.dgvUsuarios = new System.Windows.Forms.DataGridView();
             this.colUsuariosNombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colUsuariosRol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUsuariosPerfil = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUsuariosDescripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colUsuariosEstado = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnNuevoUsuario = new System.Windows.Forms.Button();
             this.btnEditar = new System.Windows.Forms.Button();
@@ -186,7 +186,7 @@
             this.dgvUsuarios.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colUsuariosNombre,
             this.colUsuariosRol,
-            this.colUsuariosPerfil,
+            this.colUsuariosDescripcion,
             this.colUsuariosEstado});
             this.dgvUsuarios.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvUsuarios.EnableHeadersVisualStyles = false;
@@ -216,12 +216,12 @@
             this.colUsuariosRol.MinimumWidth = 6;
             this.colUsuariosRol.Name = "colUsuariosRol";
             // 
-            // colUsuariosPerfil
+            // colUsuariosDescripcion
             // 
-            this.colUsuariosPerfil.FillWeight = 160F;
-            this.colUsuariosPerfil.HeaderText = "Perfil";
-            this.colUsuariosPerfil.MinimumWidth = 6;
-            this.colUsuariosPerfil.Name = "colUsuariosPerfil";
+            this.colUsuariosDescripcion.FillWeight = 160F;
+            this.colUsuariosDescripcion.HeaderText = "Descripción";
+            this.colUsuariosDescripcion.MinimumWidth = 6;
+            this.colUsuariosDescripcion.Name = "colUsuariosDescripcion";
             // 
             // colUsuariosEstado
             // 
@@ -683,7 +683,7 @@
         private System.Windows.Forms.DataGridView dgvUsuarios;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosNombre;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosRol;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosPerfil;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosDescripcion;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosEstado;
         private System.Windows.Forms.Button btnNuevoUsuario;
         private System.Windows.Forms.Button btnEditar;

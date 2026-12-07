@@ -30,7 +30,7 @@ namespace SumajPacha.Presentacion
                 txtNombre.Text = usuario.Nombre;
                 txtUsuario.Text = usuario.NombreUsuario;
                 cboRol.SelectedItem = usuario.Rol;
-                txtPerfil.Text = usuario.Perfil;
+                txtDescripcion.Text = usuario.Descripcion;
                 lblNota.Visible = true;
             }
         }
@@ -90,7 +90,7 @@ namespace SumajPacha.Presentacion
                     nuevo.NombreUsuario = nombreUsuario;
                     nuevo.Contrasena = Seguridad.ObtenerHash(contrasena);
                     nuevo.Rol = cboRol.Text;
-                    nuevo.Perfil = txtPerfil.Text.Trim();
+                    nuevo.Descripcion = txtDescripcion.Text.Trim();
                     nuevo.Activo = true;
                     Datos.RegistrarUsuario(nuevo);
                 }
@@ -100,7 +100,7 @@ namespace SumajPacha.Presentacion
                     string hash = usuario.Contrasena;
                     if (contrasena != "")
                         hash = Seguridad.ObtenerHash(contrasena);
-                    Datos.ActualizarUsuario(usuario, nombre, nombreUsuario, hash, cboRol.Text, txtPerfil.Text.Trim());
+                    Datos.ActualizarUsuario(usuario, nombre, nombreUsuario, hash, cboRol.Text, txtDescripcion.Text.Trim());
                 }
             }
             catch (Exception ex)

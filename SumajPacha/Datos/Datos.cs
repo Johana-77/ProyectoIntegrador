@@ -71,7 +71,7 @@ namespace SumajPacha.Presentacion
                     Usuario u = new Usuario();
                     u.Id = Convert.ToInt32(dr["id_usuario"]);
                     u.Nombre = dr["nombre"].ToString();
-                    u.Perfil = dr["cargo"].ToString();
+                    u.Descripcion = dr["cargo"].ToString();
                     u.NombreUsuario = dr["usuario"].ToString();
                     u.Contrasena = dr["contrasena_hash"].ToString();
                     u.Rol = RolDesdeBase(dr["rol"].ToString());
@@ -494,7 +494,7 @@ namespace SumajPacha.Presentacion
             using (SqlCommand cmd = new SqlCommand(sql, cn))
             {
                 cmd.Parameters.AddWithValue("@nombre", usuario.Nombre);
-                cmd.Parameters.AddWithValue("@cargo", usuario.Perfil ?? "");
+                cmd.Parameters.AddWithValue("@cargo", usuario.Descripcion ?? "");
                 cmd.Parameters.AddWithValue("@usuario", usuario.NombreUsuario);
                 cmd.Parameters.AddWithValue("@hash", usuario.Contrasena);
                 cmd.Parameters.AddWithValue("@rol", RolParaBase(usuario.Rol));
@@ -506,7 +506,7 @@ namespace SumajPacha.Presentacion
         }
 
         public static void ActualizarUsuario(Usuario usuario, string nombre, string nombreUsuario,
-            string hashContrasena, string rol, string perfil)
+            string hashContrasena, string rol, string descripcion)
         {
             string sql = "UPDATE USUARIO SET nombre = @nombre, cargo = @cargo, usuario = @usuario, "
                 + "contrasena_hash = @hash, rol = @rol WHERE id_usuario = @id";
@@ -515,7 +515,7 @@ namespace SumajPacha.Presentacion
             using (SqlCommand cmd = new SqlCommand(sql, cn))
             {
                 cmd.Parameters.AddWithValue("@nombre", nombre);
-                cmd.Parameters.AddWithValue("@cargo", perfil ?? "");
+                cmd.Parameters.AddWithValue("@cargo", descripcion ?? "");
                 cmd.Parameters.AddWithValue("@usuario", nombreUsuario);
                 cmd.Parameters.AddWithValue("@hash", hashContrasena);
                 cmd.Parameters.AddWithValue("@rol", RolParaBase(rol));
@@ -527,7 +527,7 @@ namespace SumajPacha.Presentacion
             usuario.NombreUsuario = nombreUsuario;
             usuario.Contrasena = hashContrasena;
             usuario.Rol = rol;
-            usuario.Perfil = perfil;
+            usuario.Descripcion = descripcion;
         }
 
         public static void CambiarEstadoUsuario(Usuario usuario, bool activo)

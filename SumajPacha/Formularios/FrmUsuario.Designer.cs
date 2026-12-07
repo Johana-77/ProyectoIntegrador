@@ -37,8 +37,8 @@
             this.txtContrasena = new System.Windows.Forms.TextBox();
             this.lblRol = new System.Windows.Forms.Label();
             this.cboRol = new System.Windows.Forms.ComboBox();
-            this.lblPerfil = new System.Windows.Forms.Label();
-            this.txtPerfil = new System.Windows.Forms.TextBox();
+            this.lblDescripcion = new System.Windows.Forms.Label();
+            this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblNota = new System.Windows.Forms.Label();
             this.btnGuardar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
@@ -139,24 +139,25 @@
             this.cboRol.Size = new System.Drawing.Size(236, 25);
             this.cboRol.TabIndex = 8;
             // 
-            // lblPerfil
+            // lblDescripcion
             // 
-            this.lblPerfil.AutoSize = true;
-            this.lblPerfil.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPerfil.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblPerfil.Location = new System.Drawing.Point(24, 240);
-            this.lblPerfil.Name = "lblPerfil";
-            this.lblPerfil.Size = new System.Drawing.Size(42, 18);
-            this.lblPerfil.TabIndex = 9;
-            this.lblPerfil.Text = "Perfil";
+            this.lblDescripcion.AutoSize = true;
+            this.lblDescripcion.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
+            this.lblDescripcion.Location = new System.Drawing.Point(24, 240);
+            this.lblDescripcion.Name = "lblDescripcion";
+            this.lblDescripcion.Size = new System.Drawing.Size(80, 18);
+            this.lblDescripcion.TabIndex = 9;
+            this.lblDescripcion.Text = "Descripción";
             // 
-            // txtPerfil
+            // txtDescripcion
             // 
-            this.txtPerfil.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPerfil.Location = new System.Drawing.Point(160, 236);
-            this.txtPerfil.Name = "txtPerfil";
-            this.txtPerfil.Size = new System.Drawing.Size(236, 25);
-            this.txtPerfil.TabIndex = 10;
+            this.txtDescripcion.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDescripcion.Location = new System.Drawing.Point(160, 236);
+            this.txtDescripcion.MaxLength = 100;
+            this.txtDescripcion.Name = "txtDescripcion";
+            this.txtDescripcion.Size = new System.Drawing.Size(236, 25);
+            this.txtDescripcion.TabIndex = 10;
             // 
             // lblNota
             // 
@@ -213,8 +214,8 @@
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.lblNota);
-            this.Controls.Add(this.txtPerfil);
-            this.Controls.Add(this.lblPerfil);
+            this.Controls.Add(this.txtDescripcion);
+            this.Controls.Add(this.lblDescripcion);
             this.Controls.Add(this.cboRol);
             this.Controls.Add(this.lblRol);
             this.Controls.Add(this.txtContrasena);
@@ -249,8 +250,8 @@
         private System.Windows.Forms.TextBox txtContrasena;
         private System.Windows.Forms.Label lblRol;
         private System.Windows.Forms.ComboBox cboRol;
-        private System.Windows.Forms.Label lblPerfil;
-        private System.Windows.Forms.TextBox txtPerfil;
+        private System.Windows.Forms.Label lblDescripcion;
+        private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label lblNota;
         private System.Windows.Forms.Button btnGuardar;
         private System.Windows.Forms.Button btnCancelar;
