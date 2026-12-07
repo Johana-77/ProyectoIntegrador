@@ -70,11 +70,14 @@ namespace SumajPacha.Presentacion
             {
                 cboUnidad.SelectedItem = "plantines";
                 numCantidad.DecimalPlaces = 0;
+                // los plantines tienen un mínimo por entrega: el control no deja poner menos (R-25)
+                numCantidad.Minimum = Reglas.PLANTINES_MINIMOS;
             }
             else
             {
                 cboUnidad.SelectedItem = "kg";
                 numCantidad.DecimalPlaces = 1;
+                numCantidad.Minimum = 0;
             }
         }
 
@@ -112,6 +115,12 @@ namespace SumajPacha.Presentacion
             if (!sonPlantines && cboUnidad.Text == "plantines")
             {
                 Aviso("El abono se registra en kg.", cboUnidad);
+                return;
+            }
+
+            if (sonPlantines && numCantidad.Value < Reglas.PLANTINES_MINIMOS)
+            {
+                Aviso("Una entrega de plantines debe ser de al menos " + Reglas.PLANTINES_MINIMOS + " plantines.", numCantidad);
                 return;
             }
 
@@ -208,6 +217,7 @@ namespace SumajPacha.Presentacion
             cboInsumo.SelectedIndex = -1;
             cboUnidad.SelectedIndex = -1;
             numCantidad.DecimalPlaces = 0;
+            numCantidad.Minimum = 0;   // primero el mínimo: con el de plantines (R-25) no se podría poner 0
             numCantidad.Value = 0;
             dtpFecha.Value = DateTime.Today;
         }

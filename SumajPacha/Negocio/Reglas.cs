@@ -14,5 +14,9 @@
         // superficie mínima (aproximada, en m²) que se acepta para una parcela (R-23).
         // VALOR PROVISIONAL: confirmar con la ingeniera / la ONG; las parcelas registradas tienen 150 m²
         public const decimal SUPERFICIE_MINIMA_M2 = 10;
+
+        // mínimo de plantines en una entrega: no se registra una entrega de 1 plantín (R-25).
+        // VALOR PROVISIONAL: confirmar con la ingeniera / la ONG; en los datos cada entrega es de 40 plantines
+        public const int PLANTINES_MINIMOS = 10;
     }
 }
