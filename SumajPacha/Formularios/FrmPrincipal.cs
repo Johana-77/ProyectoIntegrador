@@ -43,6 +43,7 @@ namespace SumajPacha.Presentacion
             lblNombreUsuario.Text = u.Nombre;
             lblRolUsuario.Text = u.Rol;
 
+            ConfigurarMenuSegunRol();
             CargarResumen();
         }
 
@@ -259,6 +260,46 @@ namespace SumajPacha.Presentacion
             PonerIcono(btnCerrarSesion, "icono_cerrar.png");
         }
 
+        // --- opciones del menú según el rol (R-29) ---
+
+        private const int ESPACIO_MENU = 6;            // separación entre una opción y la siguiente
+        private const int ESPACIO_ANTES_SECCION = 12;  // aire antes del título "Seguimiento"
+
+        // cada rol ve solo las opciones a las que tiene acceso y los botones se acomodan sin dejar huecos:
+        // Administrador ve todo, Técnico todo menos Administración y Consulta solo Inicio y Reportes
+        private void ConfigurarMenuSegunRol()
+        {
+            bool esAdministrador = Sesion.EsAdministrador();
+            bool registra = !Sesion.EsConsulta();   // el rol Consulta no registra nada
+
+            int y = btnInicio.Top;
+            y = ColocarEnMenu(btnInicio, true, y);
+            y = ColocarEnMenu(btnAdministracion, esAdministrador, y);
+
+            // la sección Seguimiento solo tiene sentido si el rol puede registrar
+            if (registra)
+                y += ESPACIO_ANTES_SECCION;
+            y = ColocarEnMenu(lblSeguimiento, registra, y);
+            y = ColocarEnMenu(btnFamilias, registra, y);
+            y = ColocarEnMenu(btnEntregas, registra, y);
+            y = ColocarEnMenu(btnVisitas, registra, y);
+
+            y = ColocarEnMenu(btnReportes, true, y);
+            ColocarEnMenu(btnCerrarSesion, true, y);
+        }
+
+        // muestra u oculta una opción del menú; si se ve, la pone a la altura y.
+        // devuelve la altura donde va la siguiente opción
+        private int ColocarEnMenu(Control opcion, bool visible, int y)
+        {
+            opcion.Visible = visible;
+            if (!visible)
+                return y;
+
+            opcion.Top = y;
+            return opcion.Bottom + ESPACIO_MENU;
+        }
+
         // pone el icono a la izquierda y el texto justo despues
         private void PonerIcono(Button boton, string archivo)
         {
@@ -331,7 +372,9 @@ namespace SumajPacha.Presentacion
             MostrarInicio();
         }
 
-        // el rol Consulta solo ve el inicio y los reportes, no registra nada
+        // el rol Consulta solo ve el inicio y los reportes, no registra nada.
+        // sus botones ya no se muestran en el menú (R-29), pero se revisa igual porque
+        // a Visitas también se llega con doble clic en el inicio
         private bool SoloConsulta()
         {
             if (!Sesion.EsConsulta())
@@ -344,7 +387,7 @@ namespace SumajPacha.Presentacion
 
         private void btnAdministracion_Click(object sender, EventArgs e)
         {
-            // solo el administrador entra a Administracion
+            // solo el administrador entra a Administracion (para los demás el botón está oculto, R-29)
             if (!Sesion.EsAdministrador())
             {
                 MessageBox.Show("Su rol no tiene acceso a Administración.", "Acceso restringido",
