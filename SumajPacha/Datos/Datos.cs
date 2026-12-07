@@ -542,6 +542,36 @@ namespace SumajPacha.Presentacion
             usuario.Activo = activo;
         }
 
+        // cuántas entregas y visitas registró o anuló el usuario (R-10).
+        // se cuentan en la base y no en las listas porque las visitas anuladas no se cargan al abrir el sistema
+        public static int RegistrosDelUsuario(Usuario usuario)
+        {
+            string sql = "SELECT "
+                + "(SELECT COUNT(*) FROM ENTREGA WHERE id_usuario = @id OR id_usuario_anula = @id) + "
+                + "(SELECT COUNT(*) FROM VISITA WHERE id_usuario = @id OR id_usuario_anula = @id)";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@id", usuario.Id);
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
+        // borra el usuario (R-10). Solo se usa con usuarios sin registros: ENTREGA y VISITA guardan quién
+        // registró y quién anuló (claves foráneas a USUARIO), así que un usuario con historial se desactiva
+        public static void EliminarUsuario(Usuario usuario)
+        {
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand("DELETE FROM USUARIO WHERE id_usuario = @id", cn))
+            {
+                cmd.Parameters.AddWithValue("@id", usuario.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            Usuarios.Remove(usuario);
+        }
+
         // --- cultivos ---
 
         // guarda el cultivo y también su insumo "Plantín de ..." para poder entregarlo
