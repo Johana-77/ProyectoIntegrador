@@ -350,6 +350,7 @@
             this.txtNombreCultivo.Name = "txtNombreCultivo";
             this.txtNombreCultivo.Size = new System.Drawing.Size(220, 27);
             this.txtNombreCultivo.TabIndex = 2;
+            this.txtNombreCultivo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtNombreCultivo_KeyPress);
             // 
             // lblDiasCosecha
             // 

@@ -261,6 +261,12 @@ namespace SumajPacha.Presentacion
                 Aviso("Escriba el nombre del cultivo.", txtNombreCultivo);
                 return;
             }
+            // un cultivo se escribe con letras, no con números (por si se pegó un texto) (R-13)
+            if (!Validaciones.EsNombreValido(nombre))
+            {
+                Aviso("El nombre del cultivo solo puede tener letras y espacios, sin números.", txtNombreCultivo);
+                return;
+            }
             if (Datos.BuscarCultivo(nombre) != null)
             {
                 Aviso("El cultivo \"" + nombre + "\" ya está en el catálogo.", txtNombreCultivo);
@@ -326,6 +332,13 @@ namespace SumajPacha.Presentacion
         {
             if (tabAdministracion.SelectedTab == tabAnulados)
                 MostrarAnulados();
+        }
+
+        // el nombre del cultivo no lleva números: esas teclas no se escriben (R-13)
+        private void txtNombreCultivo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !Validaciones.EsCaracterDeNombre(e.KeyChar))
+                e.Handled = true;
         }
 
         private void Aviso(string mensaje, Control control)
