@@ -307,13 +307,18 @@
             this.lblSuperficie.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
             this.lblSuperficie.Location = new System.Drawing.Point(638, 196);
             this.lblSuperficie.Name = "lblSuperficie";
-            this.lblSuperficie.Size = new System.Drawing.Size(92, 18);
+            this.lblSuperficie.Size = new System.Drawing.Size(132, 18);
             this.lblSuperficie.TabIndex = 13;
-            this.lblSuperficie.Text = "Superficie m²";
+            this.lblSuperficie.Text = "Superficie aprox. m²";
             // 
             // numSuperficie
             // 
             this.numSuperficie.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numSuperficie.Increment = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
             this.numSuperficie.Location = new System.Drawing.Point(790, 192);
             this.numSuperficie.Maximum = new decimal(new int[] {
             10000,

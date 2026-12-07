@@ -32,6 +32,9 @@ namespace SumajPacha.Presentacion
             // el proyecto es siempre Sumaj Pacha: se muestra fijo y no se elige (R-21)
             txtProyecto.Text = Reglas.PROYECTO;
 
+            // la superficie es aproximada y tiene un mínimo: el control no deja bajar de ahí (R-23)
+            numSuperficie.Minimum = Reglas.SUPERFICIE_MINIMA_M2;
+
             // no se puede registrar una instalación en el futuro
             dtpInstalacion.Value = DateTime.Today;
             dtpInstalacion.MaxDate = DateTime.Today;
@@ -145,9 +148,9 @@ namespace SumajPacha.Presentacion
                 Aviso("Seleccione el tipo de parcela.", cboTipo);
                 return;
             }
-            if (numSuperficie.Value <= 0)
+            if (numSuperficie.Value < Reglas.SUPERFICIE_MINIMA_M2)
             {
-                Aviso("La superficie debe ser mayor a 0 m².", numSuperficie);
+                Aviso("La superficie aproximada debe ser de al menos " + Reglas.SUPERFICIE_MINIMA_M2 + " m².", numSuperficie);
                 return;
             }
             if (cboRiego.SelectedIndex == -1)
@@ -193,7 +196,7 @@ namespace SumajPacha.Presentacion
             cboFamilia.SelectedIndex = -1;
             cboTipo.SelectedIndex = -1;
             numSuperficie.Value = 150;
-            cboRiego.SelectedIndex = -1;
+            cboRiego.SelectedItem = "Sí";   // pre-marcado: todas las parcelas registradas tienen riego (R-22)
             dtpInstalacion.Value = DateTime.Today;
         }
 
