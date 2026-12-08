@@ -42,6 +42,10 @@ namespace SumajPacha.Presentacion
                 lblNotaAnular.Text = "Las entregas anuladas se muestran en gris y no cuentan en los plantines entregados.";
             }
 
+            // campos que hay que llenar para registrar la entrega; el técnico se pone solo (R-04)
+            CamposObligatorios.Marcar(lblParcela, lblInsumo, lblCantidad, lblUnidad, lblFecha);
+            CamposObligatorios.Nota(lblParcela, cboParcela);
+
             MostrarEntregas();
         }
 

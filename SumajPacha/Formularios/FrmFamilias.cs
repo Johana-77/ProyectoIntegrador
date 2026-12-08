@@ -42,6 +42,10 @@ namespace SumajPacha.Presentacion
             if (Datos.InicioProyecto <= DateTime.Today)
                 dtpInstalacion.MinDate = Datos.InicioProyecto;
             LimpiarFormulario();
+
+            // campos que hay que llenar para registrar la parcela (R-04)
+            CamposObligatorios.Marcar(lblFamilia, lblTipo, lblSuperficie, lblRiego, lblFechaInstalacion);
+            CamposObligatorios.Nota(lblFamilia, dtpInstalacion);
         }
 
         private void MostrarFamilias(List<Familia> lista)

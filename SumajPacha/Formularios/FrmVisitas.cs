@@ -48,6 +48,11 @@ namespace SumajPacha.Presentacion
             lblRegla.Visible = false;
             btnGuardarVisita.Enabled = false;
 
+            // campos obligatorios de la visita; la observación es opcional (R-04).
+            // en la tabla, los plantines vivos y los kg llevan el * en el título de la columna
+            CamposObligatorios.Marcar(lblParcela, lblFecha, lblEstadoParcela);
+            CamposObligatorios.Nota(lblParcela, txtObservacion);
+
             if (parcelaInicial != null)
             {
                 foreach (Parcela p in cboParcela.Items)

@@ -235,7 +235,7 @@
             // 
             this.colSeguimientoVivas.DefaultCellStyle = dataGridViewCellStyle5;
             this.colSeguimientoVivas.FillWeight = 120F;
-            this.colSeguimientoVivas.HeaderText = "Plantines vivos"; 
+            this.colSeguimientoVivas.HeaderText = "Plantines vivos *";
             this.colSeguimientoVivas.MinimumWidth = 6;
             this.colSeguimientoVivas.Name = "colSeguimientoVivas";
             // 
@@ -243,7 +243,7 @@
             // 
             this.colSeguimientoKg.DefaultCellStyle = dataGridViewCellStyle6;
             this.colSeguimientoKg.FillWeight = 120F;
-            this.colSeguimientoKg.HeaderText = "Kg cosechados";
+            this.colSeguimientoKg.HeaderText = "Kg cosechados *";
             this.colSeguimientoKg.MinimumWidth = 6;
             this.colSeguimientoKg.Name = "colSeguimientoKg";
             // 
