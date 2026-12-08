@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.IO;
-using System.Text;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
@@ -230,49 +229,28 @@ namespace SumajPacha.Presentacion
 
         // --- exportar ---
 
-        // se exporta como CSV separado por punto y coma, que Excel abre directo
+        // se exporta como libro de Excel (.xlsx) con los colores del sistema (R-01, R-27).
+        // antes era un .csv: texto plano separado por punto y coma, que Excel abría todo blanco y sin formato
         private void btnExportarExcel_Click(object sender, EventArgs e)
         {
             SaveFileDialog guardar = new SaveFileDialog();
             guardar.Title = "Exportar reporte a Excel";
-            guardar.Filter = "Archivo de Excel (CSV)|*.csv";
-            guardar.FileName = "Reporte_SumajPacha_" + DateTime.Today.ToString("yyyy-MM-dd") + ".csv";
+            guardar.Filter = "Libro de Excel (*.xlsx)|*.xlsx";
+            guardar.FileName = "Reporte_SumajPacha_" + DateTime.Today.ToString("yyyy-MM-dd") + ".xlsx";
 
             if (guardar.ShowDialog() != DialogResult.OK)
                 return;
 
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("Huertos Sumaj Pacha - Reporte");
-            sb.AppendLine("Generado;" + DateTime.Now.ToString("dd/MM/yyyy HH:mm") + ";Usuario;" + Sesion.UsuarioActual.NombreUsuario);
-            sb.AppendLine("Comunidad;" + txtComunidad.Text + ";Sexo;" + cboSexo.Text + ";Rango de edad;" + cboEdad.Text + ";Período;" + cboPeriodo.Text);
-            sb.AppendLine();
-
-            sb.AppendLine("Supervivencia por cultivo");
-            sb.AppendLine("Cultivo;Plantines entregados;Plantines vivos;Supervivencia (%)"); 
-            foreach (ResumenCultivo r in resumen)
-            {
-                if (r.Entregados > 0)
-                    sb.AppendLine(r.Cultivo + ";" + r.Entregados + ";" + r.Vivas + ";" + r.Porcentaje().ToString("0.0"));
-            }
-            sb.AppendLine("Umbral de alerta;;;" + Calculos.UMBRAL_MEDIO);
-            sb.AppendLine();
-
-            sb.AppendLine("Familias por sexo");
-            sb.AppendLine("Sexo;Familias");
-            sb.AppendLine("Mujeres;" + mujeres);
-            sb.AppendLine("Hombres;" + hombres);
-            sb.AppendLine();
-
-            sb.AppendLine("Familias por rango de edad");
-            sb.AppendLine("Rango de edad;Familias");
-            sb.AppendLine("18 a 30 años;" + porEdad[0]);
-            sb.AppendLine("31 a 50 años;" + porEdad[1]);
-            sb.AppendLine("51 años o más;" + porEdad[2]);
-
             try
             {
-                // para que Excel muestre bien las tildes
-                File.WriteAllText(guardar.FileName, sb.ToString(), new UTF8Encoding(true));
+                ArmarHojaExcel().Guardar(guardar.FileName);
+            }
+            catch (IOException ex)
+            {
+                // lo más común: el archivo con ese nombre está abierto en Excel
+                MessageBox.Show("No se pudo guardar el archivo. Si está abierto en Excel, ciérrelo e intente de nuevo.\n\n"
+                    + ex.Message, "Exportar a Excel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
             catch (Exception ex)
             {
@@ -282,6 +260,162 @@ namespace SumajPacha.Presentacion
             }
 
             PreguntarAbrir(guardar.FileName);
+        }
+
+        // el reporte en Excel: título, filtros, supervivencia por cultivo (con el color de su alerta)
+        // y las familias por sexo y por rango de edad, con los mismos datos que se ven en pantalla
+        private HojaExcel ArmarHojaExcel()
+        {
+            const int COLUMNAS = 5;   // de A a E
+            HojaExcel hoja = new HojaExcel("Reporte");
+            hoja.AnchoColumna(1, 24);
+            hoja.AnchoColumna(2, 21);
+            hoja.AnchoColumna(3, 17);
+            hoja.AnchoColumna(4, 16);
+            hoja.AnchoColumna(5, 16);
+
+            int fila = 1;
+            hoja.Texto(fila, 1, "Huertos Sumaj Pacha · Reporte de seguimiento", HojaExcel.Estilo.Titulo);
+            hoja.Combinar(fila, 1, COLUMNAS);
+            hoja.AltoFila(fila, 32);
+            fila++;
+
+            hoja.Texto(fila, 1, "ONG Yachay Chhalaku · Proyecto " + Reglas.PROYECTO + " · " + Reglas.COMUNIDAD + ", Sacaba",
+                HojaExcel.Estilo.Subtitulo);
+            hoja.Combinar(fila, 1, COLUMNAS);
+            fila++;
+
+            hoja.Texto(fila, 1, "Generado el " + DateTime.Now.ToString("dd/MM/yyyy HH:mm") + " por "
+                + Sesion.UsuarioActual.Nombre + " (" + Sesion.UsuarioActual.NombreUsuario + ")", HojaExcel.Estilo.Subtitulo);
+            hoja.Combinar(fila, 1, COLUMNAS);
+            fila += 2;
+
+            // --- filtros ---
+            fila = TituloSeccion(hoja, fila, "Filtros aplicados", COLUMNAS);
+            fila = FilaFiltro(hoja, fila, "Comunidad", txtComunidad.Text);
+            fila = FilaFiltro(hoja, fila, "Sexo", cboSexo.Text);
+            fila = FilaFiltro(hoja, fila, "Rango de edad", cboEdad.Text);
+            fila = FilaFiltro(hoja, fila, "Período", cboPeriodo.Text);
+            fila++;
+
+            // --- supervivencia por cultivo ---
+            fila = TituloSeccion(hoja, fila, "Supervivencia por cultivo", COLUMNAS);
+            string[] titulos = { "Cultivo", "Plantines entregados", "Plantines vivos", "Supervivencia", "Estado" };
+            for (int c = 0; c < titulos.Length; c++)
+                hoja.Texto(fila, c + 1, titulos[c], HojaExcel.Estilo.Encabezado);
+            hoja.AltoFila(fila, 22);
+            fila++;
+
+            int totalEntregados = 0;
+            int totalVivos = 0;
+            bool alterna = false;   // filas intercaladas: blanca y verde clarito
+            foreach (ResumenCultivo r in resumen)
+            {
+                if (r.Entregados == 0)
+                    continue;
+
+                hoja.Texto(fila, 1, r.Cultivo, alterna ? HojaExcel.Estilo.TextoAlterno : HojaExcel.Estilo.Texto);
+                hoja.Numero(fila, 2, r.Entregados, alterna ? HojaExcel.Estilo.EnteroAlterno : HojaExcel.Estilo.Entero);
+                hoja.Numero(fila, 3, r.Vivas, alterna ? HojaExcel.Estilo.EnteroAlterno : HojaExcel.Estilo.Entero);
+                EscribirSupervivencia(hoja, fila, r.Porcentaje());
+
+                totalEntregados += r.Entregados;
+                totalVivos += r.Vivas;
+                alterna = !alterna;
+                fila++;
+            }
+
+            if (totalEntregados == 0)
+            {
+                hoja.Texto(fila, 1, "Sin visitas registradas para este filtro.", HojaExcel.Estilo.Nota);
+                hoja.Combinar(fila, 1, COLUMNAS);
+                fila++;
+            }
+            else
+            {
+                hoja.Texto(fila, 1, "Total", HojaExcel.Estilo.Total);
+                hoja.Numero(fila, 2, totalEntregados, HojaExcel.Estilo.TotalEntero);
+                hoja.Numero(fila, 3, totalVivos, HojaExcel.Estilo.TotalEntero);
+                EscribirSupervivencia(hoja, fila, Calculos.Supervivencia(totalVivos, totalEntregados));
+                fila++;
+            }
+
+            hoja.Texto(fila, 1, "Supervivencia = plantines vivos ÷ plantines entregados × 100 (última visita de cada parcela). "
+                + "Alerta media: menos de " + Calculos.UMBRAL_MEDIO + " %. Alerta alta: menos de " + Calculos.UMBRAL_ALTO + " %.",
+                HojaExcel.Estilo.Nota);
+            hoja.Combinar(fila, 1, COLUMNAS);
+            hoja.AltoFila(fila, 30);
+            fila += 2;
+
+            // --- familias ---
+            fila = TablaFamilias(hoja, fila, "Familias por sexo", "Sexo",
+                new string[] { "Mujeres", "Hombres" }, new int[] { mujeres, hombres }, COLUMNAS);
+            fila++;
+            TablaFamilias(hoja, fila, "Familias por rango de edad", "Rango de edad",
+                new string[] { "18 a 30 años", "31 a 50 años", "51 años o más" }, porEdad, COLUMNAS);
+
+            return hoja;
+        }
+
+        private int TituloSeccion(HojaExcel hoja, int fila, string titulo, int columnas)
+        {
+            hoja.Texto(fila, 1, titulo, HojaExcel.Estilo.Seccion);
+            hoja.Combinar(fila, 1, columnas);
+            hoja.AltoFila(fila, 22);
+            return fila + 1;
+        }
+
+        private int FilaFiltro(HojaExcel hoja, int fila, string filtro, string valor)
+        {
+            hoja.Texto(fila, 1, filtro, HojaExcel.Estilo.Etiqueta);
+            hoja.Texto(fila, 2, valor, HojaExcel.Estilo.Texto);
+            return fila + 1;
+        }
+
+        // el porcentaje y el estado toman el color de su nivel de alerta, igual que en el inicio
+        private void EscribirSupervivencia(HojaExcel hoja, int fila, double porcentaje)
+        {
+            string nivel = Calculos.NivelAlerta(porcentaje);
+            if (nivel == "ALTO")
+            {
+                hoja.Numero(fila, 4, porcentaje, HojaExcel.Estilo.PorcentajeAlto);
+                hoja.Texto(fila, 5, "Alerta alta", HojaExcel.Estilo.EstadoAlto);
+            }
+            else if (nivel == "MEDIO")
+            {
+                hoja.Numero(fila, 4, porcentaje, HojaExcel.Estilo.PorcentajeMedio);
+                hoja.Texto(fila, 5, "Alerta media", HojaExcel.Estilo.EstadoMedio);
+            }
+            else
+            {
+                hoja.Numero(fila, 4, porcentaje, HojaExcel.Estilo.PorcentajeBien);
+                hoja.Texto(fila, 5, "Sin alerta", HojaExcel.Estilo.EstadoBien);
+            }
+        }
+
+        // tabla de dos columnas (grupo y número de familias) con su fila de total
+        private int TablaFamilias(HojaExcel hoja, int fila, string titulo, string encabezado,
+            string[] grupos, int[] familias, int columnas)
+        {
+            fila = TituloSeccion(hoja, fila, titulo, columnas);
+            hoja.Texto(fila, 1, encabezado, HojaExcel.Estilo.Encabezado);
+            hoja.Texto(fila, 2, "Familias", HojaExcel.Estilo.Encabezado);
+            hoja.AltoFila(fila, 22);
+            fila++;
+
+            int total = 0;
+            for (int i = 0; i < grupos.Length; i++)
+            {
+                bool alterna = i % 2 == 1;
+                hoja.Texto(fila, 1, grupos[i], alterna ? HojaExcel.Estilo.TextoAlterno : HojaExcel.Estilo.Texto);
+                hoja.Numero(fila, 2, familias[i], alterna ? HojaExcel.Estilo.EnteroAlterno : HojaExcel.Estilo.Entero);
+                total += familias[i];
+                fila++;
+            }
+
+            hoja.Texto(fila, 1, "Total", HojaExcel.Estilo.Total);
+            hoja.Numero(fila, 2, total, HojaExcel.Estilo.TotalEntero);
+            return fila + 1;
         }
 
         // el PDF se genera con la impresora "Microsoft Print to PDF" que trae Windows
