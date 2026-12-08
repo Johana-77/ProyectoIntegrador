@@ -44,15 +44,13 @@ namespace SumajPacha.Presentacion
             for (int i = 0; i < barras.Length; i++)
                 coloresOriginales[i] = barras[i].BackColor;
 
-            cboComunidad.Items.Add("Todas");
-            foreach (string c in Datos.Comunidades)
-                cboComunidad.Items.Add(c);
+            // la comunidad ya no se elige: el proyecto trabaja solo en Melga y queda pre-marcada (R-28)
+            txtComunidad.Text = Reglas.COMUNIDAD;
 
             cboPeriodo.Items.Add("Toda la campaña");
             cboPeriodo.Items.Add("Último mes");
             cboPeriodo.Items.Add("Últimos 15 días");
 
-            cboComunidad.SelectedIndex = 0;
             cboSexo.SelectedIndex = 0;
             cboEdad.SelectedIndex = 0;
             cboPeriodo.SelectedIndex = 0;
@@ -71,7 +69,7 @@ namespace SumajPacha.Presentacion
 
         private bool CumpleFiltros(Familia f)
         {
-            if (cboComunidad.Text != "Todas" && f.Comunidad != cboComunidad.Text)
+            if (f.Comunidad != Reglas.COMUNIDAD)
                 return false;
 
             if (cboSexo.Text == "Mujeres" && f.Sexo != "Mujer")
@@ -226,7 +224,7 @@ namespace SumajPacha.Presentacion
 
         private string TextoFiltros()
         {
-            return "Comunidad: " + cboComunidad.Text + " | Sexo: " + cboSexo.Text
+            return "Comunidad: " + txtComunidad.Text + " | Sexo: " + cboSexo.Text
                 + " | Edad: " + cboEdad.Text + " | Período: " + cboPeriodo.Text;
         }
 
@@ -246,7 +244,7 @@ namespace SumajPacha.Presentacion
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("Huertos Sumaj Pacha - Reporte");
             sb.AppendLine("Generado;" + DateTime.Now.ToString("dd/MM/yyyy HH:mm") + ";Usuario;" + Sesion.UsuarioActual.NombreUsuario);
-            sb.AppendLine("Comunidad;" + cboComunidad.Text + ";Sexo;" + cboSexo.Text + ";Rango de edad;" + cboEdad.Text + ";Período;" + cboPeriodo.Text);
+            sb.AppendLine("Comunidad;" + txtComunidad.Text + ";Sexo;" + cboSexo.Text + ";Rango de edad;" + cboEdad.Text + ";Período;" + cboPeriodo.Text);
             sb.AppendLine();
 
             sb.AppendLine("Supervivencia por cultivo");

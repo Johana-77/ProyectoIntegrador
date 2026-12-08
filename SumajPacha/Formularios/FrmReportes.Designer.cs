@@ -36,7 +36,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlFiltros = new System.Windows.Forms.Panel();
             this.lblComunidad = new System.Windows.Forms.Label();
-            this.cboComunidad = new System.Windows.Forms.ComboBox();
+            this.txtComunidad = new System.Windows.Forms.TextBox();
             this.lblSexo = new System.Windows.Forms.Label();
             this.cboSexo = new System.Windows.Forms.ComboBox();
             this.lblEdad = new System.Windows.Forms.Label();
@@ -136,7 +136,7 @@
             this.pnlFiltros.Controls.Add(this.lblEdad);
             this.pnlFiltros.Controls.Add(this.cboSexo);
             this.pnlFiltros.Controls.Add(this.lblSexo);
-            this.pnlFiltros.Controls.Add(this.cboComunidad);
+            this.pnlFiltros.Controls.Add(this.txtComunidad);
             this.pnlFiltros.Controls.Add(this.lblComunidad);
             this.pnlFiltros.Location = new System.Drawing.Point(20, 14);
             this.pnlFiltros.Name = "pnlFiltros";
@@ -154,16 +154,17 @@
             this.lblComunidad.TabIndex = 0;
             this.lblComunidad.Text = "Comunidad";
             // 
-            // cboComunidad
+            // txtComunidad
             // 
-            this.cboComunidad.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboComunidad.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboComunidad.FormattingEnabled = true;
-            this.cboComunidad.Location = new System.Drawing.Point(16, 32);
-            this.cboComunidad.Name = "cboComunidad";
-            this.cboComunidad.Size = new System.Drawing.Size(210, 25);
-            this.cboComunidad.TabIndex = 1;
-            this.cboComunidad.SelectedIndexChanged += new System.EventHandler(this.cboFiltro_SelectedIndexChanged);
+            this.txtComunidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(235)))), ((int)(((byte)(235)))));
+            this.txtComunidad.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtComunidad.Location = new System.Drawing.Point(16, 32);
+            this.txtComunidad.Name = "txtComunidad";
+            this.txtComunidad.ReadOnly = true;
+            this.txtComunidad.Size = new System.Drawing.Size(210, 25);
+            this.txtComunidad.TabIndex = 1;
+            this.txtComunidad.TabStop = false;
+            this.txtComunidad.Text = "Melga";
             // 
             // lblSexo
             // 
@@ -739,7 +740,7 @@
 
         private System.Windows.Forms.Panel pnlFiltros;
         private System.Windows.Forms.Label lblComunidad;
-        private System.Windows.Forms.ComboBox cboComunidad;
+        private System.Windows.Forms.TextBox txtComunidad;
         private System.Windows.Forms.Label lblSexo;
         private System.Windows.Forms.ComboBox cboSexo;
         private System.Windows.Forms.Label lblEdad;
