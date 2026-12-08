@@ -19,13 +19,15 @@ Universidad Privada Franz Tamayo (UNIFRANZ) - Cochabamba, 2026
 1. **Inicio de sesión y roles**
    - Usuario, contraseña y rol. Después de 3 intentos fallidos el sistema se cierra.
    - Roles: **Administrador** (todo), **Técnico** (registros y reportes) y **Consulta** (solo inicio y reportes).
+   - El menú solo muestra las opciones a las que tiene acceso cada rol, y todas las pantallas se abren dentro de la ventana principal.
 
 2. **Familias y parcelas**
-   - Búsqueda de familias y registro de parcelas (huerto familiar o sistema agroforestal).
+   - Búsqueda de familias (por nombre, apellido, código, sexo, edad o número de miembros) y registro de parcelas (huerto familiar o sistema agroforestal).
+   - El proyecto (Sumaj Pacha) y la comunidad (Melga) son fijos; la fecha de instalación no puede ser anterior al inicio del proyecto (2026).
 
 3. **Entregas de insumos**
-   - Registro de plantines (por unidad) y abono (en kg) para cada parcela.
-   - Las entregas no se borran, solo el administrador las puede anular.
+   - Registro de plantines (por unidad, con una cantidad mínima) y abono (en kg) para cada parcela.
+   - Las entregas no se borran: solo el administrador las puede anular y, si fue un error, restaurar.
 
 4. **Visitas técnicas**
    - Se registran las plantas vivas y los kg cosechados de cada cultivo.
@@ -36,17 +38,18 @@ Universidad Privada Franz Tamayo (UNIFRANZ) - Cochabamba, 2026
    - Indicadores generales, alertas de supervivencia y próximas visitas (cada 15 días).
 
 6. **Reportes**
-   - Filtros por comunidad, sexo, edad y periodo. Se pueden exportar a Excel (CSV) y a PDF.
+   - Filtros por sexo, edad y periodo (la comunidad es Melga). Se pueden exportar a Excel (.xlsx, con colores y alertas) y a PDF.
 
 7. **Administración**
-   - Usuarios (nuevo, editar, activar o desactivar), catálogo de cultivos y registros anulados.
+   - Usuarios (nuevo, editar, activar, desactivar o eliminar si no tiene registros), catálogo de cultivos (agregar y editar) y registros anulados.
+   - Los campos obligatorios de todos los formularios están marcados con un asterisco rojo (*).
 
 ## Estructura del proyecto
 
 - `SumajPacha/Modelos/`: clases del sistema (`Usuario`, `Familia`, `Parcela`, `Cultivo`, `Insumo`, `Entrega`, `Visita`, `ResumenCultivo`).
-- `SumajPacha/Datos/`: conexión a SQL Server (`Conexion`) y consultas a las tablas (`Datos`).
-- `SumajPacha/Negocio/`: cálculos de supervivencia y alertas (`Calculos`), sesión del usuario (`Sesion`) y contraseñas (`Seguridad`).
-- `SumajPacha/Formularios/`: pantallas (`FrmLogin`, `FrmPrincipal`, `FrmFamilias`, `FrmEntregas`, `FrmVisitas`, `FrmReportes`, `FrmAdministracion`, `FrmUsuario`).
+- `SumajPacha/Datos/`: conexión a SQL Server (`Conexion`), consultas a las tablas (`Datos`), mensajes de error (`ErroresBD`) y el archivo de Excel del reporte (`HojaExcel`).
+- `SumajPacha/Negocio/`: cálculos de supervivencia y alertas (`Calculos`), sesión del usuario (`Sesion`), contraseñas (`Seguridad`), datos fijos del proyecto (`Reglas`) y validación de nombres (`Validaciones`).
+- `SumajPacha/Formularios/`: pantallas (`FrmLogin`, `FrmPrincipal`, `FrmFamilias`, `FrmEntregas`, `FrmVisitas`, `FrmReportes`, `FrmAdministracion`, `FrmUsuario`) y ayudas de las pantallas (`FlechasOrden`, `CamposObligatorios`).
 - `database/`: scripts de la base de datos y el diagrama (`sumajpacha.dbml`, se abre en [dbdiagram.io](https://dbdiagram.io)).
 
 ## Cómo hacerlo funcionar
