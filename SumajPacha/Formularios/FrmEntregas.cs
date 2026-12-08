@@ -34,6 +34,14 @@ namespace SumajPacha.Presentacion
             dtpFecha.Value = DateTime.Today;
             dtpFecha.MaxDate = DateTime.Today;
 
+            // anular y restaurar solo los puede hacer el administrador: a los demás roles
+            // no se les muestra esa columna, igual que el menú no muestra lo que no pueden usar (R-29)
+            if (!Sesion.EsAdministrador())
+            {
+                colEntregasAnular.Visible = false;
+                lblNotaAnular.Text = "Las entregas anuladas se muestran en gris y no cuentan en los plantines entregados.";
+            }
+
             MostrarEntregas();
         }
 
