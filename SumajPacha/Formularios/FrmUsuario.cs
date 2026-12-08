@@ -44,6 +44,14 @@ namespace SumajPacha.Presentacion
                 if (usuario == Sesion.UsuarioActual)
                     cboRol.Enabled = false;
             }
+
+            // campos obligatorios (R-04): la contraseña solo lo es al crear; al editar se puede dejar vacía
+            // y el nombre de usuario ya no se cambia
+            if (usuario == null)
+                CamposObligatorios.Marcar(lblNombre, lblUsuario, lblContrasena, lblRol);
+            else
+                CamposObligatorios.Marcar(lblNombre, lblRol);
+            CamposObligatorios.Nota(lblNombre, txtDescripcion);
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)

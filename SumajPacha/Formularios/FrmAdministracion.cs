@@ -31,6 +31,10 @@ namespace SumajPacha.Presentacion
             // al mostrarse, la tabla elige sola la primera fila; esa selección se quita apenas se ve la pantalla (R-08)
             BeginInvoke(new Action(() => dgvUsuarios.ClearSelection()));
 
+            // campos obligatorios para agregar un cultivo al catálogo (R-04)
+            CamposObligatorios.Marcar(lblNombreCultivo, lblDiasCosecha, lblPrecioRef);
+            CamposObligatorios.Nota(lblNombreCultivo, btnAgregarCultivo);
+
             // solo el administrador puede manejar los usuarios
             if (!Sesion.EsAdministrador())
             {
