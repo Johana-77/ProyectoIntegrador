@@ -10,6 +10,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvEntregas);   // flechas de ordenar visibles (R-07)
         }
 
         private void FrmEntregas_Load(object sender, EventArgs e)
@@ -33,6 +34,18 @@ namespace SumajPacha.Presentacion
             dtpFecha.Value = DateTime.Today;
             dtpFecha.MaxDate = DateTime.Today;
 
+            // anular y restaurar solo los puede hacer el administrador: a los demás roles
+            // no se les muestra esa columna, igual que el menú no muestra lo que no pueden usar (R-29)
+            if (!Sesion.EsAdministrador())
+            {
+                colEntregasAnular.Visible = false;
+                lblNotaAnular.Text = "Las entregas anuladas se muestran en gris y no cuentan en los plantines entregados.";
+            }
+
+            // campos que hay que llenar para registrar la entrega; el técnico se pone solo (R-04)
+            CamposObligatorios.Marcar(lblParcela, lblInsumo, lblCantidad, lblUnidad, lblFecha);
+            CamposObligatorios.Nota(lblParcela, cboParcela);
+
             MostrarEntregas();
         }
 
@@ -45,9 +58,10 @@ namespace SumajPacha.Presentacion
             {
                 Entrega en = Datos.Entregas[i];
                 string cantidad = en.Cantidad.ToString("0.##") + " " + en.Unidad;
+                // una entrega anulada por error se puede restaurar (R-26)
                 string accion = "Anular";
                 if (en.Anulada)
-                    accion = "—";
+                    accion = "Restaurar";
 
                 int fila = dgvEntregas.Rows.Add(en.Fecha.ToString("dd/MM/yyyy"), en.Parcela.ToString(),
                     en.Insumo, cantidad, en.Tecnico, en.Estado, accion);
@@ -69,11 +83,14 @@ namespace SumajPacha.Presentacion
             {
                 cboUnidad.SelectedItem = "plantines";
                 numCantidad.DecimalPlaces = 0;
+                // los plantines tienen un mínimo por entrega: el control no deja poner menos (R-25)
+                numCantidad.Minimum = Reglas.PLANTINES_MINIMOS;
             }
             else
             {
                 cboUnidad.SelectedItem = "kg";
                 numCantidad.DecimalPlaces = 1;
+                numCantidad.Minimum = 0;
             }
         }
 
@@ -111,6 +128,12 @@ namespace SumajPacha.Presentacion
             if (!sonPlantines && cboUnidad.Text == "plantines")
             {
                 Aviso("El abono se registra en kg.", cboUnidad);
+                return;
+            }
+
+            if (sonPlantines && numCantidad.Value < Reglas.PLANTINES_MINIMOS)
+            {
+                Aviso("Una entrega de plantines debe ser de al menos " + Reglas.PLANTINES_MINIMOS + " plantines.", numCantidad);
                 return;
             }
 
@@ -165,11 +188,7 @@ namespace SumajPacha.Presentacion
 
             if (entrega.Anulada)
             {
-                string quien = "";
-                if (entrega.AnuladaPor != null)
-                    quien = " por " + entrega.AnuladaPor;
-                MessageBox.Show("Esta entrega ya fue anulada" + quien + ".",
-                    "Anular entrega", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                RestaurarEntrega(entrega);
                 return;
             }
 
@@ -201,12 +220,48 @@ namespace SumajPacha.Presentacion
             }
         }
 
+        // vuelve a dejar vigente una entrega que se anuló por error (R-26)
+        private void RestaurarEntrega(Entrega entrega)
+        {
+            // igual que anular, solo lo hace el administrador
+            if (!Sesion.EsAdministrador())
+            {
+                MessageBox.Show("Solo el administrador puede restaurar una entrega anulada.", "Restaurar entrega",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string quien = "";
+            if (entrega.AnuladaPor != null)
+                quien = " (la anuló " + entrega.AnuladaPor + ")";
+
+            DialogResult r = MessageBox.Show("¿Restaurar la entrega de " + entrega.Insumo.ToLower()
+                + " a la parcela " + entrega.Parcela.Codigo + " del " + entrega.Fecha.ToString("dd/MM/yyyy") + quien + "?\n\n"
+                + "La entrega vuelve a estar vigente y se cuenta otra vez en los plantines entregados.",
+                "Restaurar entrega", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (r != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Datos.RestaurarEntrega(entrega);
+            }
+            catch (Exception ex)
+            {
+                Conexion.MostrarError("restaurar la entrega", ex);
+                return;
+            }
+            MostrarEntregas();
+        }
+
         private void LimpiarFormulario()
         {
             cboParcela.SelectedIndex = -1;
             cboInsumo.SelectedIndex = -1;
             cboUnidad.SelectedIndex = -1;
             numCantidad.DecimalPlaces = 0;
+            numCantidad.Minimum = 0;   // primero el mínimo: con el de plantines (R-25) no se podría poner 0
             numCantidad.Value = 0;
             dtpFecha.Value = DateTime.Today;
         }

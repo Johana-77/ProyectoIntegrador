@@ -15,6 +15,9 @@ namespace SumajPacha.Presentacion
 
         private Button botonActivo = null;   // boton del menu que esta seleccionado
 
+        // pantalla que se esta mostrando dentro de la ventana (null cuando se ve el inicio) (R-03)
+        private Form pantallaActual = null;
+
         private Parcela parcelaEnAlerta = null;
 
         public bool SesionCerrada { get; private set; }
@@ -23,24 +26,33 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvProximasVisitas);   // flechas de ordenar visibles (R-07)
             CargarIconosMenu();
             MarcarBoton(btnInicio);   // al abrir, Inicio aparece seleccionado
         }
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
+            lblFecha.Text = FechaDeHoy();
+            tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
+            MostrarDatosDelUsuario();
+
+            ConfigurarMenuSegunRol();
+            CargarResumen();
+        }
+
+        // saludo, barra de estado y tarjeta del usuario; se vuelve a llamar al navegar
+        // por si el administrador editó su propio nombre en Administración (R-08)
+        private void MostrarDatosDelUsuario()
+        {
             Usuario u = Sesion.UsuarioActual;
             lblSaludo.Text = SaludoSegunHora() + ", " + u.PrimerNombre();
-            lblFecha.Text = FechaDeHoy();
             tslUsuario.Text = "Usuario: " + u.NombreUsuario + " (" + u.Rol + ")";
-            tslConexion.Text = "Sesión iniciada: " + Sesion.Inicio.ToString("dd/MM/yyyy HH:mm");
 
             // tarjeta del usuario abajo del menu
             lblIniciales.Text = u.Iniciales();
             lblNombreUsuario.Text = u.Nombre;
             lblRolUsuario.Text = u.Rol;
-
-            CargarResumen();
         }
 
         // buenos dias hasta las 12, buenas tardes hasta las 19 y despues buenas noches
@@ -256,6 +268,46 @@ namespace SumajPacha.Presentacion
             PonerIcono(btnCerrarSesion, "icono_cerrar.png");
         }
 
+        // --- opciones del menú según el rol (R-29) ---
+
+        private const int ESPACIO_MENU = 6;            // separación entre una opción y la siguiente
+        private const int ESPACIO_ANTES_SECCION = 12;  // aire antes del título "Seguimiento"
+
+        // cada rol ve solo las opciones a las que tiene acceso y los botones se acomodan sin dejar huecos:
+        // Administrador ve todo, Técnico todo menos Administración y Consulta solo Inicio y Reportes
+        private void ConfigurarMenuSegunRol()
+        {
+            bool esAdministrador = Sesion.EsAdministrador();
+            bool registra = !Sesion.EsConsulta();   // el rol Consulta no registra nada
+
+            int y = btnInicio.Top;
+            y = ColocarEnMenu(btnInicio, true, y);
+            y = ColocarEnMenu(btnAdministracion, esAdministrador, y);
+
+            // la sección Seguimiento solo tiene sentido si el rol puede registrar
+            if (registra)
+                y += ESPACIO_ANTES_SECCION;
+            y = ColocarEnMenu(lblSeguimiento, registra, y);
+            y = ColocarEnMenu(btnFamilias, registra, y);
+            y = ColocarEnMenu(btnEntregas, registra, y);
+            y = ColocarEnMenu(btnVisitas, registra, y);
+
+            y = ColocarEnMenu(btnReportes, true, y);
+            ColocarEnMenu(btnCerrarSesion, true, y);
+        }
+
+        // muestra u oculta una opción del menú; si se ve, la pone a la altura y.
+        // devuelve la altura donde va la siguiente opción
+        private int ColocarEnMenu(Control opcion, bool visible, int y)
+        {
+            opcion.Visible = visible;
+            if (!visible)
+                return y;
+
+            opcion.Top = y;
+            return opcion.Bottom + ESPACIO_MENU;
+        }
+
         // pone el icono a la izquierda y el texto justo despues
         private void PonerIcono(Button boton, string archivo)
         {
@@ -284,24 +336,55 @@ namespace SumajPacha.Presentacion
             botonActivo = boton;
         }
 
+        // la pantalla se abre dentro del panel de contenido, en la misma ventana (R-03):
+        // antes cada opcion del menu abria una ventana nueva y en la barra de tareas se juntaban varias
         private void AbrirFormulario(Form formulario, Button boton)
         {
+            CerrarPantallaActual();
             MarcarBoton(boton);
-            formulario.ShowDialog(this);
-            formulario.Dispose();
+            MostrarDatosDelUsuario();
 
-            // al volver se actualiza el resumen con lo que se registró
+            formulario.TopLevel = false;                        // deja de ser una ventana aparte
+            formulario.FormBorderStyle = FormBorderStyle.None;  // sin barra de titulo propia
+            formulario.Dock = DockStyle.Fill;                   // ocupa todo el panel de contenido
+
+            pnlInicio.Visible = false;
+            pnlContenido.Controls.Add(formulario);
+            pantallaActual = formulario;
+            this.Text = formulario.Text;   // el titulo de la ventana dice en que pantalla se esta
+            formulario.Show();
+        }
+
+        // quita la pantalla abierta y libera su memoria
+        private void CerrarPantallaActual()
+        {
+            if (pantallaActual == null)
+                return;
+
+            pnlContenido.Controls.Remove(pantallaActual);
+            pantallaActual.Dispose();
+            pantallaActual = null;
+        }
+
+        // vuelve al inicio y actualiza el resumen con lo que se registró en las otras pantallas
+        private void MostrarInicio()
+        {
+            CerrarPantallaActual();
             MarcarBoton(btnInicio);
+            MostrarDatosDelUsuario();
+            this.Text = "Huertos Sumaj Pacha";
+            pnlInicio.Visible = true;
             CargarResumen();
         }
 
         private void btnInicio_Click(object sender, EventArgs e)
         {
-            MarcarBoton(btnInicio);
-            CargarResumen();
+            MostrarInicio();
         }
 
-        // el rol Consulta solo ve el inicio y los reportes, no registra nada
+        // el rol Consulta solo ve el inicio y los reportes, no registra nada.
+        // sus botones ya no se muestran en el menú (R-29), pero se revisa igual porque
+        // a Visitas también se llega con doble clic en el inicio
         private bool SoloConsulta()
         {
             if (!Sesion.EsConsulta())
@@ -314,14 +397,18 @@ namespace SumajPacha.Presentacion
 
         private void btnAdministracion_Click(object sender, EventArgs e)
         {
-            // solo el administrador entra a Administracion
+            // solo el administrador entra a Administracion (para los demás el botón está oculto, R-29)
             if (!Sesion.EsAdministrador())
             {
                 MessageBox.Show("Su rol no tiene acceso a Administración.", "Acceso restringido",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            AbrirFormulario(new FrmAdministracion(), btnAdministracion);
+            FrmAdministracion administracion = new FrmAdministracion();
+            // desde "Registros anulados" se puede ir directo a Entregas (R-15).
+            // BeginInvoke espera a que termine el clic, porque abrir Entregas cierra la pantalla de Administración
+            administracion.IrAEntregas += (s, ev) => BeginInvoke(new Action(() => AbrirFormulario(new FrmEntregas(), btnEntregas)));
+            AbrirFormulario(administracion, btnAdministracion);
         }
 
         private void btnFamilias_Click(object sender, EventArgs e)

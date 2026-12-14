@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SumajPacha.Presentacion
@@ -26,13 +27,31 @@ namespace SumajPacha.Presentacion
             else
             {
                 this.Text = "Editar usuario";
-                lblTitulo.Text = "Editar usuario";
+                lblTitulo.Text = "Editar usuario: " + usuario.NombreUsuario;   // se ve a quién se está editando (R-08)
                 txtNombre.Text = usuario.Nombre;
                 txtUsuario.Text = usuario.NombreUsuario;
+
+                // el usuario es único y no se edita: queda en gris y solo se puede leer (R-09)
+                txtUsuario.ReadOnly = true;
+                txtUsuario.TabStop = false;
+                txtUsuario.BackColor = Color.FromArgb(235, 235, 235);
                 cboRol.SelectedItem = usuario.Rol;
-                txtPerfil.Text = usuario.Perfil;
+                txtDescripcion.Text = usuario.Descripcion;
                 lblNota.Visible = true;
+
+                // quien tiene la sesión iniciada no puede cambiar su propio rol:
+                // si se quitara el de Administrador perdería el acceso en ese momento (R-08)
+                if (usuario == Sesion.UsuarioActual)
+                    cboRol.Enabled = false;
             }
+
+            // campos obligatorios (R-04): la contraseña solo lo es al crear; al editar se puede dejar vacía
+            // y el nombre de usuario ya no se cambia
+            if (usuario == null)
+                CamposObligatorios.Marcar(lblNombre, lblUsuario, lblContrasena, lblRol);
+            else
+                CamposObligatorios.Marcar(lblNombre, lblRol);
+            CamposObligatorios.Nota(lblNombre, txtDescripcion);
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -46,6 +65,12 @@ namespace SumajPacha.Presentacion
                 Aviso("Escriba el nombre completo.", txtNombre);
                 return;
             }
+            // por si se pegó un texto con números (R-05)
+            if (!Validaciones.EsNombreValido(nombre))
+            {
+                Aviso("El nombre completo solo puede tener letras y espacios, sin números.", txtNombre);
+                return;
+            }
             if (nombreUsuario == "")
             {
                 Aviso("Escriba el nombre de usuario.", txtUsuario);
@@ -57,8 +82,9 @@ namespace SumajPacha.Presentacion
                 return;
             }
 
+            // el nombre de usuario no se puede repetir (al editar no cambia, así que solo se revisa al crear) (R-09)
             Usuario existente = Datos.BuscarUsuario(nombreUsuario);
-            if (existente != null && existente != usuario)
+            if (usuario == null && existente != null)
             {
                 Aviso("Ya existe un usuario con el nombre \"" + nombreUsuario + "\".", txtUsuario);
                 return;
@@ -90,7 +116,7 @@ namespace SumajPacha.Presentacion
                     nuevo.NombreUsuario = nombreUsuario;
                     nuevo.Contrasena = Seguridad.ObtenerHash(contrasena);
                     nuevo.Rol = cboRol.Text;
-                    nuevo.Perfil = txtPerfil.Text.Trim();
+                    nuevo.Descripcion = txtDescripcion.Text.Trim();
                     nuevo.Activo = true;
                     Datos.RegistrarUsuario(nuevo);
                 }
@@ -100,7 +126,7 @@ namespace SumajPacha.Presentacion
                     string hash = usuario.Contrasena;
                     if (contrasena != "")
                         hash = Seguridad.ObtenerHash(contrasena);
-                    Datos.ActualizarUsuario(usuario, nombre, nombreUsuario, hash, cboRol.Text, txtPerfil.Text.Trim());
+                    Datos.ActualizarUsuario(usuario, nombre, hash, cboRol.Text, txtDescripcion.Text.Trim());
                 }
             }
             catch (Exception ex)
@@ -113,6 +139,14 @@ namespace SumajPacha.Presentacion
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        // el nombre de la persona no lleva números: esas teclas no se escriben (R-05)
+        private void txtNombre_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // las teclas de control (borrar, Ctrl+C, Ctrl+V...) sí se dejan pasar
+            if (!char.IsControl(e.KeyChar) && !Validaciones.EsCaracterDeNombre(e.KeyChar))
+                e.Handled = true;
         }
 
         private void Aviso(string mensaje, Control control)

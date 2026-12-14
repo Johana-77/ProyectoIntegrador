@@ -18,6 +18,7 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvSeguimiento);   // flechas de ordenar visibles (R-07)
             btnGuardarVisita.EnabledChanged += btnGuardarVisita_EnabledChanged;
         }
 
@@ -46,6 +47,11 @@ namespace SumajPacha.Presentacion
             txtObservacion.MaxLength = 255; // en la tabla VISITA es VARCHAR(255)
             lblRegla.Visible = false;
             btnGuardarVisita.Enabled = false;
+
+            // campos obligatorios de la visita; la observación es opcional (R-04).
+            // en la tabla, los plantines vivos y los kg llevan el * en el título de la columna
+            CamposObligatorios.Marcar(lblParcela, lblFecha, lblEstadoParcela);
+            CamposObligatorios.Nota(lblParcela, txtObservacion);
 
             if (parcelaInicial != null)
             {
@@ -92,7 +98,7 @@ namespace SumajPacha.Presentacion
             Visita ultima = Datos.UltimaVisita(parcela);
             if (ultima == null)
             {
-                lblEstado.Text = "Primera visita de la parcela " + parcela.Codigo + ". Registre las plantas vivas de cada cultivo.";
+                lblEstado.Text = "Primera visita de la parcela " + parcela.Codigo + ". Registre los plantines vivos de cada cultivo.";
             }
             else
             {
@@ -147,7 +153,7 @@ namespace SumajPacha.Presentacion
             {
                 if (exigirTodo)
                 {
-                    celdaVivas.ErrorText = "Falta registrar las plantas vivas";
+                    celdaVivas.ErrorText = "Falta registrar los plantines vivos"; 
                     correcto = false;
                 }
             }
@@ -286,8 +292,13 @@ namespace SumajPacha.Presentacion
                 // el umbral que se muestra es el del nivel: 72 % para ALTO y 81 % para MEDIO (H-11)
                 resultado += " · Alerta " + nivel + " (umbral " + Calculos.UmbralDe(nivel) + " %)";
 
-            MessageBox.Show("Visita guardada.\n\n" + resultado, "Visita técnica", MessageBoxButtons.OK,
-                nivel == "" ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            // la visita se guardó bien, así que el mensaje es de confirmación y lleva el ícono de información (R-02).
+            // antes, si había alerta salía el ícono de advertencia y parecía que la visita no se había guardado;
+            // la alerta se explica en el texto y queda en color en la pantalla y en el inicio
+            string mensaje = "La visita se guardó correctamente.\n\n" + resultado;
+            if (nivel != "")
+                mensaje += "\n\nSe registró una alerta " + nivel + " para esta parcela; aparecerá en el inicio.";
+            MessageBox.Show(mensaje, "Visita guardada", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             LimpiarFormulario();
             lblEstado.Text = resultado;

@@ -10,27 +10,42 @@ namespace SumajPacha.Presentacion
         {
             InitializeComponent();
             this.Icon = Imagenes.Icono();   // icono de la hoja en la barra de la ventana
+            FlechasOrden.Aplicar(dgvFamilias);   // flechas de ordenar visibles (R-07)
         }
 
         private void FrmFamilias_Load(object sender, EventArgs e)
         {
             MostrarFamilias(Datos.Familias);
 
+            // ordenadas por apellido: al presionar una tecla la lista salta a la primera familia
+            // cuyo apellido empieza con esa letra (y escribiendo rápido "Qu..." busca más preciso) (R-20)
+            List<Familia> activas = new List<Familia>();
             foreach (Familia f in Datos.Familias)
             {
                 if (f.Activa)
-                    cboFamilia.Items.Add(f);
+                    activas.Add(f);
             }
+            activas.Sort((a, b) => string.Compare(a.Apellidos, b.Apellidos, StringComparison.CurrentCulture));
+            foreach (Familia f in activas)
+                cboFamilia.Items.Add(f);
 
-            // los proyectos salen de la tabla PROYECTO
-            cboProyecto.Items.Clear();
-            foreach (string proyecto in Datos.Proyectos)
-                cboProyecto.Items.Add(proyecto);
+            // el proyecto es siempre Sumaj Pacha: se muestra fijo y no se elige (R-21)
+            txtProyecto.Text = Reglas.PROYECTO;
+
+            // la superficie es aproximada y tiene un mínimo: el control no deja bajar de ahí (R-23)
+            numSuperficie.Minimum = Reglas.SUPERFICIE_MINIMA_M2;
 
             // no se puede registrar una instalación en el futuro
             dtpInstalacion.Value = DateTime.Today;
             dtpInstalacion.MaxDate = DateTime.Today;
+            // tampoco antes de que empiece el proyecto (2026): el calendario no deja elegir esas fechas (R-24)
+            if (Datos.InicioProyecto <= DateTime.Today)
+                dtpInstalacion.MinDate = Datos.InicioProyecto;
             LimpiarFormulario();
+
+            // campos que hay que llenar para registrar la parcela (R-04)
+            CamposObligatorios.Marcar(lblFamilia, lblTipo, lblSuperficie, lblRiego, lblFechaInstalacion);
+            CamposObligatorios.Nota(lblFamilia, dtpInstalacion);
         }
 
         private void MostrarFamilias(List<Familia> lista)
@@ -47,11 +62,21 @@ namespace SumajPacha.Presentacion
         {
             string texto = txtBuscar.Text.Trim().ToLower();
 
+            // buscar sin escribir nada: se avisa qué escribir y se vuelve a mostrar la lista completa (R-18)
             if (texto == "")
             {
                 MostrarFamilias(Datos.Familias);
+                MessageBox.Show("Escriba qué familia quiere buscar: un nombre, un apellido, el código (F-03),\n"
+                    + "mujer u hombre, una edad o un número de miembros.\n\n"
+                    + "Mientras tanto se muestran todas las familias.",
+                    "Buscar familia", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtBuscar.Focus();
                 return;
             }
+
+            // si se escribió un número se compara con la edad y con el número de miembros (R-19)
+            int numero;
+            bool esNumero = int.TryParse(texto, out numero);
 
             List<Familia> encontradas = new List<Familia>();
             foreach (Familia f in Datos.Familias)
@@ -59,7 +84,9 @@ namespace SumajPacha.Presentacion
                 if (f.Codigo.ToLower().Contains(texto)
                     || f.Nombres.ToLower().Contains(texto)
                     || f.Apellidos.ToLower().Contains(texto)
-                    || f.Comunidad.ToLower().Contains(texto))
+                    || f.Comunidad.ToLower().Contains(texto)
+                    || CoincideSexo(f, texto)
+                    || (esNumero && (f.Edad == numero || f.Miembros == numero)))
                 {
                     encontradas.Add(f);
                 }
@@ -72,6 +99,13 @@ namespace SumajPacha.Presentacion
                 MessageBox.Show("No se encontró ninguna familia con \"" + txtBuscar.Text.Trim() + "\".",
                     "Buscar familia", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        // sexo de la familia: se acepta "mujer", "mujeres", "hombre" u "hombres" (R-19)
+        private bool CoincideSexo(Familia familia, string texto)
+        {
+            string sexo = familia.Sexo.ToLower();
+            return texto == sexo || texto == sexo + "es";
         }
 
         // buscar también con la tecla Enter
@@ -116,19 +150,14 @@ namespace SumajPacha.Presentacion
                 Aviso("Seleccione la familia.", cboFamilia);
                 return;
             }
-            if (cboProyecto.SelectedIndex == -1)
-            {
-                Aviso("Seleccione el proyecto.", cboProyecto);
-                return;
-            }
             if (cboTipo.SelectedIndex == -1)
             {
                 Aviso("Seleccione el tipo de parcela.", cboTipo);
                 return;
             }
-            if (numSuperficie.Value <= 0)
+            if (numSuperficie.Value < Reglas.SUPERFICIE_MINIMA_M2)
             {
-                Aviso("La superficie debe ser mayor a 0 m².", numSuperficie);
+                Aviso("La superficie aproximada debe ser de al menos " + Reglas.SUPERFICIE_MINIMA_M2 + " m².", numSuperficie);
                 return;
             }
             if (cboRiego.SelectedIndex == -1)
@@ -137,9 +166,16 @@ namespace SumajPacha.Presentacion
                 return;
             }
 
+            if (dtpInstalacion.Value.Date < Datos.InicioProyecto)
+            {
+                Aviso("La fecha de instalación no puede ser anterior al inicio del proyecto ("
+                    + Datos.InicioProyecto.ToString("dd/MM/yyyy") + ").", dtpInstalacion);
+                return;
+            }
+
             Parcela p = new Parcela();
             p.Familia = (Familia)cboFamilia.SelectedItem;
-            p.Proyecto = cboProyecto.Text;
+            p.Proyecto = Reglas.PROYECTO;
             p.Tipo = cboTipo.Text;
             p.Superficie = numSuperficie.Value;
             p.TieneRiego = cboRiego.Text == "Sí";
@@ -172,11 +208,9 @@ namespace SumajPacha.Presentacion
         private void LimpiarFormulario()
         {
             cboFamilia.SelectedIndex = -1;
-            if (cboProyecto.Items.Count > 0)
-                cboProyecto.SelectedIndex = 0;
             cboTipo.SelectedIndex = -1;
             numSuperficie.Value = 150;
-            cboRiego.SelectedIndex = -1;
+            cboRiego.SelectedItem = "Sí";   // pre-marcado: todas las parcelas registradas tienen riego (R-22)
             dtpInstalacion.Value = DateTime.Today;
         }
 

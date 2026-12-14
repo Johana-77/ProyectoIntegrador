@@ -17,9 +17,11 @@
             return Nombres + " " + Apellidos;
         }
 
+        // así sale en la lista "Familia" de Nueva parcela: empieza por el apellido para que, al presionar
+        // una letra, la lista salte a esa familia (antes todas empezaban con "F-") (R-20)
         public override string ToString()
         {
-            return Codigo + " - " + Apellidos;
+            return Apellidos + " (" + Codigo + ")";
         }
     }
 }

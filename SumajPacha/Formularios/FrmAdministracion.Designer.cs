@@ -43,11 +43,12 @@
             this.dgvUsuarios = new System.Windows.Forms.DataGridView();
             this.colUsuariosNombre = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colUsuariosRol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUsuariosPerfil = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUsuariosDescripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colUsuariosEstado = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnNuevoUsuario = new System.Windows.Forms.Button();
             this.btnEditar = new System.Windows.Forms.Button();
             this.btnDesactivar = new System.Windows.Forms.Button();
+            this.btnEliminar = new System.Windows.Forms.Button();
             this.tabCatalogos = new System.Windows.Forms.TabPage();
             this.lblNuevoCultivo = new System.Windows.Forms.Label();
             this.lblNombreCultivo = new System.Windows.Forms.Label();
@@ -57,6 +58,7 @@
             this.lblPrecioRef = new System.Windows.Forms.Label();
             this.numPrecioRef = new System.Windows.Forms.NumericUpDown();
             this.btnAgregarCultivo = new System.Windows.Forms.Button();
+            this.btnCancelarCultivo = new System.Windows.Forms.Button();
             this.tabAnulados = new System.Windows.Forms.TabPage();
             this.lblAnulados = new System.Windows.Forms.Label();
             this.dgvAnulados = new System.Windows.Forms.DataGridView();
@@ -72,11 +74,12 @@
             this.colCultivosCultivo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCultivosDias = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCultivosPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCultivosEditar = new System.Windows.Forms.DataGridViewButtonColumn();
             this.lblInsumos = new System.Windows.Forms.Label();
             this.lstInsumos = new System.Windows.Forms.ListBox();
             this.lblComunidades = new System.Windows.Forms.Label();
-            this.lstComunidades = new System.Windows.Forms.ListBox();
-            this.lblNotaAdmin = new System.Windows.Forms.Label();
+            this.lblComunidad = new System.Windows.Forms.Label();
+            this.btnIrEntregas = new System.Windows.Forms.Button();
             this.tabAdministracion.SuspendLayout();
             this.tabUsuarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsuarios)).BeginInit();
@@ -117,6 +120,8 @@
             dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(220)))), ((int)(((byte)(180)))));
             dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
             dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(233)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(233)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
             dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(79)))), ((int)(((byte)(115)))), ((int)(((byte)(50)))));
             dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -128,7 +133,7 @@
             dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(220)))), ((int)(((byte)(180)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
             // 
             // tabAdministracion
@@ -140,13 +145,14 @@
             this.tabAdministracion.Location = new System.Drawing.Point(20, 14);
             this.tabAdministracion.Name = "tabAdministracion";
             this.tabAdministracion.SelectedIndex = 0;
-            this.tabAdministracion.Size = new System.Drawing.Size(600, 530);
+            this.tabAdministracion.Size = new System.Drawing.Size(960, 530);
             this.tabAdministracion.TabIndex = 0;
             this.tabAdministracion.SelectedIndexChanged += new System.EventHandler(this.tabAdministracion_SelectedIndexChanged);
             // 
             // tabUsuarios
             // 
             this.tabUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabUsuarios.Controls.Add(this.btnEliminar);
             this.tabUsuarios.Controls.Add(this.btnDesactivar);
             this.tabUsuarios.Controls.Add(this.btnEditar);
             this.tabUsuarios.Controls.Add(this.btnNuevoUsuario);
@@ -155,7 +161,7 @@
             this.tabUsuarios.Location = new System.Drawing.Point(4, 26);
             this.tabUsuarios.Name = "tabUsuarios";
             this.tabUsuarios.Padding = new System.Windows.Forms.Padding(3);
-            this.tabUsuarios.Size = new System.Drawing.Size(592, 500);
+            this.tabUsuarios.Size = new System.Drawing.Size(952, 500);
             this.tabUsuarios.TabIndex = 0;
             this.tabUsuarios.Text = "Usuarios";
             this.tabUsuarios.UseVisualStyleBackColor = false;
@@ -186,7 +192,7 @@
             this.dgvUsuarios.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colUsuariosNombre,
             this.colUsuariosRol,
-            this.colUsuariosPerfil,
+            this.colUsuariosDescripcion,
             this.colUsuariosEstado});
             this.dgvUsuarios.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvUsuarios.EnableHeadersVisualStyles = false;
@@ -198,8 +204,9 @@
             this.dgvUsuarios.RowHeadersVisible = false;
             this.dgvUsuarios.RowTemplate.Height = 30;
             this.dgvUsuarios.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUsuarios.Size = new System.Drawing.Size(560, 360);
+            this.dgvUsuarios.Size = new System.Drawing.Size(920, 360);
             this.dgvUsuarios.TabIndex = 1;
+            this.dgvUsuarios.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUsuarios_CellDoubleClick);
             this.dgvUsuarios.SelectionChanged += new System.EventHandler(this.dgvUsuarios_SelectionChanged);
             // 
             // colUsuariosNombre
@@ -216,12 +223,12 @@
             this.colUsuariosRol.MinimumWidth = 6;
             this.colUsuariosRol.Name = "colUsuariosRol";
             // 
-            // colUsuariosPerfil
+            // colUsuariosDescripcion
             // 
-            this.colUsuariosPerfil.FillWeight = 160F;
-            this.colUsuariosPerfil.HeaderText = "Perfil";
-            this.colUsuariosPerfil.MinimumWidth = 6;
-            this.colUsuariosPerfil.Name = "colUsuariosPerfil";
+            this.colUsuariosDescripcion.FillWeight = 160F;
+            this.colUsuariosDescripcion.HeaderText = "Descripción";
+            this.colUsuariosDescripcion.MinimumWidth = 6;
+            this.colUsuariosDescripcion.Name = "colUsuariosDescripcion";
             // 
             // colUsuariosEstado
             // 
@@ -281,9 +288,28 @@
             this.btnDesactivar.UseVisualStyleBackColor = false;
             this.btnDesactivar.Click += new System.EventHandler(this.btnDesactivar_Click);
             // 
+            // btnEliminar
+            // 
+            this.btnEliminar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(42)))), ((int)(((byte)(25)))));
+            this.btnEliminar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEliminar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(42)))), ((int)(((byte)(25)))));
+            this.btnEliminar.FlatAppearance.BorderSize = 0;
+            this.btnEliminar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEliminar.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEliminar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnEliminar.Location = new System.Drawing.Point(590, 420);
+            this.btnEliminar.Name = "btnEliminar";
+            this.btnEliminar.Size = new System.Drawing.Size(176, 40);
+            this.btnEliminar.TabIndex = 5;
+            this.btnEliminar.Text = "Eliminar";
+            this.btnEliminar.UseVisualStyleBackColor = false;
+            this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
+            // 
             // tabCatalogos
             // 
             this.tabCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabCatalogos.Controls.Add(this.pnlCatalogos);
+            this.tabCatalogos.Controls.Add(this.btnCancelarCultivo);
             this.tabCatalogos.Controls.Add(this.btnAgregarCultivo);
             this.tabCatalogos.Controls.Add(this.numPrecioRef);
             this.tabCatalogos.Controls.Add(this.lblPrecioRef);
@@ -295,7 +321,7 @@
             this.tabCatalogos.Location = new System.Drawing.Point(4, 26);
             this.tabCatalogos.Name = "tabCatalogos";
             this.tabCatalogos.Padding = new System.Windows.Forms.Padding(3);
-            this.tabCatalogos.Size = new System.Drawing.Size(592, 500);
+            this.tabCatalogos.Size = new System.Drawing.Size(952, 500);
             this.tabCatalogos.TabIndex = 1;
             this.tabCatalogos.Text = "Catálogos";
             this.tabCatalogos.UseVisualStyleBackColor = false;
@@ -324,9 +350,11 @@
             // 
             this.txtNombreCultivo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNombreCultivo.Location = new System.Drawing.Point(180, 54);
+            this.txtNombreCultivo.MaxLength = 50;
             this.txtNombreCultivo.Name = "txtNombreCultivo";
             this.txtNombreCultivo.Size = new System.Drawing.Size(220, 27);
             this.txtNombreCultivo.TabIndex = 2;
+            this.txtNombreCultivo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtNombreCultivo_KeyPress);
             // 
             // lblDiasCosecha
             // 
@@ -407,16 +435,34 @@
             this.btnAgregarCultivo.UseVisualStyleBackColor = false;
             this.btnAgregarCultivo.Click += new System.EventHandler(this.btnAgregarCultivo_Click);
             // 
+            // btnCancelarCultivo
+            // 
+            this.btnCancelarCultivo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnCancelarCultivo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelarCultivo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(190)))));
+            this.btnCancelarCultivo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelarCultivo.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelarCultivo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
+            this.btnCancelarCultivo.Location = new System.Drawing.Point(310, 184);
+            this.btnCancelarCultivo.Name = "btnCancelarCultivo";
+            this.btnCancelarCultivo.Size = new System.Drawing.Size(110, 36);
+            this.btnCancelarCultivo.TabIndex = 8;
+            this.btnCancelarCultivo.Text = "Cancelar";
+            this.btnCancelarCultivo.UseVisualStyleBackColor = false;
+            this.btnCancelarCultivo.Visible = false;
+            this.btnCancelarCultivo.Click += new System.EventHandler(this.btnCancelarCultivo_Click);
+            // 
             // tabAnulados
             // 
             this.tabAnulados.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
+            this.tabAnulados.Controls.Add(this.btnIrEntregas);
             this.tabAnulados.Controls.Add(this.lblNotaAnulados);
             this.tabAnulados.Controls.Add(this.dgvAnulados);
             this.tabAnulados.Controls.Add(this.lblAnulados);
             this.tabAnulados.Location = new System.Drawing.Point(4, 26);
             this.tabAnulados.Name = "tabAnulados";
             this.tabAnulados.Padding = new System.Windows.Forms.Padding(3);
-            this.tabAnulados.Size = new System.Drawing.Size(592, 500);
+            this.tabAnulados.Size = new System.Drawing.Size(952, 500);
             this.tabAnulados.TabIndex = 2;
             this.tabAnulados.Text = "Registros anulados";
             this.tabAnulados.UseVisualStyleBackColor = false;
@@ -429,7 +475,7 @@
             this.lblAnulados.Location = new System.Drawing.Point(14, 14);
             this.lblAnulados.Name = "lblAnulados";
             this.lblAnulados.TabIndex = 0;
-            this.lblAnulados.Text = "Entregas y visitas anuladas";
+            this.lblAnulados.Text = "Entregas anuladas";
             // 
             // dgvAnulados
             // 
@@ -458,7 +504,7 @@
             this.dgvAnulados.RowHeadersVisible = false;
             this.dgvAnulados.RowTemplate.Height = 30;
             this.dgvAnulados.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAnulados.Size = new System.Drawing.Size(560, 360);
+            this.dgvAnulados.Size = new System.Drawing.Size(920, 360);
             this.dgvAnulados.TabIndex = 1;
             // 
             // colAnuladosTipo
@@ -494,26 +540,42 @@
             this.lblNotaAnulados.AutoSize = true;
             this.lblNotaAnulados.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNotaAnulados.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblNotaAnulados.Location = new System.Drawing.Point(14, 420);
+            this.lblNotaAnulados.Location = new System.Drawing.Point(14, 416);
             this.lblNotaAnulados.Name = "lblNotaAnulados";
             this.lblNotaAnulados.TabIndex = 2;
-            this.lblNotaAnulados.Text = "Los registros anulados no se borran: quedan como respaldo.";
+            this.lblNotaAnulados.Text = "Las entregas anuladas no se borran: quedan como respaldo. Se anulan y se restauran en Entregas, en el Historial de entregas.";
+            // 
+            // btnIrEntregas
+            // 
+            this.btnIrEntregas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIrEntregas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnIrEntregas.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(112)))), ((int)(((byte)(45)))));
+            this.btnIrEntregas.FlatAppearance.BorderSize = 0;
+            this.btnIrEntregas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnIrEntregas.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnIrEntregas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnIrEntregas.Location = new System.Drawing.Point(14, 444);
+            this.btnIrEntregas.Name = "btnIrEntregas";
+            this.btnIrEntregas.Size = new System.Drawing.Size(176, 40);
+            this.btnIrEntregas.TabIndex = 3;
+            this.btnIrEntregas.Text = "Ir a Entregas";
+            this.btnIrEntregas.UseVisualStyleBackColor = false;
+            this.btnIrEntregas.Click += new System.EventHandler(this.btnIrEntregas_Click);
             // 
             // pnlCatalogos
             // 
             this.pnlCatalogos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pnlCatalogos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCatalogos.Controls.Add(this.lblNotaAdmin);
-            this.pnlCatalogos.Controls.Add(this.lstComunidades);
+            this.pnlCatalogos.Controls.Add(this.lblComunidad);
             this.pnlCatalogos.Controls.Add(this.lblComunidades);
             this.pnlCatalogos.Controls.Add(this.lstInsumos);
             this.pnlCatalogos.Controls.Add(this.lblInsumos);
             this.pnlCatalogos.Controls.Add(this.dgvCultivos);
             this.pnlCatalogos.Controls.Add(this.lblCultivos);
             this.pnlCatalogos.Controls.Add(this.lblCatalogos);
-            this.pnlCatalogos.Location = new System.Drawing.Point(640, 14);
+            this.pnlCatalogos.Location = new System.Drawing.Point(460, 14);
             this.pnlCatalogos.Name = "pnlCatalogos";
-            this.pnlCatalogos.Size = new System.Drawing.Size(340, 530);
+            this.pnlCatalogos.Size = new System.Drawing.Size(476, 470);
             this.pnlCatalogos.TabIndex = 1;
             // 
             // lblCatalogos
@@ -553,7 +615,8 @@
             this.dgvCultivos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCultivosCultivo,
             this.colCultivosDias,
-            this.colCultivosPrecio});
+            this.colCultivosPrecio,
+            this.colCultivosEditar});
             this.dgvCultivos.DefaultCellStyle = dataGridViewCellStyle9;
             this.dgvCultivos.EnableHeadersVisualStyles = false;
             this.dgvCultivos.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(210)))));
@@ -564,8 +627,11 @@
             this.dgvCultivos.RowHeadersVisible = false;
             this.dgvCultivos.RowTemplate.Height = 28;
             this.dgvCultivos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCultivos.Size = new System.Drawing.Size(312, 170);
+            this.dgvCultivos.Size = new System.Drawing.Size(446, 190);
             this.dgvCultivos.TabIndex = 2;
+            this.dgvCultivos.TabStop = false;
+            this.dgvCultivos.SelectionChanged += new System.EventHandler(this.dgvCultivos_SelectionChanged);
+            this.dgvCultivos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCultivos_CellContentClick);
             // 
             // colCultivosCultivo
             // 
@@ -588,12 +654,21 @@
             this.colCultivosPrecio.MinimumWidth = 6;
             this.colCultivosPrecio.Name = "colCultivosPrecio";
             // 
+            // colCultivosEditar
+            // 
+            this.colCultivosEditar.FillWeight = 70F;
+            this.colCultivosEditar.HeaderText = "";
+            this.colCultivosEditar.MinimumWidth = 6;
+            this.colCultivosEditar.Name = "colCultivosEditar";
+            this.colCultivosEditar.Text = "Editar";
+            this.colCultivosEditar.UseColumnTextForButtonValue = true;
+            // 
             // lblInsumos
             // 
             this.lblInsumos.AutoSize = true;
             this.lblInsumos.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInsumos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblInsumos.Location = new System.Drawing.Point(16, 258);
+            this.lblInsumos.Location = new System.Drawing.Point(16, 276);
             this.lblInsumos.Name = "lblInsumos";
             this.lblInsumos.Size = new System.Drawing.Size(58, 18);
             this.lblInsumos.TabIndex = 3;
@@ -604,42 +679,34 @@
             this.lstInsumos.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstInsumos.FormattingEnabled = true;
             this.lstInsumos.ItemHeight = 20;
-            this.lstInsumos.Location = new System.Drawing.Point(14, 282);
+            this.lstInsumos.Location = new System.Drawing.Point(14, 300);
             this.lstInsumos.Name = "lstInsumos";
-            this.lstInsumos.Size = new System.Drawing.Size(312, 80);
+            this.lstInsumos.SelectionMode = System.Windows.Forms.SelectionMode.None;
+            this.lstInsumos.Size = new System.Drawing.Size(446, 80);
             this.lstInsumos.TabIndex = 4;
+            this.lstInsumos.TabStop = false;
             // 
             // lblComunidades
             // 
             this.lblComunidades.AutoSize = true;
             this.lblComunidades.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblComunidades.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
-            this.lblComunidades.Location = new System.Drawing.Point(16, 376);
+            this.lblComunidades.Location = new System.Drawing.Point(16, 392);
             this.lblComunidades.Name = "lblComunidades";
-            this.lblComunidades.Size = new System.Drawing.Size(93, 18);
+            this.lblComunidades.Size = new System.Drawing.Size(78, 18);
             this.lblComunidades.TabIndex = 5;
-            this.lblComunidades.Text = "Comunidades";
+            this.lblComunidades.Text = "Comunidad";
             // 
-            // lstComunidades
+            // lblComunidad
             // 
-            this.lstComunidades.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstComunidades.FormattingEnabled = true;
-            this.lstComunidades.ItemHeight = 20;
-            this.lstComunidades.Location = new System.Drawing.Point(14, 400);
-            this.lstComunidades.Name = "lstComunidades";
-            this.lstComunidades.Size = new System.Drawing.Size(312, 60);
-            this.lstComunidades.TabIndex = 6;
-            // 
-            // lblNotaAdmin
-            // 
-            this.lblNotaAdmin.AutoSize = true;
-            this.lblNotaAdmin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNotaAdmin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
-            this.lblNotaAdmin.Location = new System.Drawing.Point(16, 480);
-            this.lblNotaAdmin.Name = "lblNotaAdmin";
-            this.lblNotaAdmin.Size = new System.Drawing.Size(232, 16);
-            this.lblNotaAdmin.TabIndex = 7;
-            this.lblNotaAdmin.Text = "Solo el administrador puede anular registros.";
+            this.lblComunidad.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblComunidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(57)))), ((int)(((byte)(57)))));
+            this.lblComunidad.Location = new System.Drawing.Point(16, 416);
+            this.lblComunidad.Name = "lblComunidad";
+            this.lblComunidad.Size = new System.Drawing.Size(444, 24);
+            this.lblComunidad.TabIndex = 6;
+            this.lblComunidad.Text = "Melga";
+            this.lblComunidad.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // FrmAdministracion
             // 
@@ -647,7 +714,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(236)))));
             this.ClientSize = new System.Drawing.Size(1000, 560);
-            this.Controls.Add(this.pnlCatalogos);
             this.Controls.Add(this.tabAdministracion);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -683,11 +749,12 @@
         private System.Windows.Forms.DataGridView dgvUsuarios;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosNombre;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosRol;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosPerfil;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosDescripcion;
         private System.Windows.Forms.DataGridViewTextBoxColumn colUsuariosEstado;
         private System.Windows.Forms.Button btnNuevoUsuario;
         private System.Windows.Forms.Button btnEditar;
         private System.Windows.Forms.Button btnDesactivar;
+        private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.TabPage tabCatalogos;
         private System.Windows.Forms.Label lblNuevoCultivo;
         private System.Windows.Forms.Label lblNombreCultivo;
@@ -697,6 +764,7 @@
         private System.Windows.Forms.Label lblPrecioRef;
         private System.Windows.Forms.NumericUpDown numPrecioRef;
         private System.Windows.Forms.Button btnAgregarCultivo;
+        private System.Windows.Forms.Button btnCancelarCultivo;
         private System.Windows.Forms.TabPage tabAnulados;
         private System.Windows.Forms.Label lblAnulados;
         private System.Windows.Forms.DataGridView dgvAnulados;
@@ -712,10 +780,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosCultivo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosDias;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCultivosPrecio;
+        private System.Windows.Forms.DataGridViewButtonColumn colCultivosEditar;
         private System.Windows.Forms.Label lblInsumos;
         private System.Windows.Forms.ListBox lstInsumos;
         private System.Windows.Forms.Label lblComunidades;
-        private System.Windows.Forms.ListBox lstComunidades;
-        private System.Windows.Forms.Label lblNotaAdmin;
+        private System.Windows.Forms.Label lblComunidad;
+        private System.Windows.Forms.Button btnIrEntregas;
     }
 }

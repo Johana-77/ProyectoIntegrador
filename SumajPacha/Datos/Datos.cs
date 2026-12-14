@@ -22,6 +22,10 @@ namespace SumajPacha.Presentacion
         // para saber el id de cada proyecto cuando se guarda una parcela
         private static Dictionary<string, int> idProyectos = new Dictionary<string, int>();
 
+        // fecha de inicio del proyecto Sumaj Pacha: ninguna parcela se pudo instalar antes (R-24).
+        // al cargar se toma de PROYECTO.fecha_inicio (01/01/2026); este valor es solo por si no se encuentra
+        public static DateTime InicioProyecto = new DateTime(2026, 1, 1);
+
         // --- cargar los datos de la base ---
 
         public static void Cargar()
@@ -71,7 +75,7 @@ namespace SumajPacha.Presentacion
                     Usuario u = new Usuario();
                     u.Id = Convert.ToInt32(dr["id_usuario"]);
                     u.Nombre = dr["nombre"].ToString();
-                    u.Perfil = dr["cargo"].ToString();
+                    u.Descripcion = dr["cargo"].ToString();
                     u.NombreUsuario = dr["usuario"].ToString();
                     u.Contrasena = dr["contrasena_hash"].ToString();
                     u.Rol = RolDesdeBase(dr["rol"].ToString());
@@ -90,7 +94,7 @@ namespace SumajPacha.Presentacion
                     Comunidades.Add(dr["nombre"].ToString());
             }
 
-            using (SqlCommand cmd = new SqlCommand("SELECT id_proyecto, nombre FROM PROYECTO ORDER BY id_proyecto", cn))
+            using (SqlCommand cmd = new SqlCommand("SELECT id_proyecto, nombre, fecha_inicio FROM PROYECTO ORDER BY id_proyecto", cn))
             using (SqlDataReader dr = cmd.ExecuteReader())
             {
                 while (dr.Read())
@@ -98,6 +102,8 @@ namespace SumajPacha.Presentacion
                     string nombre = dr["nombre"].ToString();
                     Proyectos.Add(nombre);
                     idProyectos[nombre] = Convert.ToInt32(dr["id_proyecto"]);
+                    if (nombre == Reglas.PROYECTO)
+                        InicioProyecto = Convert.ToDateTime(dr["fecha_inicio"]);
                 }
             }
 
@@ -494,7 +500,7 @@ namespace SumajPacha.Presentacion
             using (SqlCommand cmd = new SqlCommand(sql, cn))
             {
                 cmd.Parameters.AddWithValue("@nombre", usuario.Nombre);
-                cmd.Parameters.AddWithValue("@cargo", usuario.Perfil ?? "");
+                cmd.Parameters.AddWithValue("@cargo", usuario.Descripcion ?? "");
                 cmd.Parameters.AddWithValue("@usuario", usuario.NombreUsuario);
                 cmd.Parameters.AddWithValue("@hash", usuario.Contrasena);
                 cmd.Parameters.AddWithValue("@rol", RolParaBase(usuario.Rol));
@@ -505,18 +511,18 @@ namespace SumajPacha.Presentacion
             Usuarios.Add(usuario);
         }
 
-        public static void ActualizarUsuario(Usuario usuario, string nombre, string nombreUsuario,
-            string hashContrasena, string rol, string perfil)
+        // el nombre de usuario (con el que se inicia sesión) no se cambia: es único y lo identifica (R-09)
+        public static void ActualizarUsuario(Usuario usuario, string nombre,
+            string hashContrasena, string rol, string descripcion)
         {
-            string sql = "UPDATE USUARIO SET nombre = @nombre, cargo = @cargo, usuario = @usuario, "
+            string sql = "UPDATE USUARIO SET nombre = @nombre, cargo = @cargo, "
                 + "contrasena_hash = @hash, rol = @rol WHERE id_usuario = @id";
 
             using (SqlConnection cn = Conexion.Abrir())
             using (SqlCommand cmd = new SqlCommand(sql, cn))
             {
                 cmd.Parameters.AddWithValue("@nombre", nombre);
-                cmd.Parameters.AddWithValue("@cargo", perfil ?? "");
-                cmd.Parameters.AddWithValue("@usuario", nombreUsuario);
+                cmd.Parameters.AddWithValue("@cargo", descripcion ?? "");
                 cmd.Parameters.AddWithValue("@hash", hashContrasena);
                 cmd.Parameters.AddWithValue("@rol", RolParaBase(rol));
                 cmd.Parameters.AddWithValue("@id", usuario.Id);
@@ -524,10 +530,9 @@ namespace SumajPacha.Presentacion
             }
 
             usuario.Nombre = nombre;
-            usuario.NombreUsuario = nombreUsuario;
             usuario.Contrasena = hashContrasena;
             usuario.Rol = rol;
-            usuario.Perfil = perfil;
+            usuario.Descripcion = descripcion;
         }
 
         public static void CambiarEstadoUsuario(Usuario usuario, bool activo)
@@ -541,6 +546,36 @@ namespace SumajPacha.Presentacion
             }
 
             usuario.Activo = activo;
+        }
+
+        // cuántas entregas y visitas registró o anuló el usuario (R-10).
+        // se cuentan en la base y no en las listas porque las visitas anuladas no se cargan al abrir el sistema
+        public static int RegistrosDelUsuario(Usuario usuario)
+        {
+            string sql = "SELECT "
+                + "(SELECT COUNT(*) FROM ENTREGA WHERE id_usuario = @id OR id_usuario_anula = @id) + "
+                + "(SELECT COUNT(*) FROM VISITA WHERE id_usuario = @id OR id_usuario_anula = @id)";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@id", usuario.Id);
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
+        // borra el usuario (R-10). Solo se usa con usuarios sin registros: ENTREGA y VISITA guardan quién
+        // registró y quién anuló (claves foráneas a USUARIO), así que un usuario con historial se desactiva
+        public static void EliminarUsuario(Usuario usuario)
+        {
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand("DELETE FROM USUARIO WHERE id_usuario = @id", cn))
+            {
+                cmd.Parameters.AddWithValue("@id", usuario.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            Usuarios.Remove(usuario);
         }
 
         // --- cultivos ---
@@ -571,6 +606,25 @@ namespace SumajPacha.Presentacion
 
             Cultivos.Add(cultivo);
             Insumos.Add(plantin);
+        }
+
+        // cambia los días a cosecha y el precio de referencia de un cultivo del catálogo (R-14).
+        // el nombre no se cambia: identifica al cultivo en sus plantines, en las entregas y en el seguimiento de las visitas
+        public static void ActualizarCultivo(Cultivo cultivo, int diasCosecha, decimal precioReferencia)
+        {
+            string sql = "UPDATE CULTIVO SET dias_a_cosecha = @dias, precio_ref_kg = @precio WHERE id_cultivo = @id";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@dias", diasCosecha);
+                cmd.Parameters.AddWithValue("@precio", precioReferencia);
+                cmd.Parameters.AddWithValue("@id", cultivo.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            cultivo.DiasCosecha = diasCosecha;
+            cultivo.PrecioReferencia = precioReferencia;
         }
 
         private static Insumo CrearInsumoPlantin(SqlConnection cn, SqlTransaction tx, Cultivo cultivo)
@@ -693,6 +747,26 @@ namespace SumajPacha.Presentacion
             entrega.Anulada = true;
             entrega.AnuladaPor = quienAnula.Nombre;
             entrega.FechaAnulacion = DateTime.Now;
+        }
+
+        // deshace la anulación de una entrega que se anuló por error (R-26): vuelve a estar vigente y a contar
+        // en los plantines entregados y en la supervivencia. Se limpian quién y cuándo la anuló porque
+        // esos datos solo tienen sentido mientras la entrega está anulada
+        public static void RestaurarEntrega(Entrega entrega)
+        {
+            string sql = "UPDATE ENTREGA SET anulado = 0, id_usuario_anula = NULL, fecha_anulacion = NULL "
+                + "WHERE id_entrega = @id";
+
+            using (SqlConnection cn = Conexion.Abrir())
+            using (SqlCommand cmd = new SqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@id", entrega.Id);
+                cmd.ExecuteNonQuery();
+            }
+
+            entrega.Anulada = false;
+            entrega.AnuladaPor = null;
+            entrega.FechaAnulacion = null;
         }
 
         // --- visitas ---

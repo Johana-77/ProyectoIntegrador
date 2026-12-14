@@ -7,7 +7,7 @@
         public string NombreUsuario { get; set; }
         public string Contrasena { get; set; } // se guarda el hash, no la contraseña
         public string Rol { get; set; } // Administrador, Técnico o Consulta
-        public string Perfil { get; set; }
+        public string Descripcion { get; set; } // descripción del puesto; en la tabla USUARIO es la columna cargo (R-06)
         public bool Activo { get; set; }
 
         public string PrimerNombre()

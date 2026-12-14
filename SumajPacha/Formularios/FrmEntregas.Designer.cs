@@ -369,9 +369,9 @@
             this.lblNotaAnular.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.lblNotaAnular.Location = new System.Drawing.Point(20, 520);
             this.lblNotaAnular.Name = "lblNotaAnular";
-            this.lblNotaAnular.Size = new System.Drawing.Size(460, 16);
+            this.lblNotaAnular.Size = new System.Drawing.Size(540, 16);
             this.lblNotaAnular.TabIndex = 16;
-            this.lblNotaAnular.Text = "Solo el administrador puede anular una entrega. Las entregas anuladas no se borran.";
+            this.lblNotaAnular.Text = "Solo el administrador puede anular o restaurar una entrega. Las entregas anuladas no se borran.";
             // 
             // FrmEntregas
             // 
